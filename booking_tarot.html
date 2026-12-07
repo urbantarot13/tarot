@@ -238,6 +238,8 @@ h1,h2,h3{color:var(--acc);font-weight:700;letter-spacing:.06em}
 .idrow .opt.sel{padding:12.5px 7.5px}
 .perk{display:none;font-size:13px;border-radius:6px;padding:10px 12px;margin-top:12px;line-height:1.8}
 .perk.show{display:block}
+.perk-warn{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;font-size:12.5px;color:#B0605A}
+.oldchk{margin-top:14px}
 .perk.old{color:var(--ok);background:var(--ok-soft)}
 .perk.new{color:var(--acc-dk);background:var(--pink-soft)}
 
@@ -584,7 +586,7 @@ body.combo .no-combo{display:none}
     <div class="sec-head"><span class="tag">STEP 02 ｜ 占卜問卷</span><h2>寫下你想問的事</h2><p class="hint">越詳細，小都解牌會越精準。填完會自動整理成 LINE 訊息 ✨</p></div>
     <div class="field"><label>姓名或綽號<span class="req">必填</span></label><input id="t-name" placeholder="請輸入姓名或綽號" oninput="rValidate()"></div>
     <div class="field"><label>性別、星座<span class="req">必填</span></label><input id="t-gender" placeholder="例：女、天蠍座" oninput="rValidate()"></div>
-    <div class="field"><label>你的 LINE ID 或手機號碼<span class="req">必填</span></label><div class="tip">小都收到後會用 LINE 聯絡你。LINE ID 在 LINE「主頁 → 設定 → 個人檔案」可以看到；沒有設定 ID 就填手機號碼。</div><input id="t-contact" placeholder="例：xiaomei123 或 0912-345-678" oninput="rValidate()"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。IG 帳號在 IG「個人檔案」頁最上方就看得到（@ 後面那串英文）。</div><input id="t-contact" placeholder="例：@xiaomei123" oninput="rValidate()"></div>
     <div class="field"><label>事情的經過／阻礙<span class="req">必填</span></label><textarea id="t-bg" placeholder="請描述事情的來龍去脈或目前的阻礙" style="min-height:110px" oninput="rValidate()"></textarea></div>
     <div class="field"><label>想透過塔羅牌知道什麼未來方向<span class="req">必填</span></label><textarea id="t-q" placeholder="你想知道的方向或問題" oninput="rValidate()"></textarea></div>
     <div class="form-sub">💕 感情補充題問區<small>單身者問桃花不用填</small></div>
@@ -633,7 +635,7 @@ body.combo .no-combo{display:none}
     </div></div>
     <div class="pstep"><div class="no">3</div><div class="b"><div class="t">填寫匯款資訊，送出給小都</div><div class="d">匯款、填完發票表單後，填寫下面資料按送出，小都會直接收到通知並幫你對帳。</div></div></div>
     <div class="field"><label>姓名<span class="req">必填</span></label><input id="o-name" placeholder="你的姓名" oninput="flowRender('o')"></div>
-    <div class="field"><label>你的 LINE ID 或手機號碼<span class="req">必填</span></label><div class="tip">小都對帳後會用 LINE 聯絡你。LINE ID 在 LINE「主頁 → 設定 → 個人檔案」可以看到；沒有設定 ID 就填手機號碼。</div><input id="o-contact" placeholder="例：xiaomei123 或 0912-345-678" oninput="flowRender('o')"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都對帳後會用 IG 私訊聯絡你。IG 帳號在 IG「個人檔案」頁最上方就看得到（@ 後面那串英文）。</div><input id="o-contact" placeholder="例：@xiaomei123" oninput="flowRender('o')"></div>
     <div class="field"><label>匯款銀行<span class="req">必填</span></label><input id="o-bank" placeholder="例：國泰世華、中國信託、郵局" oninput="flowRender('o')"></div>
     <div class="field"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="o-last5" inputmode="numeric" maxlength="5" placeholder="例：12345" oninput="this.value=this.value.replace(/\D/g,'');flowRender('o')"></div>
     <label class="chkrow"><input type="checkbox" id="o-chk" onchange="flowRender('o')"><span>我已完成匯款，也填好發票表單了</span></label>
@@ -710,6 +712,7 @@ body.combo .no-combo{display:none}
       <div class="opt" id="idOld" onclick="setIdentity('old')"><div class="on-t">我是舊客戶 ✦</div><div class="on-d">95折＋塔羅解析</div></div>
     </div>
     <div class="perk" id="idPerk"></div>
+    <div class="field oldchk" id="oldChk" style="display:none"><label>上次代燒大約什麼時候？<span class="req">必填</span></label><div class="tip">小都會用你的 IG 帳號＋這個時間核對購買紀錄。</div><input id="fLastBuy" placeholder="例：2026 年 10 月" oninput="renderTotals();cRender()"></div>
   </div>
 
   <div class="sec">
@@ -766,7 +769,7 @@ body.combo .no-combo{display:none}
   <div class="sec" style="padding-top:22px">
     <div class="sec-head"><span class="tag">04 ｜ 填寫許願資料</span><h2>越具體，能量越聚焦</h2></div>
     <div class="field"><label>我的姓名 &amp; 生日<span class="req">必填</span></label><div class="tip">請填國曆。例：王小明 1990/03/15</div><input id="fMe" oninput="cRender()" placeholder="姓名 + 國曆生日"></div>
-    <div class="field"><label>你的 LINE ID 或手機號碼<span class="req">必填</span></label><div class="tip">小都收到後會用 LINE 聯絡你。LINE ID 在 LINE「主頁 → 設定 → 個人檔案」可以看到；沒有設定 ID 就填手機號碼。</div><input id="fContact" oninput="cRender()" placeholder="例：xiaomei123 或 0912-345-678"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。IG 帳號在 IG「個人檔案」頁最上方就看得到（@ 後面那串英文）。</div><input id="fContact" oninput="cRender()" placeholder="例：@xiaomei123"></div>
     <div class="field"><label>對方姓名 &amp; 生日<span class="opt-t">選填</span></label><div class="tip">感情／復合類代燒請填；不知道生日可留空。例：李大華 1988/07/22</div><input id="fYou" oninput="cRender()" placeholder="對方姓名 + 生日（可留空）"></div>
     <div class="field"><label>對方特徵<span class="opt-t">選填</span></label><div class="tip">外型、個性、你們現在的關係狀態…寫得越具體，越能幫能量鎖定對象。</div><textarea id="fFeat" oninput="cRender()" placeholder="例：178公分、戴眼鏡、個性悶騷，目前是曖昧中的同事…"></textarea></div>
     <div class="field"><label>心願<span class="req">必填</span></label><div class="tip">用「肯定句」寫出你想實現的結果，像它已經發生一樣。<br>例：「我和○○順利復合，感情穩定升溫。」</div><textarea id="fWish" oninput="cRender()" placeholder="寫下你最想成真的那件事…"></textarea></div>
@@ -1013,7 +1016,7 @@ function rValidate(){
 }
 function rBuildMsg(){
   const n=tv('t-name'),g=tv('t-gender'),bg=tv('t-bg'),q=tv('t-q'),pn=tv('t-p-name'),pg=tv('t-p-gender'),ps=document.getElementById('t-status').value,job=tv('t-job'),exp=tv('t-exp');
-  let msg=`🔮 小都塔羅文字占卜\n【服務】${RS.svcName} / ${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名或綽號：${n}\n性別、星座：${g}\n聯絡方式（LINE ID／手機）：${tv('t-contact')}\n\n事情的經過/阻礙：\n${bg}\n\n想透過塔羅牌知道什麼未來方向：\n${q}\n`;
+  let msg=`🔮 小都塔羅文字占卜\n【服務】${RS.svcName} / ${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名或綽號：${n}\n性別、星座：${g}\nIG 帳號：${tv('t-contact')}\n\n事情的經過/阻礙：\n${bg}\n\n想透過塔羅牌知道什麼未來方向：\n${q}\n`;
   if(pn||pg||ps){msg+=`\n── 感情補充 ──\n`;if(pn)msg+=`對象姓名或綽號：${pn}\n`;if(pg)msg+=`對象性別、星座：${pg}\n`;if(ps)msg+=`目前感情狀況：${ps}\n`;}
   if(job||exp){msg+=`\n── 工作補充 ──\n`;if(job)msg+=`工作性質、行業：${job}\n`;if(exp)msg+=`工作年資：${exp}\n`;}
   msg+=`━━━━━━━━━━━\n注意事項：\n1. 個人問題皆保密，不會公開對話紀錄\n2. 占卜後續問題皆可發問，以本題相關為主\n\n請幫我占卜，謝謝 🙏`;
@@ -1048,11 +1051,11 @@ function payReason(p){
 function payLines(p,amt){return `【匯款資訊】\n匯款銀行：${fv(p+'-bank')||'（待填）'}\n帳號後五碼：${fv(p+'-last5')||'（待填）'}\n匯款金額：${amt}\n發票表單：${document.getElementById(p+'-chk').checked?'已填寫':'（尚未勾選）'}`;}
 function rFinalMsg(){return (RS.msg||rBuildMsg()).replace('━━━━━━━━━━━\n注意事項','\n'+payLines('r',RS.price)+'\n━━━━━━━━━━━\n注意事項');}
 function oMsg(){
-  let m=`🔮 一對一深度占卜諮詢｜預約\n【方案】${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名：${fv('o-name')||'（待填）'}\n聯絡方式（LINE ID／手機）：${fv('o-contact')||'（待填）'}\n`;
+  let m=`🔮 一對一深度占卜諮詢｜預約\n【方案】${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名：${fv('o-name')||'（待填）'}\nIG 帳號：${fv('o-contact')||'（待填）'}\n`;
   m+=(calSelectedDate&&calSelectedSlot)?`想預約的時段：${calSelectedDate.getFullYear()}/${calSelectedDate.getMonth()+1}/${calSelectedDate.getDate()} ${calSelectedSlot}（已於 Google 行事曆預約）\n`:'預約時段：已於 Google 行事曆選擇\n';
   return m+payLines('o',RS.price)+'\n━━━━━━━━━━━\n請幫我安排，謝謝 🙏';
 }
-function oReason(){if(!fv('o-name'))return '請填寫姓名';if(!fv('o-contact'))return '請填寫「LINE ID 或手機」';return payReason('o');}
+function oReason(){if(!fv('o-name'))return '請填寫姓名';if(!fv('o-contact'))return '請填寫「IG 帳號」';return payReason('o');}
 const FLOWS={
   r:{kind:'文字占卜',pv:'done-msg',msg:()=>rFinalMsg(),reason:()=>payReason('r')},
   o:{kind:'一對一深度占卜',pv:'o-pv',msg:()=>oMsg(),reason:()=>oReason()},
@@ -1227,8 +1230,9 @@ function setIdentity(v){
   document.getElementById('idNew').classList.toggle('sel',v==='new');
   document.getElementById('idOld').classList.toggle('sel',v==='old');
   const p=document.getElementById('idPerk');
-  if(v==='old'){p.className='perk old show';p.innerHTML='✓ 舊客戶回饋已套用：本次自動 <b>95 折</b>，並由小都為你加做 <b>塔羅解析</b>，搭配蠟燭做更精準的能量判讀。';}
+  if(v==='old'){p.className='perk old show';p.innerHTML='✓ 舊客戶回饋已套用：本次自動 <b>95 折</b>，並由小都為你加做 <b>塔羅解析</b>，搭配蠟燭做更精準的能量判讀。<div class="perk-warn">⚠ 小都會核對購買紀錄，查不到的話會請你補 5% 差額，也不會加做塔羅解析。</div>';}
   else{p.className='perk new show';p.innerHTML='歡迎你第一次來代燒 ✦ 完成這次後就成為舊客，下次回購即享 <b>95 折＋塔羅解析</b>。';}
+  document.getElementById('oldChk').style.display=v==='old'?'block':'none';
   renderTotals();cRender();
 }
 function isOld(){return identity==='old';}
@@ -1327,25 +1331,26 @@ function cv(id){return document.getElementById(id).value.trim();}
 function cBuildMsg(){
   const e=CS.list[CS.selIdx],phZh=e.phase==='new'?'新月':'滿月';
   let m=`🌙 代燒預約｜${phZh}代燒\n`;
-  if(identity==='old')m+='🎁 舊客戶回購 ✦ 已套用 95 折＋塔羅解析（請小都搭配本次代燒做能量判讀）\n';
+  if(identity==='old')m+='🎁 舊客戶回購 ✦ 已套用 95 折＋塔羅解析（請小都搭配本次代燒做能量判讀）\n'+`上次代燒時間：${cv('fLastBuy')||'（待填）'}\n`;
   else if(identity==='new')m+='🌟 新客戶｜首次代燒\n';
   const od=orderSummary();if(od)m+=od+'────────────\n';
   m+=`代燒日期：${fmtFull(e.date)} ${e.sign}座${phZh}\n`;
   if(rush)m+='⚡ 急單代燒：不等吉日，3–5天內製作＋祝福提前點燃\n';
   const me=cv('fMe'),you=cv('fYou'),feat=cv('fFeat'),wish=cv('fWish'),sign=cv('fSign');
   m+='────────────\n';
-  m+=`我的姓名 & 生日：${me||'（待填）'}\n聯絡方式（LINE ID／手機）：${cv('fContact')||'（待填）'}\n對方姓名 & 生日：${you||'—'}\n對方特徵：${feat?'\n'+feat:'—'}\n心願：${wish?'\n'+wish:'（待填）'}\n`;
+  m+=`我的姓名 & 生日：${me||'（待填）'}\nIG 帳號：${cv('fContact')||'（待填）'}\n對方姓名 & 生日：${you||'—'}\n對方特徵：${feat?'\n'+feat:'—'}\n心願：${wish?'\n'+wish:'（待填）'}\n`;
   m+='────────────\n'+`許願日期 & 簽名：${fmtFull(e.date)}　${sign||'（簽名）'}`;
   if(MODE!=='combo'&&document.getElementById('c-chk'))m+='\n────────────\n'+payLines('c',cart.length?fmtNT(orderFinal()):'—');
   return m;
 }
 function selectionReason(){
   if(!identity)return '請先選擇「新客戶 / 舊客戶」';
+  if(identity==='old'&&!cv('fLastBuy'))return '請填寫「上次代燒大約什麼時候」';
   if(!cart.length)return '請至少加入一項蠟燭';
   if(!lowMet())return '未達低消 '+fmtNT(LOWSPEND)+'，請再加入蠟燭';
   return '';
 }
-function fillReason(){if(!cv('fMe'))return '請填寫「姓名 & 生日」';if(!cv('fContact'))return '請填寫「LINE ID 或手機」';if(!cv('fWish'))return '請填寫「心願」';return '';}
+function fillReason(){if(!cv('fMe'))return '請填寫「姓名 & 生日」';if(!cv('fContact'))return '請填寫「IG 帳號」';if(!cv('fWish'))return '請填寫「心願」';return '';}
 function cNext(){if(selectionReason())return;if(MODE==='combo'&&RS.svc==='text'){show('r2b');rValidate();}else show('c2');}
 function cRender(){
   const has=cart.length>0,amt=has?fmtNT(orderFinal()):'—';
