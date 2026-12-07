@@ -586,7 +586,7 @@ body.combo .no-combo{display:none}
     <div class="sec-head"><span class="tag">STEP 02 ｜ 占卜問卷</span><h2>寫下你想問的事</h2><p class="hint">越詳細，小都解牌會越精準。填完會自動整理成 LINE 訊息 ✨</p></div>
     <div class="field"><label>姓名或綽號<span class="req">必填</span></label><input id="t-name" placeholder="請輸入姓名或綽號" oninput="rValidate()"></div>
     <div class="field"><label>性別、星座<span class="req">必填</span></label><input id="t-gender" placeholder="例：女、天蠍座" oninput="rValidate()"></div>
-    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。IG 帳號在 IG「個人檔案」頁最上方就看得到（@ 後面那串英文）。</div><input id="t-contact" placeholder="例：@xiaomei123" oninput="rValidate()"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="t-contact" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/" oninput="rValidate()"></div>
     <div class="field"><label>事情的經過／阻礙<span class="req">必填</span></label><textarea id="t-bg" placeholder="請描述事情的來龍去脈或目前的阻礙" style="min-height:110px" oninput="rValidate()"></textarea></div>
     <div class="field"><label>想透過塔羅牌知道什麼未來方向<span class="req">必填</span></label><textarea id="t-q" placeholder="你想知道的方向或問題" oninput="rValidate()"></textarea></div>
     <div class="form-sub">💕 感情補充題問區<small>單身者問桃花不用填</small></div>
@@ -635,7 +635,7 @@ body.combo .no-combo{display:none}
     </div></div>
     <div class="pstep"><div class="no">3</div><div class="b"><div class="t">填寫匯款資訊，送出給小都</div><div class="d">匯款、填完發票表單後，填寫下面資料按送出，小都會直接收到通知並幫你對帳。</div></div></div>
     <div class="field"><label>姓名<span class="req">必填</span></label><input id="o-name" placeholder="你的姓名" oninput="flowRender('o')"></div>
-    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都對帳後會用 IG 私訊聯絡你。IG 帳號在 IG「個人檔案」頁最上方就看得到（@ 後面那串英文）。</div><input id="o-contact" placeholder="例：@xiaomei123" oninput="flowRender('o')"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都對帳後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="o-contact" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/" oninput="flowRender('o')"></div>
     <div class="field"><label>匯款銀行<span class="req">必填</span></label><input id="o-bank" placeholder="例：國泰世華、中國信託、郵局" oninput="flowRender('o')"></div>
     <div class="field"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="o-last5" inputmode="numeric" maxlength="5" placeholder="例：12345" oninput="this.value=this.value.replace(/\D/g,'');flowRender('o')"></div>
     <label class="chkrow"><input type="checkbox" id="o-chk" onchange="flowRender('o')"><span>我已完成匯款，也填好發票表單了</span></label>
@@ -769,7 +769,7 @@ body.combo .no-combo{display:none}
   <div class="sec" style="padding-top:22px">
     <div class="sec-head"><span class="tag">04 ｜ 填寫許願資料</span><h2>越具體，能量越聚焦</h2></div>
     <div class="field"><label>我的姓名 &amp; 生日<span class="req">必填</span></label><div class="tip">請填國曆。例：王小明 1990/03/15</div><input id="fMe" oninput="cRender()" placeholder="姓名 + 國曆生日"></div>
-    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。IG 帳號在 IG「個人檔案」頁最上方就看得到（@ 後面那串英文）。</div><input id="fContact" oninput="cRender()" placeholder="例：@xiaomei123"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="fContact" oninput="cRender()" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/"></div>
     <div class="field"><label>對方姓名 &amp; 生日<span class="opt-t">選填</span></label><div class="tip">感情／復合類代燒請填；不知道生日可留空。例：李大華 1988/07/22</div><input id="fYou" oninput="cRender()" placeholder="對方姓名 + 生日（可留空）"></div>
     <div class="field"><label>對方特徵<span class="opt-t">選填</span></label><div class="tip">外型、個性、你們現在的關係狀態…寫得越具體，越能幫能量鎖定對象。</div><textarea id="fFeat" oninput="cRender()" placeholder="例：178公分、戴眼鏡、個性悶騷，目前是曖昧中的同事…"></textarea></div>
     <div class="field"><label>心願<span class="req">必填</span></label><div class="tip">用「肯定句」寫出你想實現的結果，像它已經發生一樣。<br>例：「我和○○順利復合，感情穩定升溫。」</div><textarea id="fWish" oninput="cRender()" placeholder="寫下你最想成真的那件事…"></textarea></div>
