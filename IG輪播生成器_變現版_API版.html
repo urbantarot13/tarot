@@ -295,7 +295,7 @@ var b=document.createElement('button');b.type='button';b.className='btn'+(ok?'':
 function msg(a,t){try{var box=document.getElementById('modalBox');if(!box)return;var p=box.querySelector('.xdDlMsg');if(!p){p=document.createElement('p');p.className='hint xdDlMsg';p.style.cssText='color:#A4453B;background:#FBEFEC;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.7';var row=box.querySelector('.row');if(row&&row.parentNode)row.parentNode.insertBefore(p,row.nextSibling);else box.insertBefore(p,box.firstChild)}p.innerHTML=t}catch(e){}}
 var HELP='b>按了沒開始下載？/b>這個生成器的「下載權限」沒有開。請回到 Claude 對話說：b>「幫我把小都輪播生成器的下載權限打開」/b>，Claude 補好之後，把生成器關掉再重新打開就能下載。br>急著用的話：電腦在圖片上b>按右鍵 → 另存圖片/b>，一張一張存。';
 document.addEventListener('click',async function(e){var a=e.target&&e.target.closest&&e.target.closest('#modalBox a[download]');if(!a)return;
-  if(xdMobileish()&&/存第|存成/.test(a.textContent))return;
+  if(xdMobileish()&&a.__xdShare){e.preventDefault();e.stopPropagation();a.__xdShare();return}if(xdMobileish()&&/存第|存成/.test(a.textContent))return;
   e.preventDefault();e.stopPropagation();
   if(a.dataset.busy)return;a.dataset.busy='1';
   var name=a.getAttribute('download')||'download',href=a.href,lab=a.textContent,dl=null;
@@ -304,9 +304,9 @@ document.addEventListener('click',async function(e){var a=e.target&&e.target.clo
     catch(x){a.textContent=lab;delete a.dataset.busy;if(x&&x.code==='declined')return;msg(a,'b>系統下載沒成功/b>（'+String((x&&(x.code||x.message))||'原因不明').replace(/[>&]/g,'')+'）。br>'+HELP);return}}
   delete a.dataset.busy;
   try{var t=document.createElement('a');t.href=href;t.download=name;t.style.display='none';document.body.appendChild(t);t.click();setTimeout(function(){t.remove()},0)}catch(x){}
-  msg(a,HELP);
+  msg(a,(function(){try{return parent.XD_NODL_HELP}catch(x){return ''}})()||HELP);
 },true)})();
-function xdShareFiles(list,isVideo){try{var box=document.getElementById('modalBox');if(!box)return;var row=box.querySelector('.row');var fs=list.filter(function(x){return x&&x.blob}).map(function(x){return new File([x.blob],x.name,{type:x.blob.type||(isVideo?'video/mp4':'image/png')})});if(!fs.length)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}var p=document.createElement('p');p.className='hint';p.style.marginTop='8px';var what=isVideo?'影片':'圖片';if(ok){var b=document.createElement('button');b.className='btn primary';b.textContent='📲 存到手機相簿';b.onclick=async function(){try{await navigator.share({files:fs})}catch(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>'+(isVideo?'請改用電腦版 Chrome 錄製，再傳到手機。':'請按「📸 截圖模式」截圖存下來，或改用電腦下載。')}};if(row)row.insertBefore(b,row.firstChild);if(!isVideo&&xdMobileish())xdShotWire(box,row,true);p.innerHTML='b>手機：/b>按「📲 存到手機相簿」→ iPhone 選「儲存影像」或「儲存影片」；Android 選相簿或「下載」。'}else{p.innerHTML=isVideo?'b>手機：/b>影片不能長按存，這個環境也不支援直接存，請改用電腦版 Chrome 錄製，再傳到手機。':(xdMobileish()&&xdShotWire(box,row,false),'b>手機（iPhone Claude App）：/b>這裡不能直接存圖，也不能長按。請按「📸 截圖模式」→ 一張一張全螢幕顯示，等字消失後同時按b>側邊鍵＋音量上/b>截圖，再到相簿裁切。br>Android 可以試試長按圖片 →「下載圖片」。用電腦開可以直接下載。')}if(row)row.parentNode.insertBefore(p,row.nextSibling);else box.appendChild(p)}catch(e){}}/script>style>img[data-xsrc]{background:linear-gradient(135deg,#eef2ef,#e3e9e5)}/style>script>
+function xdShareFiles(list,isVideo){try{var box=document.getElementById('modalBox');if(!box)return;var row=box.querySelector('.row');var fs=list.filter(function(x){return x&&x.blob}).map(function(x){return new File([x.blob],x.name,{type:x.blob.type||(isVideo?'video/mp4':'image/png')})});if(!fs.length)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}var p=document.createElement('p');p.className='hint';p.style.marginTop='8px';var what=isVideo?'影片':'圖片';if(ok){var b=document.createElement('button');b.className='btn primary';b.textContent='📲 存到手機相簿';b.onclick=async function(){try{await navigator.share({files:fs})}catch(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>'+(isVideo?'請改用電腦版 Chrome 錄製，再傳到手機。':'請按「📸 截圖模式」截圖存下來，或改用電腦下載。')}};if(row)row.insertBefore(b,row.firstChild);if(xdMobileish()){var sh=function(list){return function(){navigator.share({files:list}).catch(function(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>請按「📸 截圖模式」截圖，或改用電腦下載。'})}};var as=[].slice.call(box.querySelectorAll('a[download]'));var one=as.filter(function(a){return /存第|存成/.test(a.textContent)});one.forEach(function(a,k){if(fs[k])a.__xdShare=sh([fs[k]])});as.filter(function(a){return one.indexOf(a)0}).forEach(function(a){a.__xdShare=sh(fs)})}if(!isVideo&&xdMobileish())xdShotWire(box,row,true);p.innerHTML='b>手機：/b>按「📲 存到手機相簿」→ iPhone 選「儲存影像」或「儲存影片」；Android 選相簿或「下載」。'}else{p.innerHTML=isVideo?'b>手機：/b>影片不能長按存，這個環境也不支援直接存，請改用電腦版 Chrome 錄製，再傳到手機。':(xdMobileish()&&xdShotWire(box,row,false),'b>手機（iPhone Claude App）：/b>這裡不能直接存圖，也不能長按。請按「📸 截圖模式」→ 一張一張全螢幕顯示，等字消失後同時按b>側邊鍵＋音量上/b>截圖，再到相簿裁切。br>Android 可以試試長按圖片 →「下載圖片」。用電腦開可以直接下載。')}if(row)row.parentNode.insertBefore(p,row.nextSibling);else box.appendChild(p)}catch(e){}}/script>style>img[data-xsrc]{background:linear-gradient(135deg,#eef2ef,#e3e9e5)}/style>script>
 (function(){
 if(window.__xdThumb)return;window.__xdThumb=1;
 var T={},Q=[],busy=false,io=null;
@@ -2596,7 +2596,7 @@ function fileBase(){
 async function deliver(files){
   let why='';
   const dl=(window.claude&&window.claude.use)?await dlCap():null;
-  if(!dl) why='（這個成品沒有開下載權限，所以改用下面的方式存）';
+  if(!dl) why=(function(){try{return parent.XD_NODL_WHY}catch(e){return ''}})()||'（這個成品沒有開下載權限，所以改用下面的方式存）';
   if(dl){
     try{
       if(files.length===1){ await dl.save({filename:files[0].name,data:files[0].blob}) }
@@ -3637,7 +3637,7 @@ var b=document.createElement('button');b.type='button';b.className='btn'+(ok?'':
 function msg(a,t){try{var box=document.getElementById('modalBox');if(!box)return;var p=box.querySelector('.xdDlMsg');if(!p){p=document.createElement('p');p.className='hint xdDlMsg';p.style.cssText='color:#A4453B;background:#FBEFEC;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.7';var row=box.querySelector('.row');if(row&&row.parentNode)row.parentNode.insertBefore(p,row.nextSibling);else box.insertBefore(p,box.firstChild)}p.innerHTML=t}catch(e){}}
 var HELP='b>按了沒開始下載？/b>這個生成器的「下載權限」沒有開。請回到 Claude 對話說：b>「幫我把小都輪播生成器的下載權限打開」/b>，Claude 補好之後，把生成器關掉再重新打開就能下載。br>急著用的話：電腦在圖片上b>按右鍵 → 另存圖片/b>，一張一張存。';
 document.addEventListener('click',async function(e){var a=e.target&&e.target.closest&&e.target.closest('#modalBox a[download]');if(!a)return;
-  if(xdMobileish()&&/存第|存成/.test(a.textContent))return;
+  if(xdMobileish()&&a.__xdShare){e.preventDefault();e.stopPropagation();a.__xdShare();return}if(xdMobileish()&&/存第|存成/.test(a.textContent))return;
   e.preventDefault();e.stopPropagation();
   if(a.dataset.busy)return;a.dataset.busy='1';
   var name=a.getAttribute('download')||'download',href=a.href,lab=a.textContent,dl=null;
@@ -3646,9 +3646,9 @@ document.addEventListener('click',async function(e){var a=e.target&&e.target.clo
     catch(x){a.textContent=lab;delete a.dataset.busy;if(x&&x.code==='declined')return;msg(a,'b>系統下載沒成功/b>（'+String((x&&(x.code||x.message))||'原因不明').replace(/[>&]/g,'')+'）。br>'+HELP);return}}
   delete a.dataset.busy;
   try{var t=document.createElement('a');t.href=href;t.download=name;t.style.display='none';document.body.appendChild(t);t.click();setTimeout(function(){t.remove()},0)}catch(x){}
-  msg(a,HELP);
+  msg(a,(function(){try{return parent.XD_NODL_HELP}catch(x){return ''}})()||HELP);
 },true)})();
-function xdShareFiles(list,isVideo){try{var box=document.getElementById('modalBox');if(!box)return;var row=box.querySelector('.row');var fs=list.filter(function(x){return x&&x.blob}).map(function(x){return new File([x.blob],x.name,{type:x.blob.type||(isVideo?'video/mp4':'image/png')})});if(!fs.length)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}var p=document.createElement('p');p.className='hint';p.style.marginTop='8px';var what=isVideo?'影片':'圖片';if(ok){var b=document.createElement('button');b.className='btn primary';b.textContent='📲 存到手機相簿';b.onclick=async function(){try{await navigator.share({files:fs})}catch(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>'+(isVideo?'請改用電腦版 Chrome 錄製，再傳到手機。':'請按「📸 截圖模式」截圖存下來，或改用電腦下載。')}};if(row)row.insertBefore(b,row.firstChild);if(!isVideo&&xdMobileish())xdShotWire(box,row,true);p.innerHTML='b>手機：/b>按「📲 存到手機相簿」→ iPhone 選「儲存影像」或「儲存影片」；Android 選相簿或「下載」。'}else{p.innerHTML=isVideo?'b>手機：/b>影片不能長按存，這個環境也不支援直接存，請改用電腦版 Chrome 錄製，再傳到手機。':(xdMobileish()&&xdShotWire(box,row,false),'b>手機（iPhone Claude App）：/b>這裡不能直接存圖，也不能長按。請按「📸 截圖模式」→ 一張一張全螢幕顯示，等字消失後同時按b>側邊鍵＋音量上/b>截圖，再到相簿裁切。br>Android 可以試試長按圖片 →「下載圖片」。用電腦開可以直接下載。')}if(row)row.parentNode.insertBefore(p,row.nextSibling);else box.appendChild(p)}catch(e){}}/script>style>img[data-xsrc]{background:linear-gradient(135deg,#eef2ef,#e3e9e5)}/style>script>
+function xdShareFiles(list,isVideo){try{var box=document.getElementById('modalBox');if(!box)return;var row=box.querySelector('.row');var fs=list.filter(function(x){return x&&x.blob}).map(function(x){return new File([x.blob],x.name,{type:x.blob.type||(isVideo?'video/mp4':'image/png')})});if(!fs.length)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}var p=document.createElement('p');p.className='hint';p.style.marginTop='8px';var what=isVideo?'影片':'圖片';if(ok){var b=document.createElement('button');b.className='btn primary';b.textContent='📲 存到手機相簿';b.onclick=async function(){try{await navigator.share({files:fs})}catch(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>'+(isVideo?'請改用電腦版 Chrome 錄製，再傳到手機。':'請按「📸 截圖模式」截圖存下來，或改用電腦下載。')}};if(row)row.insertBefore(b,row.firstChild);if(xdMobileish()){var sh=function(list){return function(){navigator.share({files:list}).catch(function(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>請按「📸 截圖模式」截圖，或改用電腦下載。'})}};var as=[].slice.call(box.querySelectorAll('a[download]'));var one=as.filter(function(a){return /存第|存成/.test(a.textContent)});one.forEach(function(a,k){if(fs[k])a.__xdShare=sh([fs[k]])});as.filter(function(a){return one.indexOf(a)0}).forEach(function(a){a.__xdShare=sh(fs)})}if(!isVideo&&xdMobileish())xdShotWire(box,row,true);p.innerHTML='b>手機：/b>按「📲 存到手機相簿」→ iPhone 選「儲存影像」或「儲存影片」；Android 選相簿或「下載」。'}else{p.innerHTML=isVideo?'b>手機：/b>影片不能長按存，這個環境也不支援直接存，請改用電腦版 Chrome 錄製，再傳到手機。':(xdMobileish()&&xdShotWire(box,row,false),'b>手機（iPhone Claude App）：/b>這裡不能直接存圖，也不能長按。請按「📸 截圖模式」→ 一張一張全螢幕顯示，等字消失後同時按b>側邊鍵＋音量上/b>截圖，再到相簿裁切。br>Android 可以試試長按圖片 →「下載圖片」。用電腦開可以直接下載。')}if(row)row.parentNode.insertBefore(p,row.nextSibling);else box.appendChild(p)}catch(e){}}/script>style>img[data-xsrc]{background:linear-gradient(135deg,#eef2ef,#e3e9e5)}/style>script>
 (function(){
 if(window.__xdThumb)return;window.__xdThumb=1;
 var T={},Q=[],busy=false,io=null;
@@ -5657,7 +5657,7 @@ function fileBase(){
 async function deliver(files){
   let why='';
   const dl=(window.claude&&window.claude.use)?await dlCap():null;
-  if(!dl) why='（這個成品沒有開下載權限，所以改用下面的方式存）';
+  if(!dl) why=(function(){try{return parent.XD_NODL_WHY}catch(e){return ''}})()||'（這個成品沒有開下載權限，所以改用下面的方式存）';
   if(dl){
     try{
       if(files.length===1){ await dl.save({filename:files[0].name,data:files[0].blob}) }
@@ -6696,7 +6696,7 @@ var b=document.createElement('button');b.type='button';b.className='btn'+(ok?'':
 function msg(a,t){try{var box=document.getElementById('modalBox');if(!box)return;var p=box.querySelector('.xdDlMsg');if(!p){p=document.createElement('p');p.className='hint xdDlMsg';p.style.cssText='color:#A4453B;background:#FBEFEC;border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.7';var row=box.querySelector('.row');if(row&&row.parentNode)row.parentNode.insertBefore(p,row.nextSibling);else box.insertBefore(p,box.firstChild)}p.innerHTML=t}catch(e){}}
 var HELP='b>按了沒開始下載？/b>這個生成器的「下載權限」沒有開。請回到 Claude 對話說：b>「幫我把小都輪播生成器的下載權限打開」/b>，Claude 補好之後，把生成器關掉再重新打開就能下載。br>急著用的話：電腦在圖片上b>按右鍵 → 另存圖片/b>，一張一張存。';
 document.addEventListener('click',async function(e){var a=e.target&&e.target.closest&&e.target.closest('#modalBox a[download]');if(!a)return;
-  if(xdMobileish()&&/存第|存成/.test(a.textContent))return;
+  if(xdMobileish()&&a.__xdShare){e.preventDefault();e.stopPropagation();a.__xdShare();return}if(xdMobileish()&&/存第|存成/.test(a.textContent))return;
   e.preventDefault();e.stopPropagation();
   if(a.dataset.busy)return;a.dataset.busy='1';
   var name=a.getAttribute('download')||'download',href=a.href,lab=a.textContent,dl=null;
@@ -6705,9 +6705,9 @@ document.addEventListener('click',async function(e){var a=e.target&&e.target.clo
     catch(x){a.textContent=lab;delete a.dataset.busy;if(x&&x.code==='declined')return;msg(a,'b>系統下載沒成功/b>（'+String((x&&(x.code||x.message))||'原因不明').replace(/[>&]/g,'')+'）。br>'+HELP);return}}
   delete a.dataset.busy;
   try{var t=document.createElement('a');t.href=href;t.download=name;t.style.display='none';document.body.appendChild(t);t.click();setTimeout(function(){t.remove()},0)}catch(x){}
-  msg(a,HELP);
+  msg(a,(function(){try{return parent.XD_NODL_HELP}catch(x){return ''}})()||HELP);
 },true)})();
-function xdShareFiles(list,isVideo){try{var box=document.getElementById('modalBox');if(!box)return;var row=box.querySelector('.row');var fs=list.filter(function(x){return x&&x.blob}).map(function(x){return new File([x.blob],x.name,{type:x.blob.type||(isVideo?'video/mp4':'image/png')})});if(!fs.length)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}var p=document.createElement('p');p.className='hint';p.style.marginTop='8px';var what=isVideo?'影片':'圖片';if(ok){var b=document.createElement('button');b.className='btn primary';b.textContent='📲 存到手機相簿';b.onclick=async function(){try{await navigator.share({files:fs})}catch(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>'+(isVideo?'請改用電腦版 Chrome 錄製，再傳到手機。':'請按「📸 截圖模式」截圖存下來，或改用電腦下載。')}};if(row)row.insertBefore(b,row.firstChild);if(!isVideo&&xdMobileish())xdShotWire(box,row,true);p.innerHTML='b>手機：/b>按「📲 存到手機相簿」→ iPhone 選「儲存影像」或「儲存影片」；Android 選相簿或「下載」。'}else{p.innerHTML=isVideo?'b>手機：/b>影片不能長按存，這個環境也不支援直接存，請改用電腦版 Chrome 錄製，再傳到手機。':(xdMobileish()&&xdShotWire(box,row,false),'b>手機（iPhone Claude App）：/b>這裡不能直接存圖，也不能長按。請按「📸 截圖模式」→ 一張一張全螢幕顯示，等字消失後同時按b>側邊鍵＋音量上/b>截圖，再到相簿裁切。br>Android 可以試試長按圖片 →「下載圖片」。用電腦開可以直接下載。')}if(row)row.parentNode.insertBefore(p,row.nextSibling);else box.appendChild(p)}catch(e){}}/script>style>img[data-xsrc]{background:linear-gradient(135deg,#eef2ef,#e3e9e5)}/style>script>
+function xdShareFiles(list,isVideo){try{var box=document.getElementById('modalBox');if(!box)return;var row=box.querySelector('.row');var fs=list.filter(function(x){return x&&x.blob}).map(function(x){return new File([x.blob],x.name,{type:x.blob.type||(isVideo?'video/mp4':'image/png')})});if(!fs.length)return;var ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:fs}))}catch(e){}var p=document.createElement('p');p.className='hint';p.style.marginTop='8px';var what=isVideo?'影片':'圖片';if(ok){var b=document.createElement('button');b.className='btn primary';b.textContent='📲 存到手機相簿';b.onclick=async function(){try{await navigator.share({files:fs})}catch(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>'+(isVideo?'請改用電腦版 Chrome 錄製，再傳到手機。':'請按「📸 截圖模式」截圖存下來，或改用電腦下載。')}};if(row)row.insertBefore(b,row.firstChild);if(xdMobileish()){var sh=function(list){return function(){navigator.share({files:list}).catch(function(e){if(e&&e.name==='AbortError')return;p.innerHTML='b>這支手機沒辦法直接存'+what+'。/b>請按「📸 截圖模式」截圖，或改用電腦下載。'})}};var as=[].slice.call(box.querySelectorAll('a[download]'));var one=as.filter(function(a){return /存第|存成/.test(a.textContent)});one.forEach(function(a,k){if(fs[k])a.__xdShare=sh([fs[k]])});as.filter(function(a){return one.indexOf(a)0}).forEach(function(a){a.__xdShare=sh(fs)})}if(!isVideo&&xdMobileish())xdShotWire(box,row,true);p.innerHTML='b>手機：/b>按「📲 存到手機相簿」→ iPhone 選「儲存影像」或「儲存影片」；Android 選相簿或「下載」。'}else{p.innerHTML=isVideo?'b>手機：/b>影片不能長按存，這個環境也不支援直接存，請改用電腦版 Chrome 錄製，再傳到手機。':(xdMobileish()&&xdShotWire(box,row,false),'b>手機（iPhone Claude App）：/b>這裡不能直接存圖，也不能長按。請按「📸 截圖模式」→ 一張一張全螢幕顯示，等字消失後同時按b>側邊鍵＋音量上/b>截圖，再到相簿裁切。br>Android 可以試試長按圖片 →「下載圖片」。用電腦開可以直接下載。')}if(row)row.parentNode.insertBefore(p,row.nextSibling);else box.appendChild(p)}catch(e){}}/script>style>img[data-xsrc]{background:linear-gradient(135deg,#eef2ef,#e3e9e5)}/style>script>
 (function(){
 if(window.__xdThumb)return;window.__xdThumb=1;
 var T={},Q=[],busy=false,io=null;
@@ -8286,7 +8286,7 @@ function dlHref(b){ const u=URL.createObjectURL(b); _urls.push(u); return u }
 async function deliver(files){
   let why='';
   const dl=(window.claude&&window.claude.use)?await dlCap():null;
-  if(!dl) why='（這個成品沒有開下載權限，所以改用下面的方式存）';
+  if(!dl) why=(function(){try{return parent.XD_NODL_WHY}catch(e){return ''}})()||'（這個成品沒有開下載權限，所以改用下面的方式存）';
   if(dl){
     try{
       if(files.length===1){ await dl.save({filename:files[0].name,data:files[0].blob}) }
@@ -8794,8 +8794,12 @@ html.xdShotOn #sh{display:none!important}html.xdShotOn #main{top:0!important}
     var u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=o.filename||'download'; a.style.display='none';
     document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(u) },4000); return true }};
 
+  // 手機：不直接下載（ZIP 只會進「檔案」、而且生成後才觸發常被擋），改跳存檔視窗用分享存進相簿
+  function mobile(){ try{ return matchMedia('(pointer:coarse)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent) }catch(e){ return false } }
+  window.XD_NODL_WHY='（手機請按「📲 存到手機相簿」→ iPhone 選「儲存影像」，就會存進相簿。）';
+  window.XD_NODL_HELP='<b>手機下載的檔案</b>會在「檔案」App →「下載項目」，不會進相簿。要存進相簿請按「📲 存到手機相簿」，或「📸 截圖模式」。';
   if(!window.claude||!window.claude.use){
-    window.claude={use:async function(n){ if(n==='sample') return sample; if(n==='downloads') return downloads; return null }};
+    window.claude={use:async function(n){ if(n==='sample') return sample; if(n==='downloads') return mobile()?null:downloads; return null }};
   }
 
   var btn=document.createElement('button'); btn.type='button'; btn.className='xkbtn'; btn.id='xkBtn';
