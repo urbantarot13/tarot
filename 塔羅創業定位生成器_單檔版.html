@@ -377,18 +377,28 @@ const MODELS_QUICK=['claude-haiku-5-5','claude-haiku-4-5','claude-3-5-haiku-late
 let apiKey='';try{apiKey=localStorage.getItem(API_KEY_STORE)||''}catch(e){}
 let ai=apiKey?'on':'off';
 function aiOK(){return !!apiKey}
-function parseJSON(text){let t=String(text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
- try{return JSON.parse(t)}catch(e){}
- const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}
+/* 把 AI 回的 JSON 修乾淨：字串裡的換行、沒跳脫的引號、全形引號、多餘逗號都會自動修 */
+function repairJSON(t){let o='',inS=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(!inS){if(c==='"'||c==='“'||c==='”'){inS=true;o+='"'}else o+=c;continue}
+  if(c==='\\'){const n=t[i+1];if(n!==undefined&&'"\\/bfnrtu'.includes(n)){o+=c+n;i++}else o+='\\\\';continue}
+  if(c==='\n'){o+='\\n';continue} if(c==='\r')continue; if(c==='\t'){o+='\\t';continue}
+  if(c==='"'||c==='”'){let j=i+1;while(j<t.length&&/\s/.test(t[j]))j++;const n=t[j];
+   if(n===undefined||n===','||n===':'||n==='}'||n===']'){inS=false;o+='"'}else o+=(c==='"'?'\\"':c);continue}
+  o+=c}
+ return o.replace(/,\s*([}\]])/g,'$1')}
+function parseJSON(text){let t=String(text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();
+ const a=t.indexOf('{'),b=t.lastIndexOf('}');const core=(a>=0&&b>a)?t.slice(a,b+1):t;
+ for(const c of [t,core]){try{return JSON.parse(c)}catch(e){}try{return JSON.parse(repairJSON(c))}catch(e){}}
  throw{code:'invalid_json'}}
 async function callClaude(prompt,opts={}){
  const models=opts.modelTier==='quick'?MODELS_QUICK:MODELS_MAIN;let last=null;
  for(const model of models){let res;
   try{res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opts.signal,
    headers:{'content-type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-   body:JSON.stringify({model,max_tokens:opts.maxTokens||(opts.modelTier==='quick'?700:4096),messages:[{role:'user',content:prompt}]})})}
+   body:JSON.stringify({model,max_tokens:Math.min(/3-5|3-7/.test(model)?8192:64000,opts.maxTokens||(opts.modelTier==='quick'?1500:8000)),messages:[{role:'user',content:prompt}]})})}
   catch(e){if(e&&e.name==='AbortError')throw e;throw{code:'network'}}
-  if(res.ok){const d=await res.json();return (d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('')}
+  if(res.ok){const d=await res.json();const txt=(d.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');if(opts.meta)return{text:txt,stop:d.stop_reason};return txt}
   let body={};try{body=await res.json()}catch(e){}
   const msg=(body.error&&body.error.message)||'';
   if(res.status===401)throw{code:'invalid_key'};
@@ -400,7 +410,15 @@ async function callClaude(prompt,opts={}){
   throw{code:'http',msg}}
  throw last||{code:'model'}}
 async function askJSON(prompt,opts={}){if(!aiOK())throw{code:'not_granted'};
- const text=await callClaude(prompt+'\n\n只輸出 JSON 本身，不要加任何說明文字或 ``` 標記。',opts);return parseJSON(text)}
+ const full=prompt+'\n\n只輸出 JSON 本身，不要加任何說明文字或 ``` 標記。字串裡面如果要引用文字，請用「」，不要用英文雙引號；換行請寫成 \\n。';
+ let lastErr={code:'invalid_json'};
+ for(let tryN=0;tryN<2;tryN++){
+  const big=tryN>0&&lastErr.code==='too_long';
+  const r=await callClaude(full,{...opts,meta:true,maxTokens:big?16000:opts.maxTokens});
+  const ok=v=>!opts.validate||opts.validate(v);
+  if(r.stop==='max_tokens'){lastErr={code:'too_long'};try{const v=parseJSON(r.text);if(ok(v))return v}catch(e){}continue}
+  try{const v=parseJSON(r.text);if(ok(v))return v;lastErr={code:'invalid_json'}}catch(e){lastErr={code:'invalid_json'}}}
+ throw{code:'invalid_json'}}
 const ERRTXT={rate_limited:'用太頻繁了，休息一分鐘再按一次',overloaded:'AI 現在很忙，等一分鐘再按一次',invalid_json:'AI 回覆格式跑掉了，再按一次試試',network:'網路連不上 Anthropic，檢查一下網路再試一次',model:'目前的模型用不了，請跟小都說',forbidden:'這把 API Key 沒有權限，請換一把',http:'AI 回覆出錯了，再按一次試試'};
 function aiErr(e){const c=e&&e.code;if(c==='cancelled'||c==='aborted'||(e&&e.name==='AbortError'))return;
  if(c==='not_granted'){toast('還沒貼 API Key，先用範本模式');return}
@@ -452,7 +470,9 @@ function renderSteps(){const done={interview:S.qi>=QUESTIONS.length,niche:!!S.ni
  $('#steps').innerHTML=TABS.map(([k,l],i)=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${S.tab===k}"><b>${i<4?i+1:'✦'}</b>${l}${done[k]?'<span class="dot" aria-label="已完成"></span>':''}</button>`).join('')}
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;go(b.dataset.tab)});
 function go(t){S.tab=t;save();render();window.scrollTo({top:0})}
-$('#resetBtn').addEventListener('click',()=>{const b=$('#resetBtn');if(b.dataset.arm){S=fresh();save();render();toast('已清空，重新開始');delete b.dataset.arm;b.textContent='重新開始';return}
+/* 清空或換資料時，把還在跑的 AI 停掉，避免舊結果寫回來 */
+let runId=0;function stopAI(){runId++;try{ctl&&ctl.abort()}catch(e){}ctl=null;busy=null}
+$('#resetBtn').addEventListener('click',()=>{const b=$('#resetBtn');if(b.dataset.arm){stopAI();S=fresh();save();render();toast('已清空，重新開始');delete b.dataset.arm;b.textContent='重新開始';return}
  b.dataset.arm='1';b.textContent='再按一次確認清空';setTimeout(()=>{delete b.dataset.arm;b.textContent='重新開始'},3000)});
 function renderPill(){const p=$('#aiPill');p.className='pill '+(ai==='on'?'on':'off');p.querySelector('span').textContent=ai==='on'?'AI 已連線・API 設定':'範本模式・貼上 API Key'}
 function render(){renderSteps();renderPill();renderSide();const m=$('#main');
@@ -496,7 +516,7 @@ ${S.niche?.intro?.bio||''}
 ${S.niche?.intro?.self||''}
 
 【產品鏈】
-${(S.chain||[]).map(x=>`${x.level}｜${x.name}｜${money(x.price)}｜${x.what||''}`).join('\n')}
+${(S.chain||[]).length?S.chain.map(x=>`${x.level}｜${x.name}｜${money(x.price)}｜${x.what||''}`).join('\n'):'（還沒產生）'}
 
 【7 天小行動】
 ${S.plan?S.plan.days.map(d=>`${S.done.includes(d.day)?'✅':'⬜'} Day ${d.day}　${d.title}`).join('\n'):'（還沒產生）'}
@@ -567,7 +587,8 @@ function viewNiche(){const n=S.niche;
    ${n.caution?`<div class="caution"><b>小都的誠實提醒：</b>${esc(n.caution)}</div>`:''}
   </section>
   <section class="discuss"><h2>這是你的初步定位</h2><p>帶著它到塔羅村跟小都討論，小都會幫你確認方向、調整細節。先複製定位，再到塔羅村發文貼上。</p>
-   <div class="row"><button class="btn gold" type="button" data-act="copySummary">複製我的定位</button><a class="btn" href="${COMMUNITY_URL}" target="_blank" rel="noopener">到塔羅村發文</a><button class="btn ghost" type="button" data-act="toChain">先排產品鏈 →</button></div></section>`}
+   <div class="row"><button class="btn gold" type="button" data-act="copySummary">複製我的定位</button><a class="btn" href="${COMMUNITY_URL}" target="_blank" rel="noopener">到塔羅村發文</a><button class="btn ${(S.chain||[]).length?'':'ghost'}" type="button" data-act="toChain">看產品鏈 →</button>${S.plan?'<button class="btn" type="button" data-act="toWeek">看 7 天小行動 →</button>':''}</div>
+   ${busy==='chain'?thinking('小都正在幫你排產品鏈，排好會自動接著排 7 天小行動（大約 1 分鐘）'):busy==='week'?thinking('產品鏈好了，正在排這週的 7 個小行動…'):(!(S.chain||[]).length||!S.plan)&&!busy?`<p class="small muted">產品鏈或 7 天小行動還沒排好，複製出來會是空的。<button class="btn sm gold" type="button" data-act="autoRest">幫我排好</button></p>`:''}</section>`}
  return `${exampleBanner()}<section class="panel">
   <div class="panel-head"><h2>我的定位</h2><button class="btn ${n?'':'gold'}" type="button" data-act="analyze" ${busy?'disabled':''}>${n?'重新分析':aiOK()?'幫我找定位':'用範本找定位'}</button></div>
   <p class="muted small">定位有兩種：<b>身份轉化型</b>，帶一種人從 A 走到 B，像感情復合、正緣桃花，越明確越好；<b>產品型</b>，很想賣某個商品（例如水晶手鍊），就直接主打商品的好。小都會看你的訪談和市場，給你初步定位，最後再帶去跟小都討論。</p></section>
@@ -593,8 +614,8 @@ function viewIntro(n){const it=n.intro||{};const nums=n.numbers||[];const qs=n.q
 function themesRef(){return THEMES.map(t=>`${t.key}｜${t.name}：${t.from} → ${t.to}`).join('\n')}
 function servicesRef(){return SERVICES.map(s=>`${s.name}（來源：${s.source}；參考價：${s.price}；${s.note}）`).join('\n')}
 async function analyze(){
- if(!aiOK()){applyNiche(templateNiche());render();toast('範本模式：已依你的回答套出定位');return}
- busy='niche';render();ctl=new AbortController();
+ if(!aiOK()){applyNiche(templateNiche());await genChain();genWeek();toast('範本模式：已依你的回答套出定位、產品鏈和 7 天小行動');return}
+ busy='niche';render();ctl=new AbortController();const my=runId;
  try{const r=await askJSON(`你是「小都」，台灣塔羅創業導師，做了五年塔羅品牌、帶過 200 多位學生。請根據訪談，幫這位學生找定位。
 原則：
 - 以他「真正想做的事」為主，不要硬塞他不想做的方向。
@@ -631,9 +652,15 @@ ${interviewText()}
 "intro":{"bio":"IG 簡介，3 行，用換行分開，每行 18 字內：第一行身份＋數字，第二行幫誰從 A 到 B，第三行入門服務或行動呼籲","self":"自我介紹短文，第一人稱，80 到 150 字，放進他的數字經驗、素質和未來目標，像他自己在說話"},
 "observation":"一段『聽完你說的，我有一個觀察…你覺得這個方向對嗎？』",
 "caution":"一到兩句，沒有就給空字串"}
-highlights 給 3 個。numbers 給 3 到 4 個，kind 只能是「成果」「資歷」「目標」，只能用訪談裡有的數字，不可捏造。credentials 給 2 到 3 行，每行 14 字內，可以直接放進 IG 簡介，成果優先。產品型的 product 要填：{"name":"商品名稱","who":"誰會買，具體到一種人","points":["賣點，3 個，每個 20 字內"],"why":"為什麼這個商品好、客人為什麼要跟他買，一到兩句"}；身份轉化型 product 給 null。qualities 給 3 個，從他說的話整理，每個 6 字內。`,{signal:ctl.signal});
-  if(!r||!Array.isArray(r.themes)||!r.themes.length)throw{code:'invalid_json'};applyNiche(r)}
- catch(e){aiErr(e)}busy=null;render()}
+highlights 給 3 個。numbers 給 3 到 4 個，kind 只能是「成果」「資歷」「目標」，只能用訪談裡有的數字，不可捏造。credentials 給 2 到 3 行，每行 14 字內，可以直接放進 IG 簡介，成果優先。產品型的 product 要填：{"name":"商品名稱","who":"誰會買，具體到一種人","points":["賣點，3 個，每個 20 字內"],"why":"為什麼這個商品好、客人為什麼要跟他買，一到兩句"}；身份轉化型 product 給 null。qualities 給 3 個，從他說的話整理，每個 6 字內。`,{signal:ctl.signal,validate:v=>v&&Array.isArray(v.themes)&&v.themes.length>0});
+  if(my!==runId)return;if(!r||!Array.isArray(r.themes)||!r.themes.length)throw{code:'invalid_json'};applyNiche(r)}
+ catch(e){if(my!==runId)return;aiErr(e);busy=null;render();return}busy=null;render();
+ await autoRest()}
+/* 找完定位後，自動接著排產品鏈和 7 天小行動 */
+async function autoRest(){if(!curTheme()||busy)return;const my=runId;
+ if(!(S.chain||[]).length){toast('定位好了！小都接著幫你排產品鏈…');await genChain()}
+ if(my!==runId)return;if((S.chain||[]).length&&!S.plan){toast('產品鏈好了！接著排這週的 7 個小行動…');await genWeek()}
+ if((S.chain||[]).length&&S.plan)toast('產品鏈和 7 天小行動都排好了，可以複製定位了')}
 function applyNiche(r){S.niche=r;S.themeIdx=Math.min(Number(r.recommended)||0,r.themes.length-1);S.card={...S.card,...Object.fromEntries(Object.entries(r.card||{}).filter(([k,v])=>v))};S.chain=[];S.plan=null;S.done=[];save()}
 function pickTheme(i){S.themeIdx=i;const t=S.niche.themes[i];S.card.theme=t.name;S.card.from=t.from;S.card.to=t.to;S.chain=[];S.plan=null;S.done=[];save();render()}
 function matchTheme(){const txt=['really','why','who','before','after','goal'].map(ans).join(' ');const hits=THEMES.map(t=>({t,n:(txt.match(new RegExp(t.kw.source,'g'))||[]).length})).sort((a,b)=>b.n-a.n);return hits.filter(h=>h.n>0).map(h=>h.t).concat(THEMES.filter(t=>t.key==='life'))}
@@ -679,7 +706,7 @@ function goalCalc(){const g=goalMoney();const ch=(S.chain||[]).filter(x=>Number(
 function priceCheck(mx){return mx>=3000?`<p class="ok">✓ 最貴的方案 ${money(mx)}，有到 3000 以上。</p>`:`<div class="warn">最貴的方案目前是 ${money(mx)}。小都建議旗艦方案一定要 3000 以上：可以把占卜＋蠟燭代燒＋陪伴期組成一個套餐。</div>`}
 async function genChain(){const t=curTheme();
  if(!aiOK()){const base=(themeOf(t.key)||PRODUCTS.find(x=>x.key===t.key||x.name===t.name)||THEMES.find(x=>x.name===t.name)||matchTheme()[0]).chain;S.chain=base.map(([level,name,price,what])=>({level,name,price,what,source:'參考範本，請依自己的服務修改'}));S.plan=null;S.done=[];save();render();return}
- busy='chain';render();ctl=new AbortController();
+ busy='chain';render();ctl=new AbortController();const my=runId;
  try{const r=await askJSON(`你是「小都」，台灣塔羅創業導師。請幫這位學生，依照他選的身份轉化主題，排一條產品鏈。
 ${RULES}
 規則：
@@ -694,12 +721,12 @@ ${RULES}
 ${servicesRef()}
 他會的：${ans('skills')}；${ans('skillsMore')}
 他的經驗：${ans('exp')}
-只回 JSON：{"chain":[{"level":"入門","name":"","price":300,"what":"","source":""}]}`,{signal:ctl.signal});
+只回 JSON：{"chain":[{"level":"入門","name":"","price":300,"what":"","source":""}]}`,{signal:ctl.signal,validate:v=>Array.isArray(v?.chain)&&v.chain.length>0});
   if(!Array.isArray(r?.chain)||!r.chain.length)throw{code:'invalid_json'};
-  S.chain=r.chain.map(x=>({...x,price:Math.round(Number(x.price)||0)}));
+  if(my!==runId)return;S.chain=r.chain.map(x=>({...x,price:Math.round(Number(x.price)||0)}));
   const top=S.chain[S.chain.length-1];if(top&&top.price<3000)top.price=3000;
   S.plan=null;S.done=[];save()}
- catch(e){aiErr(e)}busy=null;render()}
+ catch(e){if(my!==runId)return;aiErr(e)}busy=null;render()}
 
 /* ============ 4. 7 天小行動 ============ */
 function viewWeek(){
@@ -723,7 +750,7 @@ function knowsTarot(){return [].concat(S.answers.skills||[]).includes('塔羅占
 function hasAccount(){const a=ans('account');return !!a&&!a.includes('還沒有')}
 async function genWeek(){
  if(!aiOK()){S.plan=templatePlan();S.done=[];save();render();return}
- busy='week';render();ctl=new AbortController();
+ busy='week';render();ctl=new AbortController();const my=runId;
  const tarot=knowsTarot(),acct=hasAccount();
  try{const r=await askJSON(`你是「小都」，台灣塔羅創業導師。請幫這位學生排「這一週的 7 個小行動」，讓他很明確知道今天要幹嘛，而且不會有壓力。
 ${RULES}
@@ -748,10 +775,10 @@ IG 簡介：${S.niche?.intro?.bio||''}
 三個月目標：${ans('goal')}；最擔心：${ans('fear')}
 課程清單：
 ${coursesRef()}
-只回 JSON：{"weekGoal":"這週的目標：…","days":[{"day":1,"title":"15字內","task":"","minutes":20,"output":"","habit":"","courseId":""}],"next":""}`,{signal:ctl.signal});
+只回 JSON：{"weekGoal":"這週的目標：…","days":[{"day":1,"title":"15字內","task":"","minutes":20,"output":"","habit":"","courseId":""}],"next":""}`,{signal:ctl.signal,validate:v=>Array.isArray(v?.days)&&v.days.length>=7});
   if(!Array.isArray(r?.days)||r.days.length<7)throw{code:'invalid_json'};
-  r.days=r.days.slice(0,7).map((d,i)=>({...d,day:i+1,courseId:courseOf(d.courseId)?d.courseId:''}));S.plan=r;S.done=[];save()}
- catch(e){aiErr(e)}busy=null;render()}
+  if(my!==runId)return;r.days=r.days.slice(0,7).map((d,i)=>({...d,day:i+1,courseId:courseOf(d.courseId)?d.courseId:''}));S.plan=r;S.done=[];save()}
+ catch(e){if(my!==runId)return;aiErr(e)}busy=null;render()}
 function templatePlan(){const c=S.card,ch=S.chain;const first=ch[0]||{name:'入門方案',price:300};const tarot=knowsTarot(),acct=hasAccount();
  const story='發 1 則限動：今天抽到的牌，或今天練習的一個畫面。';
  const d1={title:'完成定位，跟小都討論',task:`確認你的一句話定位和自我介紹，按右邊「複製我的定位」，貼到塔羅村跟小都討論。`,minutes:20,output:'定位卡＋自我介紹',habit:'今晚抽一張牌，寫三行：今天的我是什麼狀態。',courseId:'community'};
@@ -794,18 +821,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-the
  else if(a==='analyze')analyze();
  else if(a==='genChain')genChain();
  else if(a==='genWeek')genWeek();
+ else if(a==='autoRest')autoRest();
  else if(a==='copySummary')copy(summaryText());
  else if(a==='copyBio')copy(S.niche?.intro?.bio||'');
  else if(a==='copySelf')copy(S.niche?.intro?.self||'');
- else if(a==='loadExample'){const X=JSON.parse(JSON.stringify(EXAMPLE));S={...fresh(),answers:X.answers,niche:X.niche,card:X.niche.card,chain:X.chain,plan:X.plan,done:[1,2],qi:QUESTIONS.length,example:true,tab:'niche'};
+ else if(a==='loadExample'){if(busy){toast('小都還在整理中，等一下再按');return}stopAI();const X=JSON.parse(JSON.stringify(EXAMPLE));S={...fresh(),answers:X.answers,niche:X.niche,card:X.niche.card,chain:X.chain,plan:X.plan,done:[1,2],qi:QUESTIONS.length,example:true,tab:'niche'};
   S.log=[{from:'xd',text:'（範例學員「小晴」的訪談已完成，答案可以在「我的定位」最下面的訪談筆記看到。）'}];save();render();toast('已載入範例學員')}
- else if(a==='clearExample'){S=fresh();save();render()}
+ else if(a==='clearExample'){stopAI();S=fresh();save();render()}
  else if(t.dataset.chip!=null){const v=t.dataset.chip;const q=QUESTIONS[S.qi];chipSel=q.multi?(chipSel.includes(v)?chipSel.filter(x=>x!==v):[...chipSel,v]):[v];
   document.querySelectorAll('#chipBox .chip').forEach(c=>c.setAttribute('aria-pressed',chipSel.includes(c.dataset.chip)))}
- else if(t.dataset.theme!=null)pickTheme(Number(t.dataset.theme));
+ else if(t.dataset.theme!=null){if(busy){toast('小都還在排，等排好再換主題');return}pickTheme(Number(t.dataset.theme))}
 });
 document.addEventListener('keydown',e=>{if(e.target.id==='ansBox'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('[data-act="send"]')?.click()}
- if(e.target.dataset?.theme!=null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickTheme(Number(e.target.dataset.theme))}});
+ if(e.target.dataset?.theme!=null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(busy)return;pickTheme(Number(e.target.dataset.theme))}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.card){S.card[t.dataset.card]=t.value;save();renderSide()}
  else if(t.dataset.ans){S.answers[t.dataset.ans]=t.value;save()}
