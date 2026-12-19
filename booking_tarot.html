@@ -546,7 +546,7 @@ body.combo .no-combo{display:none}
     <div class="svc" data-svc="oneon1" onclick="rPickSvc(this,'oneon1')">
       <div class="svc-top"><div><div class="svc-name">一對一深度占卜諮詢</div><div class="chips"><span class="chip">即時視訊／語音</span><span class="chip">塔羅 × 紫微斗數</span></div></div><div class="check">✓</div></div>
       <div class="svc-body">
-        <div class="flow4"><div><b>① 選方案</b>選擇時長</div><div><b>② 匯款</b>完成付款</div><div><b>③ 預約</b>選時段</div><div><b>④ 發票</b>填表單</div></div>
+        <div class="flow4"><div><b>① 選方案</b>選擇時長</div><div><b>② 付款</b>匯款或刷卡</div><div><b>③ 預約</b>選時段</div><div><b>④ 發票</b>填表單</div></div>
         <div class="opt" id="os1" onclick="rPickO1(event,'os1','30 分鐘','$2,680')">
           <div class="on-t">30 分鐘</div>
           <div class="on-d">塔羅深度解讀 × 紫微斗數命盤解析<br>✦ 含紫微斗數命盤</div>
@@ -564,13 +564,13 @@ body.combo .no-combo{display:none}
           <details><summary>🔮 預約須知（請點開閱讀）<span class="pm">+</span></summary><div class="body">
             <b>✨ 諮詢方式</b><br>本次為即時通話占卜，預約時段開始後請務必準時上線並保持可聯繫狀態。如遇突發狀況，請提前通知老師調整時間。<br><br>
             <b>✨ 請準備安靜的空間</b><br>請選擇安靜、不被打擾、網路穩定的環境進行通話。占卜與命盤解讀需要穩定專注的能量場。<br><br>
-            <b>✨ 預約流程</b><br>選擇方案 → 完成匯款 → 至行事曆選擇預約時段 → 填寫表單開立發票 → 小都確認入帳後聯繫。
+            <b>✨ 預約流程</b><br>選擇方案 → 完成付款（匯款或信用卡） → 至行事曆選擇預約時段 → 填寫表單開立發票 → 小都確認入帳後聯繫。
           </div></details>
         </div>
       </div>
     </div>
 
-    <div class="note-box"><b>注意事項</b><br>✦ 文字占卜：填完問卷後自動整理成 LINE 訊息<br>✦ 一對一：先匯款 → 選時段 → 填表單開立發票</div>
+    <div class="note-box"><b>注意事項</b><br>✦ 文字占卜：填完問卷後自動整理成 LINE 訊息<br>✦ 一對一：先付款（匯款或信用卡） → 選時段 → 填表單開立發票</div>
     <button class="btn" id="r-next1" disabled onclick="rNext1()">請先選擇服務方案</button>
   </div>
 
@@ -608,17 +608,24 @@ body.combo .no-combo{display:none}
 <!-- ═════════════ READING 2C：一對一匯款 ═════════════ -->
 <section class="view" id="v-r2c">
   <button class="backlink" onclick="show('r1')">← 上一步，修改服務</button>
-  <div class="steps"><span class="done">選服務</span><span class="on">匯款・預約・送出</span></div>
+  <div class="steps"><span class="done">選服務</span><span class="on">付款・預約・送出</span></div>
   <div class="sec" style="padding-top:22px">
-    <div class="sec-head"><span class="tag">STEP 02 ｜ 匯款與預約</span><h2>完成匯款，再選時段</h2><p class="hint">匯款後依序完成以下步驟，小都確認入帳後即完成預約安排 🔮</p></div>
+    <div class="sec-head"><span class="tag">STEP 02 ｜ 付款與預約</span><h2>完成付款，再選時段</h2><p class="hint">可以選擇銀行匯款或信用卡，付款後依序完成以下步驟，小都確認入帳後即完成預約安排 🔮</p></div>
     <div class="paycard" id="o1-summary"></div>
-    <div class="paycard strong">
+    <div class="paytabs"><button type="button" id="o-m-bank" aria-pressed="true" onclick="payMethod('o','bank')">銀行匯款</button><button type="button" id="o-m-card" aria-pressed="false" onclick="payMethod('o','card')">信用卡</button></div>
+    <div class="paycard strong" id="o-cardbox" style="display:none">
+      <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
+      <div class="payrow"><span class="k">金額</span><span class="v amt" id="o-cardamt"></span></div>
+      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+    </div>
+    <div class="paycard strong" id="o-bankbox">
       <div class="paytag">✦ 匯款資訊</div>
       <div class="payrow"><span class="k">銀行</span><span class="v">013 國泰世華銀行</span></div>
       <div class="payrow"><span class="k">帳號</span><span class="v mono">204035013142</span></div>
       <div class="payrow"><span class="k">金額</span><span class="v amt" id="o1-amt"></span></div>
     </div>
-    <p class="hint" style="margin-top:14px">匯款完成後，請依序完成以下 3 步（缺一不可）</p>
+    <p class="hint" style="margin-top:14px">付款完成後，請依序完成以下 3 步（缺一不可）</p>
     <div class="pstep"><div class="no">1</div><div class="b"><div class="t">選擇預約時段</div><div class="d">在行事曆選擇你方便的日期與時段，小都確認入帳後將為你完成預約安排。</div>
       <div class="cal" id="calBox">
         <div class="cal-head"><div class="t">🗓 選擇你的占卜時段</div><div class="s">台北時間（GMT+08:00）</div></div>
@@ -636,12 +643,13 @@ body.combo .no-combo{display:none}
     <div class="pstep"><div class="no">2</div><div class="b"><div class="t">填寫發票表單</div><div class="d">填寫後小都會為你開立發票，請保留作為付款憑證。</div>
       <a class="btn ghost sm" href="https://forms.gle/kU4Q3SBa4XdTpvUi9" target="_blank" rel="noopener" style="margin-top:12px">✦ 填寫表單，開立發票 →</a>
     </div></div>
-    <div class="pstep"><div class="no">3</div><div class="b"><div class="t">填寫匯款資訊，送出給小都</div><div class="d">匯款、填完發票表單後，填寫下面資料按送出，小都會直接收到通知並幫你對帳。</div></div></div>
+    <div class="pstep"><div class="no">3</div><div class="b"><div class="t">填寫付款資訊，送出給小都</div><div class="d">付款、填完發票表單後，填寫下面資料按送出，小都會直接收到通知並幫你對帳。</div></div></div>
     <div class="field"><label>姓名<span class="req">必填</span></label><input id="o-name" placeholder="你的姓名" oninput="flowRender('o')"></div>
     <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都對帳後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="o-contact" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/" oninput="flowRender('o')"></div>
-    <div class="field"><label>匯款銀行<span class="req">必填</span></label><input id="o-bank" placeholder="例：國泰世華、中國信託、郵局" oninput="flowRender('o')"></div>
-    <div class="field"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="o-last5" inputmode="numeric" maxlength="5" placeholder="例：12345" oninput="this.value=this.value.replace(/\D/g,'');flowRender('o')"></div>
-    <label class="chkrow"><input type="checkbox" id="o-chk" onchange="flowRender('o')"><span>我已完成匯款，也填好發票表單了</span></label>
+    <div class="field" id="o-f-payer" style="display:none"><label>刷卡付款人姓名<span class="req">必填</span></label><div class="tip">請填你在綠界付款時使用的姓名，方便小都對帳。</div><input id="o-payer" placeholder="例：王小美" oninput="flowRender('o')"></div>
+    <div class="field" id="o-f-bank"><label>匯款銀行<span class="req">必填</span></label><input id="o-bank" placeholder="例：國泰世華、中國信託、郵局" oninput="flowRender('o')"></div>
+    <div class="field" id="o-f-last5"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="o-last5" inputmode="numeric" maxlength="5" placeholder="例：12345" oninput="this.value=this.value.replace(/\D/g,'');flowRender('o')"></div>
+    <label class="chkrow"><input type="checkbox" id="o-chk" onchange="flowRender('o')"><span>我已完成付款，也填好發票表單了</span></label>
     <div class="msgbox-t">📋 將傳送給小都的內容</div>
     <div class="msgbox" id="o-pv"></div>
     <button class="btn" id="o-send" onclick="flowSend('o')">✦ 送出給小都</button>
@@ -657,12 +665,19 @@ body.combo .no-combo{display:none}
 <!-- ═════════════ READING 3：完成 ═════════════ -->
 <section class="view" id="v-r3">
   <button class="backlink" onclick="show('r2b')">← 上一步，修改問卷</button>
-  <div class="steps"><span class="done">選服務</span><span class="done">填問卷</span><span class="on">匯款・送出</span></div>
+  <div class="steps"><span class="done">選服務</span><span class="done">填問卷</span><span class="on">付款・送出</span></div>
   <div class="sec" style="padding-top:22px">
-    <div class="sec-head"><span class="tag">STEP 03 ｜ 匯款與送出</span><h2>完成匯款，再送出給小都</h2><p class="hint">依序完成以下 3 步，小都收到後會對帳並開始為你占卜 🔮</p></div>
+    <div class="sec-head"><span class="tag">STEP 03 ｜ 付款與送出</span><h2>完成付款，再送出給小都</h2><p class="hint">依序完成以下 3 步，小都收到後會對帳並開始為你占卜 🔮</p></div>
     <div class="paycard" id="done-summary"></div>
-    <div class="pstep"><div class="no">1</div><div class="b"><div class="t">完成匯款</div><div class="d">依下方資訊轉帳，金額為你的方案費用。</div></div></div>
-    <div class="paycard strong">
+    <div class="pstep"><div class="no">1</div><div class="b"><div class="t">完成付款</div><div class="d">可以選擇銀行匯款或信用卡，金額為你的方案費用。</div></div></div>
+    <div class="paytabs"><button type="button" id="r-m-bank" aria-pressed="true" onclick="payMethod('r','bank')">銀行匯款</button><button type="button" id="r-m-card" aria-pressed="false" onclick="payMethod('r','card')">信用卡</button></div>
+    <div class="paycard strong" id="r-cardbox" style="display:none">
+      <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
+      <div class="payrow"><span class="k">金額</span><span class="v amt" id="r-cardamt"></span></div>
+      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+    </div>
+    <div class="paycard strong" id="r-bankbox">
       <div class="paytag">✦ 匯款資訊</div>
       <div class="payrow"><span class="k">銀行</span><span class="v">013 國泰世華銀行</span></div>
       <div class="payrow"><span class="k">帳號</span><span class="v mono">204035013142</span></div>
@@ -671,10 +686,11 @@ body.combo .no-combo{display:none}
     <div class="pstep"><div class="no">2</div><div class="b"><div class="t">填寫發票表單</div><div class="d">填寫後小都會為你開立發票，請保留作為付款憑證。</div>
       <a class="btn ghost sm" href="https://forms.gle/kU4Q3SBa4XdTpvUi9" target="_blank" rel="noopener" style="margin-top:12px">✦ 填寫表單，開立發票 →</a>
     </div></div>
-    <div class="pstep"><div class="no">3</div><div class="b"><div class="t">填寫匯款資訊，送出給小都</div><div class="d">匯款、填完發票表單後，填寫下面資料按送出，小都會直接收到通知並幫你對帳。</div></div></div>
-    <div class="field"><label>匯款銀行<span class="req">必填</span></label><input id="r-bank" placeholder="例：國泰世華、中國信託、郵局" oninput="flowRender('r')"></div>
-    <div class="field"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="r-last5" inputmode="numeric" maxlength="5" placeholder="例：12345" oninput="this.value=this.value.replace(/\D/g,'');flowRender('r')"></div>
-    <label class="chkrow"><input type="checkbox" id="r-chk" onchange="flowRender('r')"><span>我已完成匯款，也填好發票表單了</span></label>
+    <div class="pstep"><div class="no">3</div><div class="b"><div class="t">填寫付款資訊，送出給小都</div><div class="d">付款、填完發票表單後，填寫下面資料按送出，小都會直接收到通知並幫你對帳。</div></div></div>
+    <div class="field" id="r-f-payer" style="display:none"><label>刷卡付款人姓名<span class="req">必填</span></label><div class="tip">請填你在綠界付款時使用的姓名，方便小都對帳。</div><input id="r-payer" placeholder="例：王小美" oninput="flowRender('r')"></div>
+    <div class="field" id="r-f-bank"><label>匯款銀行<span class="req">必填</span></label><input id="r-bank" placeholder="例：國泰世華、中國信託、郵局" oninput="flowRender('r')"></div>
+    <div class="field" id="r-f-last5"><label>匯款帳號後五碼<span class="req">必填</span></label><div class="tip">你用來轉帳的帳號最後 5 碼，網銀或 ATM 明細上都看得到。</div><input id="r-last5" inputmode="numeric" maxlength="5" placeholder="例：12345" oninput="this.value=this.value.replace(/\D/g,'');flowRender('r')"></div>
+    <label class="chkrow"><input type="checkbox" id="r-chk" onchange="flowRender('r')"><span>我已完成付款，也填好發票表單了</span></label>
     <div class="msgbox-t">📋 將傳送給小都的內容</div>
     <div class="msgbox" id="done-msg"></div>
     <button class="btn" id="r-send" onclick="flowSend('r')">✦ 送出給小都</button>
@@ -789,10 +805,10 @@ body.combo .no-combo{display:none}
       <div class="payrow"><span class="k">費用</span><span class="v amt" id="payAmt">—</span></div>
     </div>
     <div class="pstep"><div class="no">1</div><div class="b"><div class="t">完成付款</div><div class="d">可以選擇銀行匯款或信用卡，金額為你的應付金額。</div></div></div>
-    <div class="paytabs"><button type="button" id="c-m-bank" aria-pressed="true" onclick="cPayMethod('bank')">銀行匯款</button><button type="button" id="c-m-card" aria-pressed="false" onclick="cPayMethod('card')">信用卡</button></div>
+    <div class="paytabs"><button type="button" id="c-m-bank" aria-pressed="true" onclick="payMethod('c','bank')">銀行匯款</button><button type="button" id="c-m-card" aria-pressed="false" onclick="payMethod('c','card')">信用卡</button></div>
     <div class="paycard strong" id="c-cardbox" style="display:none">
       <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
-      <div class="payrow"><span class="k">金額</span><span class="v amt" id="payAmt3"></span></div>
+      <div class="payrow"><span class="k">金額</span><span class="v amt" id="c-cardamt"></span></div>
       <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。付款完成後，再回到這一頁繼續下面的步驟。</p>
       <a class="btn sm" id="c-cardlink" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
     </div>
@@ -830,20 +846,28 @@ body.combo .no-combo{display:none}
     <div class="sec-head"><span class="tag">FINAL ｜ 確認訂單與付款</span><h2>最後一步，完成你的組合預約</h2></div>
     <div class="paycard" id="x-summary"></div>
     <div id="x-tierhint"></div>
+    <p class="hint" style="margin-top:18px">先選擇付款方式，會一起寫進給小都的訊息裡</p>
+    <div class="paytabs"><button type="button" id="x-m-bank" aria-pressed="true" onclick="payMethod('x','bank')">銀行匯款</button><button type="button" id="x-m-card" aria-pressed="false" onclick="payMethod('x','card')">信用卡</button></div>
   </div>
   <div class="pstep"><div class="no">1</div><div class="b"><div class="t">複製訊息，傳 LINE 給小都</div><div class="d">占卜與代燒的資料都已整理在同一則訊息裡。</div></div></div>
   <div class="msgbox" id="x-msg"></div>
   <a class="btn line" id="x-line" href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener" onclick="lineSend(event,xBuildMsg())"><svg style="width:20px;height:20px"><use href="#i-line"/></svg>傳送到小都的 LINE</a>
   <button class="btn ghost sm" id="x-copy" onclick="xCopy()" style="margin-top:10px">📋 沒有自動帶入？按這裡複製訊息</button>
-  <div class="pstep"><div class="no">2</div><div class="b"><div class="t">一次匯款</div><div class="d">占卜＋代燒合併為一筆，依下方金額轉帳即可。</div></div></div>
-  <div class="paycard strong">
+  <div class="pstep"><div class="no">2</div><div class="b"><div class="t">一次付款</div><div class="d">占卜＋代燒合併為一筆，依下方金額付款即可。</div></div></div>
+  <div class="paycard strong" id="x-cardbox" style="display:none">
+      <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
+      <div class="payrow"><span class="k">金額</span><span class="v amt" id="x-cardamt"></span></div>
+      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+    </div>
+    <div class="paycard strong" id="x-bankbox">
     <div class="paytag">✦ 匯款資訊</div>
     <div class="payrow"><span class="k">銀行</span><span class="v">013 國泰世華銀行</span></div>
     <div class="payrow"><span class="k">帳號</span><span class="v mono">204035013142</span></div>
     <div class="payrow"><span class="k">金額</span><span class="v amt" id="x-amt">—</span></div>
   </div>
-  <div id="x-calstep" style="display:none"><div class="pstep"><div class="no">3</div><div class="b"><div class="t">選擇一對一占卜時段</div><div class="d">匯款後在行事曆選擇方便的時段，小都確認入帳後為你安排。</div><div id="x-cal"></div></div></div></div>
-  <div class="pstep"><div class="no" id="x-formno">3</div><div class="b"><div class="t">填寫匯款資料（開立發票）</div><div class="d">占卜＋代燒填一份表單就好，小都會開一張發票給你。</div>
+  <div id="x-calstep" style="display:none"><div class="pstep"><div class="no">3</div><div class="b"><div class="t">選擇一對一占卜時段</div><div class="d">付款後在行事曆選擇方便的時段，小都確認入帳後為你安排。</div><div id="x-cal"></div></div></div></div>
+  <div class="pstep"><div class="no" id="x-formno">3</div><div class="b"><div class="t">填寫付款資料（開立發票）</div><div class="d">占卜＋代燒填一份表單就好，小都會開一張發票給你。</div>
     <a class="btn ghost sm" id="x-form" href="https://forms.gle/kU4Q3SBa4XdTpvUi9" target="_blank" rel="noopener" style="margin-top:12px">✦ 填寫表單，開立發票 →</a></div></div>
 </section>
 
@@ -1006,7 +1030,7 @@ function rCheck(){
   b.disabled=!ok;
   if(MODE==='combo'){b.textContent=ok?'下一步：選擇蠟燭與吉日 →':(RS.svc?'請選擇方案':'請先選擇占卜方式');return;}
   if(RS.svc==='free')b.textContent='下一步：前往免費體驗 →';
-  else if(RS.svc==='oneon1'&&RS.o1SubId)b.textContent='下一步：前往匯款 →';
+  else if(RS.svc==='oneon1'&&RS.o1SubId)b.textContent='下一步：前往付款 →';
   else if(RS.svc==='text'&&RS.textSubId)b.textContent='下一步：填寫占卜問卷 →';
   else if(RS.svc)b.textContent='請選擇方案';
   else b.textContent='請先選擇服務方案';
@@ -1016,12 +1040,12 @@ function rNext1(){
   if(MODE==='combo'){show('c1');return;}
   if(RS.svc==='free'){window.open(RS.freeUrl,'_blank');}
   else if(RS.svc==='text'){show('r2b');rValidate();}
-  else if(RS.svc==='oneon1'){document.getElementById('o1-summary').innerHTML=sumRows();document.getElementById('o1-amt').textContent=RS.price;flowRender('o');show('r2c');}
+  else if(RS.svc==='oneon1'){document.getElementById('o1-summary').innerHTML=sumRows();document.getElementById('o1-amt').textContent=RS.price;document.getElementById('o-cardamt').textContent=RS.price;flowRender('o');show('r2c');}
 }
 function tv(id){return document.getElementById(id).value.trim();}
 function rValidate(){
   const ok=tv('t-name')&&tv('t-gender')&&tv('t-contact')&&tv('t-bg')&&tv('t-q');
-  const b=document.getElementById('t-submit');b.disabled=!ok;b.textContent=ok?(MODE==='combo'?'下一步：填寫許願資料 →':'下一步：匯款與送出 →'):'請填完必填欄位';
+  const b=document.getElementById('t-submit');b.disabled=!ok;b.textContent=ok?(MODE==='combo'?'下一步：填寫許願資料 →':'下一步：付款與送出 →'):'請填完必填欄位';
   document.getElementById('t-preview').style.display=ok?'block':'none';
   if(ok)document.getElementById('t-msg').textContent=rBuildMsg();
 }
@@ -1037,7 +1061,7 @@ function rSubmitText(){
   RS.msg=rBuildMsg();
   if(MODE==='combo'){show('c2');return;}
   document.getElementById('done-summary').innerHTML=sumRows();
-  document.getElementById('done-amt').textContent=RS.price;
+  document.getElementById('done-amt').textContent=RS.price;document.getElementById('r-cardamt').textContent=RS.price;
   flowRender('r');show('r3');
 }
 /* ═════════ 送出預約 → 直接推播到小都的 LINE（Google Apps Script）═════════
@@ -1053,29 +1077,28 @@ async function notifyLine(kind,msg){
 }
 /* 三個流程共用：匯款資訊 → 送出 */
 function fv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
-/* 代燒可選信用卡（綠界收款連結） */
-let cPay='bank';
-function isCard(p){return p==='c'&&cPay==='card';}
-function cPayMethod(m){
-  cPay=m;const card=m==='card';
-  ['bank','card'].forEach(k=>document.getElementById('c-m-'+k).setAttribute('aria-pressed',k===m));
-  ['c-bankbox','c-f-bank','c-f-last5'].forEach(id=>document.getElementById(id).style.display=card?'none':'');
-  ['c-cardbox','c-f-payer'].forEach(id=>document.getElementById(id).style.display=card?'':'none');
-  flowRender('c');
+/* 付款方式：銀行匯款／信用卡（綠界收款連結）。r 文字占卜、o 一對一、c 代燒、x 組合 */
+const PAYM={r:'bank',o:'bank',c:'bank',x:'bank'};
+function isCard(p){return PAYM[p]==='card';}
+function payMethod(p,m){
+  PAYM[p]=m;const card=m==='card',vis=(id,on)=>{const e=document.getElementById(p+id);if(e)e.style.display=on?'':'none';};
+  ['bank','card'].forEach(k=>document.getElementById(p+'-m-'+k).setAttribute('aria-pressed',k===m));
+  ['-bankbox','-f-bank','-f-last5'].forEach(i=>vis(i,!card));['-cardbox','-f-payer'].forEach(i=>vis(i,card));
+  if(p==='x')document.getElementById('x-msg').textContent=xBuildMsg();else flowRender(p);
 }
 function payReason(p){
   if(isCard(p)){
-    if(!fv('c-payer'))return '請填寫刷卡付款人姓名';
-    if(!document.getElementById('c-chk').checked)return '請勾選「已完成付款，也填好發票表單」';
+    if(!fv(p+'-payer'))return '請填寫刷卡付款人姓名';
+    if(!document.getElementById(p+'-chk').checked)return '請勾選「已完成付款，也填好發票表單」';
     return '';
   }
   if(!/^\d{5}$/.test(fv(p+'-last5')))return '請填寫匯款帳號後五碼（5 個數字）';
   if(!fv(p+'-bank'))return '請填寫匯款銀行';
-  if(!document.getElementById(p+'-chk').checked)return p==='c'?'請勾選「已完成付款，也填好發票表單」':'請勾選「已完成匯款，也填好發票表單」';
+  if(!document.getElementById(p+'-chk').checked)return '請勾選「已完成付款，也填好發票表單」';
   return '';
 }
 function payLines(p,amt){
-  if(isCard(p))return `【付款資訊】\n付款方式：信用卡（綠界）\n付款人姓名：${fv('c-payer')||'（待填）'}\n付款金額：${amt}\n發票表單：${document.getElementById('c-chk').checked?'已填寫':'（尚未勾選）'}`;
+  if(isCard(p))return `【付款資訊】\n付款方式：信用卡（綠界）\n付款人姓名：${fv(p+'-payer')||'（待填）'}\n付款金額：${amt}\n發票表單：${document.getElementById(p+'-chk').checked?'已填寫':'（尚未勾選）'}`;
   return `【匯款資訊】\n匯款銀行：${fv(p+'-bank')||'（待填）'}\n帳號後五碼：${fv(p+'-last5')||'（待填）'}\n匯款金額：${amt}\n發票表單：${document.getElementById(p+'-chk').checked?'已填寫':'（尚未勾選）'}`;}
 function rFinalMsg(){return (RS.msg||rBuildMsg()).replace('━━━━━━━━━━━\n注意事項','\n'+payLines('r',RS.price)+'\n━━━━━━━━━━━\n注意事項');}
 function oMsg(){
@@ -1383,7 +1406,7 @@ function cNext(){if(selectionReason())return;if(MODE==='combo'&&RS.svc==='text')
 function cRender(){
   const has=cart.length>0,amt=has?fmtNT(orderFinal()):'—';
   document.getElementById('payPlan').textContent=has?`蠟燭 ${cartCount()} 顆`+(rush?'（含急單）':''):'—';
-  document.getElementById('payAmt').textContent=amt;document.getElementById('payAmt2').textContent=amt;document.getElementById('payAmt3').textContent=amt;
+  document.getElementById('payAmt').textContent=amt;document.getElementById('payAmt2').textContent=amt;document.getElementById('c-cardamt').textContent=amt;
   const sr=selectionReason(),nb=document.getElementById('nextBtn');
   nb.disabled=!!sr;nb.textContent=sr||'下一步：填寫許願資料 →';
   const fr=sr||fillReason();
@@ -1557,13 +1580,13 @@ function xBuildMsg(){
   else{
     m+=`🔮 ${RS.svcName}｜${RS.subName}（${RS.price}）\n`;
     if(calSelectedDate&&calSelectedSlot)m+=`想預約的時段：${calSelectedDate.getFullYear()}/${calSelectedDate.getMonth()+1}/${calSelectedDate.getDate()} ${calSelectedSlot}（已於 Google 行事曆預約）\n`;
-    else m+='預約時段：匯款後於 Google 行事曆選擇\n';
+    else m+='預約時段：付款後於 Google 行事曆選擇\n';
   }
   m+='\n\n'+cBuildMsg()+'\n\n════════════\n💰 組合金額明細\n';
   m+=`占卜：${fmtNT(rPriceNum())}\n蠟燭：${fmtNT(discSubtotal())}${isOld()?'（已含舊客 95 折）':''}\n`;
   if(tierOff())m+=`組合優惠：滿 ${fmtNT(curTier().min)} 折 −${fmtNT(tierOff())}\n`;
   if(rush)m+=`加急單：+${fmtNT(RUSH_FEE)}\n`;
-  m+=`應付總額：${fmtNT(comboFinal())}\n\n請幫我安排，謝謝 🙏`;
+  m+=`應付總額：${fmtNT(comboFinal())}\n付款方式：${isCard('x')?'信用卡（綠界）':'銀行匯款'}\n\n請幫我安排，謝謝 🙏`;
   return m;
 }
 function xGo(){
@@ -1575,7 +1598,7 @@ function xGo(){
   rows+=`<div class="payrow"><span class="k">應付總額</span><span class="v amt">${fmtNT(comboFinal())}</span></div>`;
   document.getElementById('x-summary').innerHTML=rows;
   document.getElementById('x-tierhint').innerHTML=nextTier()?tierHintHTML():'';
-  document.getElementById('x-amt').textContent=fmtNT(comboFinal());
+  document.getElementById('x-amt').textContent=fmtNT(comboFinal());document.getElementById('x-cardamt').textContent=fmtNT(comboFinal());
   document.getElementById('x-msg').textContent=xBuildMsg();
   const o1=RS.svc==='oneon1';
   document.getElementById('x-calstep').style.display=o1?'block':'none';
