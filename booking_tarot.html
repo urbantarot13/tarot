@@ -616,8 +616,9 @@ body.combo .no-combo{display:none}
     <div class="paycard strong" id="o-cardbox" style="display:none">
       <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
       <div class="payrow"><span class="k">金額</span><span class="v amt" id="o-cardamt"></span></div>
-      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
-      <a class="btn sm" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+      <div style="padding:4px 0 16px"><p class="hint" id="o-cardhint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" id="o-cardgo" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px" onclick="cardPay(event,'o')">前往信用卡付款 →</a>
+      <p class="hint" id="o-cardalt" style="display:none;margin-top:10px">付款頁打不開？<a href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" onclick="cardManual('o')">改用這個付款連結</a>，金額請自己輸入，商品名稱會顯示「小都塔羅魔法蠟燭代燒」。</p></div>
     </div>
     <div class="paycard strong" id="o-bankbox">
       <div class="paytag">✦ 匯款資訊</div>
@@ -674,8 +675,9 @@ body.combo .no-combo{display:none}
     <div class="paycard strong" id="r-cardbox" style="display:none">
       <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
       <div class="payrow"><span class="k">金額</span><span class="v amt" id="r-cardamt"></span></div>
-      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
-      <a class="btn sm" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+      <div style="padding:4px 0 16px"><p class="hint" id="r-cardhint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" id="r-cardgo" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px" onclick="cardPay(event,'r')">前往信用卡付款 →</a>
+      <p class="hint" id="r-cardalt" style="display:none;margin-top:10px">付款頁打不開？<a href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" onclick="cardManual('r')">改用這個付款連結</a>，金額請自己輸入，商品名稱會顯示「小都塔羅魔法蠟燭代燒」。</p></div>
     </div>
     <div class="paycard strong" id="r-bankbox">
       <div class="paytag">✦ 匯款資訊</div>
@@ -809,8 +811,9 @@ body.combo .no-combo{display:none}
     <div class="paycard strong" id="c-cardbox" style="display:none">
       <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
       <div class="payrow"><span class="k">金額</span><span class="v amt" id="c-cardamt"></span></div>
-      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。付款完成後，再回到這一頁繼續下面的步驟。</p>
-      <a class="btn sm" id="c-cardlink" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+      <div style="padding:4px 0 16px"><p class="hint" id="c-cardhint">綠界頁面需要自己輸入金額，請填上面的應付金額。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" id="c-cardgo" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px" onclick="cardPay(event,'c')">前往信用卡付款 →</a>
+      <p class="hint" id="c-cardalt" style="display:none;margin-top:10px">付款頁打不開？<a href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" onclick="cardManual('c')">改用這個付款連結</a>，金額請自己輸入，商品名稱會顯示「小都塔羅魔法蠟燭代燒」。</p></div>
     </div>
     <div class="paycard strong" id="c-bankbox">
       <div class="paytag">✦ 匯款資訊</div>
@@ -857,8 +860,9 @@ body.combo .no-combo{display:none}
   <div class="paycard strong" id="x-cardbox" style="display:none">
       <div class="paytag">✦ 信用卡付款（綠界科技 ECPay）</div>
       <div class="payrow"><span class="k">金額</span><span class="v amt" id="x-cardamt"></span></div>
-      <div style="padding:4px 0 16px"><p class="hint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
-      <a class="btn sm" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px">前往信用卡付款 →</a></div>
+      <div style="padding:4px 0 16px"><p class="hint" id="x-cardhint">綠界頁面需要自己輸入金額，請填上面的應付金額。頁面上的商品名稱會顯示「小都塔羅魔法蠟燭代燒」，這是小都共用的收款連結，可以放心付款。付款完成後，再回到這一頁繼續下面的步驟。</p>
+      <a class="btn sm" id="x-cardgo" href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" style="margin-top:12px" onclick="cardPay(event,'x')">前往信用卡付款 →</a>
+      <p class="hint" id="x-cardalt" style="display:none;margin-top:10px">付款頁打不開？<a href="https://p.ecpay.com.tw/5929EB8" target="_blank" rel="noopener" onclick="cardManual('x')">改用這個付款連結</a>，金額請自己輸入，商品名稱會顯示「小都塔羅魔法蠟燭代燒」。</p></div>
     </div>
     <div class="paycard strong" id="x-bankbox">
     <div class="paytag">✦ 匯款資訊</div>
@@ -1080,15 +1084,63 @@ function fv(id){const e=document.getElementById(id);return e?e.value.trim():'';}
 /* 付款方式：銀行匯款／信用卡（綠界收款連結）。r 文字占卜、o 一對一、c 代燒、x 組合 */
 const PAYM={r:'bank',o:'bank',c:'bank',x:'bank'};
 function isCard(p){return PAYM[p]==='card';}
+/* 信用卡自動帶入金額：貼上「信用卡自動帶金額」那支 Apps Script 的部署網址。留空＝用共用付款連結，客人自己輸入金額 */
+const PAY_URL='https://script.google.com/macros/s/AKfycbzGRbc_2SO_bp4jlSnXMcCX-aQp6guzIGZGUG9lAlB4JC7vLBrm-UtgGnai5SHuzClA/exec';
+const PAYORD={};   /* 已產生的綠界訂單 {no,amt}；改用共用連結時是 {manual:true} */
+function payAmount(p){return parseInt(document.getElementById(p+'-cardamt').textContent.replace(/[^0-9]/g,''),10)||0;}
+function payOrderNo(p){const o=PAYORD[p];return o&&o.no&&o.amt===payAmount(p)?o.no:'';}
+function needPayer(p){return !PAY_URL||!!(PAYORD[p]&&PAYORD[p].manual);}
+function payRefresh(p){if(p==='x')document.getElementById('x-msg').textContent=xBuildMsg();else flowRender(p);}
+function cardSync(p){const f=document.getElementById(p+'-f-payer');if(f)f.style.display=isCard(p)&&needPayer(p)?'':'none';}
+function cardManual(p){PAYORD[p]={manual:true};cardSync(p);payRefresh(p);}
+async function cardPay(e,p){
+  if(!PAY_URL)return;                 /* 沒設定就照原本的連結走 */
+  e.preventDefault();
+  const b=document.getElementById(p+'-cardgo');if(b.classList.contains('off'))return;
+  const amt=payAmount(p),name='ecpay_'+p;
+  const w=window.open('',name);       /* 要在點擊當下開，不然會被瀏覽器擋 */
+  if(w)try{w.document.body.textContent='正在前往綠界付款頁，請稍候…';}catch(x){}
+  b.classList.add('off');b.textContent='正在產生付款頁…';
+  let d=null;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+  try{
+    const ig=fv({r:'t-contact',o:'o-contact'}[p]||'fContact').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').split(/[/?]/)[0].replace(/^@/,'');
+    const r=await fetch(PAY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({service:p,amount:amt,contact:ig}),signal:ac.signal});
+    d=await r.json();
+  }catch(x){}
+  clearTimeout(t);b.classList.remove('off');b.textContent='前往信用卡付款 →';
+  const h=document.getElementById(p+'-cardhint');
+  if(!w||!d||!d.ok||!/^https:\/\/payment(-stage)?\.ecpay\.com\.tw\//.test(d.url)){
+    if(w)w.close();
+    h.textContent='付款頁沒有順利打開，請再按一次，或改用下面的付款連結。';return;
+  }
+  const f=document.createElement('form');f.method='POST';f.action=d.url;f.target=name;f.style.display='none';
+  Object.keys(d.params).forEach(k=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.params[k];f.appendChild(i);});
+  document.body.appendChild(f);f.submit();f.remove();
+  PAYORD[p]={no:d.tradeNo,amt};cardSync(p);payRefresh(p);
+  h.textContent='付款頁已在新分頁打開，金額已經帶好。付款完成後，回到這一頁繼續下面的步驟。';
+}
+function cardInit(){
+  if(PAY_URL)['r','o','c','x'].forEach(p=>{
+    document.getElementById(p+'-cardhint').textContent='按下按鈕會打開綠界付款頁，金額已經帶好，填卡號就能付款。付款完成後，再回到這一頁繼續下面的步驟。';
+    document.getElementById(p+'-cardalt').style.display='';
+  });
+  if(new URLSearchParams(location.search).get('paid')==='1'){
+    const n=document.createElement('div');n.style.cssText='position:fixed;inset:0;z-index:99;background:#fff;display:grid;place-items:center;padding:28px;text-align:center';
+    n.innerHTML='<div><h2>謝謝你 ✦</h2><p style="margin-top:12px">付款完成的話，請關掉這個分頁，<br>回到剛才的預約頁，把剩下的步驟做完。</p></div>';
+    document.body.appendChild(n);
+  }
+}
+document.addEventListener('DOMContentLoaded',cardInit);
 function payMethod(p,m){
   PAYM[p]=m;const card=m==='card',vis=(id,on)=>{const e=document.getElementById(p+id);if(e)e.style.display=on?'':'none';};
   ['bank','card'].forEach(k=>document.getElementById(p+'-m-'+k).setAttribute('aria-pressed',k===m));
-  ['-bankbox','-f-bank','-f-last5'].forEach(i=>vis(i,!card));['-cardbox','-f-payer'].forEach(i=>vis(i,card));
+  ['-bankbox','-f-bank','-f-last5'].forEach(i=>vis(i,!card));['-cardbox','-f-payer'].forEach(i=>vis(i,card));cardSync(p);
   if(p==='x')document.getElementById('x-msg').textContent=xBuildMsg();else flowRender(p);
 }
 function payReason(p){
   if(isCard(p)){
-    if(!fv(p+'-payer'))return '請填寫刷卡付款人姓名';
+    if(needPayer(p)){if(!fv(p+'-payer'))return '請填寫刷卡付款人姓名';}
+    else if(!payOrderNo(p))return '請先按上面的「前往信用卡付款」';
     if(!document.getElementById(p+'-chk').checked)return '請勾選「已完成付款，也填好發票表單」';
     return '';
   }
@@ -1098,7 +1150,7 @@ function payReason(p){
   return '';
 }
 function payLines(p,amt){
-  if(isCard(p))return `【付款資訊】\n付款方式：信用卡（綠界）\n付款人姓名：${fv(p+'-payer')||'（待填）'}\n付款金額：${amt}\n發票表單：${document.getElementById(p+'-chk').checked?'已填寫':'（尚未勾選）'}`;
+  if(isCard(p))return `【付款資訊】\n付款方式：信用卡（綠界）\n${needPayer(p)?'付款人姓名：'+(fv(p+'-payer')||'（待填）'):'訂單編號：'+(payOrderNo(p)||'（尚未付款）')}\n付款金額：${amt}\n發票表單：${document.getElementById(p+'-chk').checked?'已填寫':'（尚未勾選）'}`;
   return `【匯款資訊】\n匯款銀行：${fv(p+'-bank')||'（待填）'}\n帳號後五碼：${fv(p+'-last5')||'（待填）'}\n匯款金額：${amt}\n發票表單：${document.getElementById(p+'-chk').checked?'已填寫':'（尚未勾選）'}`;}
 function rFinalMsg(){return (RS.msg||rBuildMsg()).replace('━━━━━━━━━━━\n注意事項','\n'+payLines('r',RS.price)+'\n━━━━━━━━━━━\n注意事項');}
 function oMsg(){
@@ -1586,7 +1638,7 @@ function xBuildMsg(){
   m+=`占卜：${fmtNT(rPriceNum())}\n蠟燭：${fmtNT(discSubtotal())}${isOld()?'（已含舊客 95 折）':''}\n`;
   if(tierOff())m+=`組合優惠：滿 ${fmtNT(curTier().min)} 折 −${fmtNT(tierOff())}\n`;
   if(rush)m+=`加急單：+${fmtNT(RUSH_FEE)}\n`;
-  m+=`應付總額：${fmtNT(comboFinal())}\n付款方式：${isCard('x')?'信用卡（綠界）':'銀行匯款'}\n\n請幫我安排，謝謝 🙏`;
+  m+=`應付總額：${fmtNT(comboFinal())}\n付款方式：${isCard('x')?'信用卡（綠界）'+(payOrderNo('x')?'\n訂單編號：'+payOrderNo('x'):''):'銀行匯款'}\n\n請幫我安排，謝謝 🙏`;
   return m;
 }
 function xGo(){
