@@ -148,7 +148,7 @@ dialog::backdrop{background:#1c1d20b0}
 .h p{text-wrap:balance}.sh{text-align:center;font-size:17px;font-weight:500;letter-spacing:.08em;color:var(--clay);margin:0 0 20px}.say+.sh{margin-top:52px}
 .say{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}.say figure{margin:0;border:1px solid var(--line);background:#fff}.say img{display:block;width:100%;height:auto;padding:6px}.say figcaption{background:var(--sky,#e6efeb);padding:10px 12px;font-weight:500;font-size:15px;text-align:center}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid a{display:block;text-align:center}#g4 .w{object-fit:contain;background:#f1f5f3}
+.grid a{display:block;text-align:center}#g4 .w{object-fit:contain;background:#f1f5f3}@media(min-width:861px){#g4 a:last-child:nth-child(3n+1){grid-column:2}}@media(max-width:860px){#g4 a:last-child:nth-child(2n+1){grid-column:1/-1;width:calc(50% - 6px);margin:auto}}
 .ph{overflow:hidden;position:relative;aspect-ratio:1}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .grid a:hover img{transform:scale(1.05)}
