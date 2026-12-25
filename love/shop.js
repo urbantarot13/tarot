@@ -152,7 +152,8 @@
       if (['text', 'oneon1', 'candle'].includes(it.type) && d.items.some(x => x.msg === it.msg)) return openSide(it, 1);
       it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const f = dropDraft(it.type); if (f) it.form = f;
-      if (it.who) Object.assign(d.who, it.who); delete it.who;
+      /* 訂購人姓名用第一次填的，後面幫別人買也不會蓋掉；結帳頁可以改 */
+      if (it.who) { const n = d.who.name; Object.assign(d.who, it.who); if (n) d.who.name = n; } delete it.who;
       d.items.push(it); write(d); openSide(it);
     },
     /* 刪掉時把寫過的字還回問卷，客人可以改完再加一次 */
