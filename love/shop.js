@@ -29,21 +29,22 @@
   const cartLink = () => `<a class="xcart" href="cart.html">${ICON}<b hidden></b></a>`;
 
   /* ── 優惠規則：要改門檻、折多少，只改這裡，滑出來的購物車和結帳頁會一起變 ──
-     TIERS：同時有占卜和代燒才折（加急費、水晶、魔法商品不算進門檻）；FREE_SHIP：看折扣後的整筆訂單金額 */
+     TIERS：占卜、代燒、水晶，至少兩種一起訂才折（加急費、貔貅、魔法商品不算進門檻）；FREE_SHIP：看折扣後的整筆訂單金額 */
   const TIERS = [{ min: 3000, off: 150 }, { min: 5000, off: 400 }, { min: 8000, off: 800 }], RUSH = 500, FREE_SHIP = 3000;
   const isRead = x => x.type === 'text' || x.type === 'oneon1', needShip = x => x.type === 'crystal' || x.type === 'goods';
   const deal = l => {
-    const base = l.reduce((s, x) => s + (isRead(x) ? x.price : x.type === 'candle' ? x.price - (x.rush ? RUSH : 0) : 0), 0);
-    const read = l.some(isRead), candle = l.some(x => x.type === 'candle'), combo = read && candle;
+    const base = l.reduce((s, x) => s + (isRead(x) ? x.price : x.type === 'candle' ? x.price - (x.rush ? RUSH : 0) : x.type === 'crystal' ? x.price : 0), 0);
+    const kinds = [['占卜', 'booking.html#single', isRead], ['蠟燭代燒', 'booking.html#candle', x => x.type === 'candle'], ['靈數水晶', 'crystal.html', x => x.type === 'crystal']];
+    const lack = kinds.filter(k => !l.some(k[2])), some = lack.length < 3, combo = lack.length < 2;
     const tier = combo ? TIERS.filter(t => base >= t.min).pop() || null : null;
-    return { base, read, candle, combo, tier, off: tier ? tier.off : 0, next: TIERS.find(t => base < t.min) || null };
+    return { base, some, lack, combo, tier, off: tier ? tier.off : 0, next: TIERS.find(t => base < t.min) || null };
   };
   /* 再買多少就有優惠的提示：[文字, 進度 0～1, 達成了沒] */
   function nudge(l) {
     const d = deal(l), sum = l.reduce((s, x) => s + x.price, 0) - d.off, out = [];
     if (l.some(needShip) && (read().ship || {}).way !== '海外') out.push(sum >= FREE_SHIP ? ['這筆訂單已經免運', 1, 1] : [`再買 <b>${nt(FREE_SHIP - sum)}</b> 就免運`, sum / FREE_SHIP]);
-    if (d.combo && d.next) out.push([`占卜和代燒再加 <b>${nt(d.next.min - d.base)}</b>，就折 ${nt(d.next.off)}`, d.base / d.next.min]);
-    else if (d.read !== d.candle) { const t = d.next || TIERS[TIERS.length - 1]; out.push([`加一項<a href="${d.read ? 'booking.html#candle' : 'booking.html#single'}">${d.read ? '蠟燭代燒' : '占卜'}</a>，兩種合計滿 ${nt(t.min)} 就折 ${nt(t.off)}`, 0]); }
+    if (d.combo && d.next) out.push([`占卜、代燒、水晶再加 <b>${nt(d.next.min - d.base)}</b>，就折 ${nt(d.next.off)}`, d.base / d.next.min]);
+    else if (d.some && !d.combo) { const got = TIERS.filter(t => d.base >= t.min).pop(), t = got || d.next; out.push([`加一項${d.lack.map(k => `<a href="${k[1]}">${k[0]}</a>`).join('或')}，${got ? '' : `合計滿 ${nt(t.min)} `}就折 ${nt(t.off)}`, 0]); }
     return out;
   }
 

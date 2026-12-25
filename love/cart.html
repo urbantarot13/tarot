@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
 <body>
 <header id="xh"></header>
 <script src="config.js"></script>
-<script src="shop.js?v=3"></script>
+<script src="shop.js?v=4"></script>
 <script src="goods.js"></script>
 <main>
   <h1>購物車</h1>
@@ -158,8 +158,8 @@ function render(){
   $('pick').hidden=!useMap();$('store').parentNode.hidden=useMap()&&!mapFail;$('mapErr').hidden=!mapFail;
   $('picked').textContent=ship().storeId?ship().store:'';if(!busy)$('mapGo').textContent=ship().storeId?'換一間門市':'選擇門市';
   $('quoteT').textContent=(pixiu()?'你有加購貔貅，小都會傳幾款給你挑。':'')+(abroad()?'海外寄送的運費要另外算。':'')+'先把訂單送出，確認總金額後再付款。'+(has('candle')?'訂單裡有代燒，要在吉日前一天 23:00 前完成付款；怕來不及的話，請把代燒分開下單。':'');
-  const nx=TIERS.find(t=>base()<t.min),some=l.some(isRead)||has('candle');$('tip').hidden=!some||(combo()&&!nx);
-  $('tip').innerHTML=!combo()?`占卜和蠟燭代燒一起訂，${TIERS.map(t=>`滿 ${nt(t.min)} 折 ${t.off}`).join('、')}。`:nx?`占卜和代燒再加 ${nt(nx.min-base())}，就折 ${nt(nx.off)}。`:'';
+  const nx=TIERS.find(t=>base()<t.min),some=SHOP.deal(l).some;$('tip').hidden=!some||(combo()&&!nx);
+  $('tip').innerHTML=!combo()?`占卜、蠟燭代燒、靈數水晶，任兩種一起訂，${TIERS.map(t=>`滿 ${nt(t.min)} 折 ${t.off}`).join('、')}。`:nx?`占卜、代燒、水晶再加 ${nt(nx.min-base())}，就折 ${nt(nx.off)}。`:'';
   document.querySelectorAll('.amt').forEach(e=>e.textContent=nt(total()));
   const q=quoting(),card=method==='card',onlyC=l.every(x=>x.type==='crystal');
   $('quote').hidden=!q;$('pay').hidden=$('inv').hidden=$('ckRow').hidden=q;$('cal').hidden=q||!has('oneon1');
