@@ -67,7 +67,7 @@ gl.onclick=e=>{const b=e.target.closest('button');if(!b)return;const el=b.closes
   if(b.dataset.n)x.s[b.dataset.k]=+b.dataset.n;
   if(b.dataset.q)x.q=Math.min(99,Math.max(1,x.q+ +b.dataset.q));
   if(b.classList.contains('add')){const c=g.opts.map((o,i)=>o.o[x.s[i]]),[p]=cost(g,x),d=c.map(o=>o.n).join('，');
-    SHOP.add({type:'goods',title:g.name+(SELF(g)?'（自己點）':''),desc:d+' ×'+x.q,price:p*x.q,msg:'🎁 '+g.name+(SELF(g)?'（寄給客人自己點，不是代燒）':'')+'\n'+g.opts.map((o,i)=>o.t+'：'+c[i].n+(c[i].d?'（'+c[i].d+'）':'')).join('\n')+'\n單價：'+nt(p)+'\n數量：'+x.q});x.q=1}
+    SHOP.add({type:'goods',img:c.map(o=>o.img).find(Boolean)||g.img,title:g.name+(SELF(g)?'（自己點）':''),desc:d+' ×'+x.q,price:p*x.q,msg:'🎁 '+g.name+(SELF(g)?'（寄給客人自己點，不是代燒）':'')+'\n'+g.opts.map((o,i)=>o.t+'：'+c[i].n+(c[i].d?'（'+c[i].d+'）':'')).join('\n')+'\n單價：'+nt(p)+'\n數量：'+x.q});x.q=1}
   draw(el)};
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

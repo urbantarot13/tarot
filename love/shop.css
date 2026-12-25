@@ -1,4 +1,4 @@
-/* 官網共用：頁首、購物車圖示、加入購物車視窗 */
+/* 官網共用：頁首、購物車圖示、右邊滑出來的購物車 */
 .xcart{position:relative;display:grid;place-items:center;width:44px;height:44px;color:#454145;flex:none}
 .xcart:hover{color:#4f7468}
 .xcart b{position:absolute;right:0;top:2px;min-width:19px;height:19px;border-radius:10px;background:#e1bd83;color:#454145;font:500 12px/19px "Noto Sans TC",sans-serif;text-align:center;padding:0 5px;letter-spacing:0}
@@ -17,13 +17,29 @@
 #xnav a{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;font-weight:500}
 #xnav a:hover{color:#4f7468}
 #xnav .e{letter-spacing:.09em}#xnav .e+.z{border-left:1px solid #a9a59d;padding-left:8px;line-height:1.1}
-#xadd{border:0;padding:30px 28px 26px;margin:auto;width:min(400px,calc(100vw - 36px));background:#fff;color:#454145;text-align:center;font:15px/1.8 "Noto Sans TC","Microsoft JhengHei",sans-serif}
-#xadd::backdrop{background:#1c1d2099}
-#xadd h2{font-size:20px;font-weight:500;letter-spacing:.08em;color:#4f7468;margin:0 0 8px}
-#xadd p{margin:0 0 20px}
-#xadd div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#xadd .xo,#xadd .xb{display:grid;place-items:center;min-height:48px;border:1px solid #587c70;background:#fff;color:#4f7468;font:500 15px "Noto Sans TC",sans-serif;letter-spacing:.08em;text-decoration:none;cursor:pointer}
-#xadd .xb{background:#587c70;color:#fff}
+#xside{position:fixed;inset:0 0 0 auto;width:min(420px,calc(100vw - 40px));height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#454145;font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em;text-align:left;overflow:hidden}
+#xside[open]{display:flex;flex-direction:column;animation:xside .32s cubic-bezier(.2,.8,.3,1)}
+#xside::backdrop{background:#1c1d2073;animation:xfade .32s}
+@keyframes xside{from{transform:translateX(100%)}}@keyframes xfade{from{opacity:0}}
+#xside *{box-sizing:border-box}#xside h2,#xside h3,#xside p,#xside ul{margin:0;padding:0;font-family:inherit;color:inherit}
+#xside button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+#xside .xs-h{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;border-bottom:1px solid #e6e3dd;flex:none}
+#xside h2{font-size:17px;font-weight:500;letter-spacing:.08em;color:#4f7468}
+#xside .xs-x{width:44px;height:44px;display:grid;place-items:center}
+#xside .xs-b{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 24px 24px}
+#xside ul{list-style:none}#xside li{position:relative;border-bottom:1px solid #e6e3dd}#xside li:last-child{border-bottom:0}
+#xside li,#xside li a{display:flex;gap:16px;align-items:flex-start;color:inherit;text-decoration:none}#xside li{padding:18px 0}#xside li a{flex:1}#xside li>div,#xside a>div{flex:1;min-width:0}
+#xside img{width:88px;height:88px;object-fit:cover;flex:none;display:block;background:#f1f5f3;border-radius:0}
+#xside h3{font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.02em}#xside li p{font-size:13.5px;color:#5e5a5e;overflow-wrap:anywhere}#xside li b{display:block;font-weight:500;color:#4f7468;margin-top:2px}
+#xside li a:hover h3{color:#4f7468;text-decoration:underline;text-underline-offset:4px}
+#xside .xs-d{width:44px;height:44px;margin:-12px -14px 0 -12px;display:grid;place-items:center;color:#5e5a5e;flex:none}
+#xside .xs-r{padding-top:26px;border-top:1px solid #e6e3dd}#xside .xs-e{padding:34px 0;text-align:center;color:#5e5a5e}
+#xside .xs-f{flex:none;padding:14px 24px max(14px,env(safe-area-inset-bottom));border-top:1px solid #e6e3dd;background:#fff}
+#xside .xs-f p{display:flex;justify-content:space-between;align-items:baseline}#xside .xs-f p b{font-size:20px;font-weight:500;color:#4f7468;text-align:right}#xside .xs-f small{display:block;font-size:13px;color:#5e5a5e;margin-bottom:10px}
+#xside .xs-go{display:grid;place-items:center;min-height:52px;background:#587c70;color:#fff;font-weight:500;letter-spacing:.12em;text-decoration:none}#xside .xs-go:hover{background:#4f7468}
+#xside .xs-c{display:block;width:100%;min-height:44px;margin-top:4px;color:#4f7468;letter-spacing:.08em}
+#xside :focus-visible{outline:2px solid #4f7468;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){#xside[open],#xside::backdrop{animation:none}}
 .xcur{position:relative;font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#454145;letter-spacing:.03em}
 .xcur button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .xcur>button{display:flex;align-items:center;gap:5px;height:44px;padding:0 8px}.xcur>button:hover{color:#4f7468}

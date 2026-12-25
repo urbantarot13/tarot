@@ -28,13 +28,65 @@
   const ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12.5H6L5 8z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>';
   const cartLink = () => `<a class="xcart" href="cart.html">${ICON}<b hidden></b></a>`;
 
-  function added(it) {
-    let d = document.getElementById('xadd');
-    if (!d) { d = document.createElement('dialog'); d.id = 'xadd'; document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
-    d.innerHTML = `<h2>已加入購物車</h2><p>${esc(it.title)}<br>${it.quote ? esc(it.priceText) : nt(it.price)}</p><div><button type="button" class="xo">繼續逛</button><a class="xb" href="cart.html">去結帳</a></div>`;
-    d.querySelector('.xo').onclick = () => { d.close(); if (it.type !== 'goods') location.href = 'index.html#price'; };
-    d.showModal();
+  /* ── 右邊滑出來的購物車 ── */
+  const SVC = {   /* 服務類的圖和推薦文字 */
+    text: { n: '文字占卜', d: '抽牌看這段關係', p: 'NT$666 起', img: 'img/price/p_single.jpg', url: 'booking.html#single' },
+    oneon1: { n: '一對一占卜諮詢', d: '塔羅 × 紫微斗數', p: 'NT$2,680 起', img: 'img/price/p_30.jpg', url: 'booking.html#o30' },
+    candle: { n: '蠟燭代燒', d: '小都替你點，不用寄送', p: 'NT$666 起', img: 'img/c_small.jpg', url: 'booking.html#candle' },
+    crystal: { n: '靈數水晶手鍊', d: '照你的生日配晶石', p: 'NT$2,088 起', img: 'img/crystal/hero.jpg', url: 'crystal.html' }
+  };
+  /* 買了什麼就推薦什麼，照順序挑前 4 個還沒買的；@ 開頭是服務，其他是 goods.js 的商品 id */
+  const REC = {
+    text: ['@candle', 'combo', 'candle', '@crystal', 'spray'], oneon1: ['@candle', 'combo', '@crystal', 'candle', 'spray'],
+    candle: ['@text', 'spray', '@crystal', 'diffuser', 'love'], crystal: ['candle', 'spray', '@text', 'diffuser', 'love'],
+    goods: ['paper', 'candle', 'combo', 'spray', '@text', 'diffuser', 'love'], none: ['candle', '@text', '@candle', '@crystal']
+  };
+  const list = () => typeof GOODS === 'undefined' ? [] : GOODS;
+  const goodsOf = x => list().find(g => x.title.startsWith(g.name));
+  const pic = x => x.type === 'goods' ? (x.img ? 'img/goods/' + x.img + '.jpg' : goodsOf(x) ? 'img/goods/' + goodsOf(x).img + '.jpg' : '') : (SVC[x.type] || {}).img || '';
+  /* 預約頁、水晶頁沒有載入商品清單，要用到時才抓；抓不到就只推薦服務 */
+  let goodsJs = null;
+  const needGoods = () => goodsJs || (goodsJs = typeof GOODS !== 'undefined' ? Promise.resolve() : new Promise(r => { const e = document.createElement('script'); e.src = 'goods.js'; e.onload = e.onerror = r; document.head.appendChild(e); }));
+  function recs(l) {
+    const out = [];
+    for (const k of REC[l.length ? l[l.length - 1].type : 'none'] || REC.none) {
+      if (k[0] === '@') { const t = k.slice(1); if (!l.some(x => x.type === t)) out.push(SVC[t]); continue; }
+      const g = list().find(g => g.id === k);
+      if (g && !l.some(x => x.type === 'goods' && goodsOf(x) === g)) out.push({ n: g.name, d: g.sub, p: nt(g.price[0][0]) + (g.price[1] ? ' 起' : ''), img: 'img/goods/' + g.img + '.jpg', url: 'goods.html#' + g.id });
+    }
+    return out.slice(0, 4);
   }
+  let side = null, fresh = null;
+  function drawSide() {
+    const l = read().items, r = recs(l), sum = l.reduce((s, x) => s + x.price, 0), top = side.querySelector('.xs-b') ? side.querySelector('.xs-b').scrollTop : 0;
+    side.innerHTML = `<div class="xs-h"><h2>${fresh ? '已加入購物車' : '購物車'}</h2><button type="button" class="xs-x" aria-label="關閉購物車"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+      <div class="xs-b">${l.length ? '<ul>' + l.map(x => `<li><img src="${esc(pic(x))}" alt="" width="88" height="88"><div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><b data-fx>${x.quote ? esc(x.priceText) : nt(x.price)}</b></div><button type="button" class="xs-d" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}"><svg width="14" height="14" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></li>`).join('') + '</ul>' : '<p class="xs-e">購物車還是空的。</p>'}
+      ${r.length ? `<h2 class="xs-r">你可能會喜歡</h2><ul>${r.map(x => `<li><a href="${x.url}"><img src="${x.img}" alt="" width="88" height="88"><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><b data-fx>${x.p}</b></div></a></li>`).join('')}</ul>` : ''}</div>
+      <div class="xs-f">${l.length ? `<p><span>小計${l.some(x => x.quote) ? '（貔貅另計）' : ''}</span><b data-fx>${nt(sum)}</b></p><small>運費和滿額折扣，結帳頁會算好。</small><a class="xs-go" href="cart.html">訂單結帳</a>` : ''}<button type="button" class="xs-c">繼續逛</button></div>`;
+    side.querySelector('.xs-b').scrollTop = top;
+    if (cur !== 'TWD') conv();
+  }
+  function openSide(it) {
+    if (!side) {
+      side = document.createElement('dialog'); side.id = 'xside'; side.setAttribute('aria-label', '購物車'); document.body.appendChild(side);
+      side.addEventListener('click', e => {
+        const d = e.target.closest('.xs-d');
+        if (d) { fresh = null; window.SHOP.remove(d.dataset.id); drawSide(); side.querySelector('.xs-x').focus(); return; }
+        if (e.target.closest('.xs-c')) { const f = fresh; side.close(); if (f && f.type !== 'goods') location.href = 'index.html#price'; return; }
+        const a = e.target.closest('a');
+        if (a && a.hash && a.pathname === location.pathname && /booking/.test(a.pathname)) { e.preventDefault(); location.href = a.pathname + '?t=' + Date.now() + a.hash; return; }   /* 同一頁換服務，要重新載入才會跳到那一項 */
+        if (e.target === side || e.target.closest('.xs-x') || e.target.closest('a')) side.close();
+      });
+      side.addEventListener('close', () => { fresh = null; });
+    }
+    fresh = it || null; drawSide(); if (!side.open) side.showModal(); side.querySelector('.xs-b').scrollTop = 0;
+    if (typeof GOODS === 'undefined') needGoods().then(() => { if (side.open) drawSide(); });
+  }
+  /* 點購物車圖示也是滑出來；已經在結帳頁就不用 */
+  if (!/\/cart(\.html)?$/.test(location.pathname)) document.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !e.target.closest('.xcart')) return;
+    e.preventDefault(); openSide();
+  });
 
   /* 幣別：只多顯示「約多少」，實際都收台幣。匯率每天更新，抓不到就只顯示台幣 */
   const CUR = { TWD: ['NT$', '新台幣'], HKD: ['HK$', '港幣'], MOP: ['MOP$', '澳門幣'], CNY: ['CN¥', '人民幣'], USD: ['US$', '美金'], SGD: ['S$', '新加坡幣'], MYR: ['RM', '馬來西亞令吉'], EUR: ['€', '歐元'], AUD: ['A$', '澳幣'], JPY: ['JP¥', '日圓'] };
@@ -73,8 +125,8 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.xcur>button').forEach(b => b.setAttribute('aria-expanded', false)); });
 
   window.SHOP = {
-    esc, nt, get: read, set: write,
-    add(it) { const d = read(); it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); d.items.push(it); if (it.who) Object.assign(d.who, it.who); delete it.who; write(d); added(it); },
+    esc, nt, pic, get: read, set: write,
+    add(it) { const d = read(); it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); d.items.push(it); if (it.who) Object.assign(d.who, it.who); delete it.who; write(d); openSide(it); },
     remove(id) { const d = read(); d.items = d.items.filter(x => x.id !== id); write(d); },
     clear() { write(blank()); }
   };

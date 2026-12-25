@@ -30,7 +30,7 @@ h1{font-size:24px;font-weight:500;letter-spacing:.12em;color:var(--gd);margin-bo
 h2{font-size:17px;font-weight:500;letter-spacing:.08em;color:var(--gd);margin-bottom:14px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,5vw,60px);align-items:start}
 section{padding:26px 0;border-top:1px solid var(--line)}section:first-child{border-top:0;padding-top:0}
-.it{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0;padding-top:0}
+.it>img{width:76px;height:76px;object-fit:cover;grid-row:1/span 2;background:var(--soft)}.it h3,.it>p{grid-column:2}.it>.pr,.it>.del{grid-column:3}.it{display:grid;grid-template-columns:76px 1fr auto;gap:2px 18px;padding:16px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0;padding-top:0}
 .it h3{font-size:16px;font-weight:500}.it p{color:var(--ink2);font-size:14px;line-height:1.7}.it .pr{text-align:right;font-weight:500;color:var(--gd);white-space:nowrap}
 .it details{grid-column:1/-1;font-size:14px}.it summary{cursor:pointer;color:var(--gd);display:inline-block;min-height:36px;line-height:36px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13.5px;line-height:1.75;background:var(--soft);padding:14px 16px}
@@ -54,6 +54,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
 <header id="xh"></header>
 <script src="config.js"></script>
 <script src="shop.js"></script>
+<script src="goods.js"></script>
 <main>
   <h1>購物車</h1>
   <div id="empty" class="mid" hidden><p>購物車還是空的。</p><a class="btn" href="index.html#price">看服務項目</a></div>
@@ -147,7 +148,7 @@ const v=i=>$(i).value.trim();
 function render(){
   const l=items();
   $('empty').hidden=!!l.length;$('cols').hidden=!l.length;if(!l.length)return;
-  $('list').innerHTML=l.map(x=>`<div class="it"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經過了，請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre></details></div>`).join('');
+  $('list').innerHTML=l.map(x=>`<div class="it"><img src="${esc(SHOP.pic?.(x)||'img/icon-180.png')}" alt="" width="76" height="76"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經過了，請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre></details></div>`).join('');
   $('rows').innerHTML=l.map(x=>`<dt>${esc(x.title)}</dt><dd>${nt(x.price)}</dd>`).join('')+(quoting()?'<dt>貔貅</dt><dd>另外報價</dd>':'')+(off()?`<dt>滿額折扣（滿 ${nt(tier().min)}）</dt><dd style="color:var(--gd)">−${nt(off())}</dd>`:'');
   if(parcel())$('rows').innerHTML+=`<dt>運費</dt><dd>${abroad()?'另外報價':pixiu()?'看最後總金額':fee()?nt(fee()):'免運'}</dd>`;
   $('ship').hidden=!parcel();$('shipTip').hidden=!parcel()||abroad()||goods()>=FREE_SHIP;$('shipTip').textContent=`再買 ${nt(FREE_SHIP-goods())} 就免運。`;
