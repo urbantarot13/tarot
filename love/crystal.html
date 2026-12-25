@@ -715,6 +715,9 @@ function syncLunar(){
 }
 $("useLunar").addEventListener("change",e=>{$("lunarBox").hidden=!e.target.checked;if(e.target.checked)syncLunar();});
 
+/* 算完又改生日：要重算，不然訂單會是舊的生日 */
+["y","m","d","ly","lm","ld","useLunar"].forEach(i=>["input","change"].forEach(t=>$(i).addEventListener(t,()=>{if(!calced)return;calced=false;$("sampleNote").textContent="生日改過了，請再按一次「開始計算」。";renderOrder();})));
+
 let state={pre:null,post:null,view:"pre",tier:"cp"};
 
 $("calcForm").addEventListener("submit",e=>{

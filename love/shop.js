@@ -56,22 +56,22 @@
     }
     return out.slice(0, 4);
   }
-  let side = null, fresh = null;
+  let side = null, fresh = null, dup = 0;
   function drawSide() {
     const l = read().items, r = recs(l), sum = l.reduce((s, x) => s + x.price, 0), top = side.querySelector('.xs-b') ? side.querySelector('.xs-b').scrollTop : 0;
-    side.innerHTML = `<div class="xs-h"><h2>${fresh ? '已加入購物車' : '購物車'}</h2><button type="button" class="xs-x" aria-label="關閉購物車"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
-      <div class="xs-b">${l.length ? '<ul>' + l.map(x => `<li><img src="${esc(pic(x))}" alt="" width="88" height="88"><div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><b data-fx>${x.quote ? esc(x.priceText) : nt(x.price)}</b></div><button type="button" class="xs-d" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}"><svg width="14" height="14" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></li>`).join('') + '</ul>' : '<p class="xs-e">購物車還是空的。</p>'}
+    side.innerHTML = `<div class="xs-h"><h2>${dup ? '這一項已經在購物車' : fresh ? '已加入購物車' : '購物車'}</h2><button type="button" class="xs-x" aria-label="關閉購物車"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+      <div class="xs-b">${l.length && read().pay && read().pay.no ? '<p class="xs-n">付款完成後，要到結帳頁按「送出給小都」，訂單才算完成。</p>' : ''}${l.length ? '<ul>' + l.map(x => `<li><img src="${esc(pic(x))}" alt="" width="88" height="88"><div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><b data-fx>${x.quote ? esc(x.priceText) : nt(x.price)}</b></div><button type="button" class="xs-d" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}"><svg width="14" height="14" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></li>`).join('') + '</ul>' : '<p class="xs-e">購物車還是空的。</p>'}
       ${r.length ? `<h2 class="xs-r">你可能會喜歡</h2><ul>${r.map(x => `<li><a href="${x.url}"><img src="${x.img}" alt="" width="88" height="88"><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><b data-fx>${x.p}</b></div></a></li>`).join('')}</ul>` : ''}</div>
       <div class="xs-f">${l.length ? `<p><span>小計${l.some(x => x.quote) ? '（貔貅另計）' : ''}</span><b data-fx>${nt(sum)}</b></p><small>運費和滿額折扣，結帳頁會算好。</small><a class="xs-go" href="cart.html">訂單結帳</a>` : ''}<button type="button" class="xs-c">繼續逛</button></div>`;
     side.querySelector('.xs-b').scrollTop = top;
     if (cur !== 'TWD') conv();
   }
-  function openSide(it) {
+  function openSide(it, again) {
     if (!side) {
       side = document.createElement('dialog'); side.id = 'xside'; side.setAttribute('aria-label', '購物車'); document.body.appendChild(side);
       side.addEventListener('click', e => {
         const d = e.target.closest('.xs-d');
-        if (d) { fresh = null; window.SHOP.remove(d.dataset.id); drawSide(); side.querySelector('.xs-x').focus(); return; }
+        if (d) { fresh = null; dup = 0; window.SHOP.remove(d.dataset.id); drawSide(); side.querySelector('.xs-x').focus(); return; }
         if (e.target.closest('.xs-c')) { const f = fresh; side.close(); if (f && f.type !== 'goods') location.href = 'index.html#price'; return; }
         const a = e.target.closest('a');
         if (a && a.hash && a.pathname === location.pathname && /booking/.test(a.pathname)) { e.preventDefault(); location.href = a.pathname + '?t=' + Date.now() + a.hash; return; }   /* 同一頁換服務，要重新載入才會跳到那一項 */
@@ -79,7 +79,7 @@
       });
       side.addEventListener('close', () => { fresh = null; });
     }
-    fresh = it || null; drawSide(); if (!side.open) side.showModal(); side.querySelector('.xs-b').scrollTop = 0;
+    fresh = it || null; dup = again || 0; drawSide(); if (!side.open) side.showModal(); side.querySelector('.xs-b').scrollTop = 0;
     if (typeof GOODS === 'undefined') needGoods().then(() => { if (side.open) drawSide(); });
   }
   /* 點購物車圖示也是滑出來；已經在結帳頁就不用 */
@@ -126,8 +126,17 @@
 
   window.SHOP = {
     esc, nt, pic, get: read, set: write,
-    add(it) { const d = read(); it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); d.items.push(it); if (it.who) Object.assign(d.who, it.who); delete it.who; write(d); dropDraft(it.type); openSide(it); },
-    remove(id) { const d = read(); d.items = d.items.filter(x => x.id !== id); write(d); },
+    add(it) {
+      const d = read();
+      /* 同一份占卜、代燒內容已經在購物車，就不重複加 */
+      if (['text', 'oneon1', 'candle'].includes(it.type) && d.items.some(x => x.msg === it.msg)) return openSide(it, 1);
+      it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const f = dropDraft(it.type); if (f) it.form = f;
+      if (it.who) Object.assign(d.who, it.who); delete it.who;
+      d.items.push(it); write(d); openSide(it);
+    },
+    /* 刪掉時把寫過的字還回問卷，客人可以改完再加一次 */
+    remove(id) { const d = read(), x = d.items.find(x => x.id === id); if (x && x.form) keep({ ...x.form, ...draft() }); d.items = d.items.filter(x => x.id !== id); write(d); },
     clear() { write(blank()); }
   };
 
@@ -135,7 +144,7 @@
   const DK = 'xd_draft_v1', FORM = { text: /^t-/, candle: /^f[A-Z]/, crystal: /^(oname|owrist|onote)$/ };
   const draft = () => { try { const d = JSON.parse(ls(DK)); if (d && d.v && Date.now() - d.t < DAYS * 864e5) return d.v; } catch (e) {} return {}; };
   const keep = v => ls(DK, JSON.stringify({ t: Date.now(), v }));
-  function dropDraft(type) { const v = draft(), r = FORM[type]; if (!r) return; for (const k in v) if (r.test(k)) delete v[k]; keep(v); }
+  function dropDraft(type) { const v = draft(), r = FORM[type], o = {}; if (r) for (const k in v) if (r.test(k)) { o[k] = v[k]; delete v[k]; } if (Object.keys(o).length) { keep(v); return o; } }
   if (/\/(booking|crystal)(\.html)?$/.test(location.pathname)) {
     const mine = e => e && e.matches && e.matches('input,textarea,select') && Object.values(FORM).some(r => r.test(e.id));
     const save = e => { if (mine(e.target)) { const v = draft(); v[e.target.id] = e.target.value; keep(v); } };

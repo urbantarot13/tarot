@@ -130,7 +130,10 @@ const fee=()=>parcel()&&!quoting()&&goods()<FREE_SHIP?SHIP_FEE:0;
 const total=()=>goods()+fee();
 const useMap=()=>(SHIP_LIVE||location.hostname==='localhost')&&!!SHIP_API&&parcel()&&!abroad();   /* 7-11、全家用綠界門市地圖 */
 let mapFail=false;
-const expired=x=>x.type==='candle'&&!x.rush&&x.date<Date.now();
+/* 代燒吉日：前一天 23:00 截止，結帳多留一小時（算到當天 0 點，台灣時間） */
+const late=x=>x.type==='candle'&&!x.rush&&Math.floor((x.date+288e5)/864e5)*864e5-288e5<=Date.now();
+const expired=x=>late(x)&&!orderNo();   /* 刷卡頁打開過就不擋，客人可能已經付款 */
+const tel=()=>abroad()?v('tel'):v('tel').normalize('NFKC').replace(/[^\d+]/g,'').replace(/^\+?886-?0?/,'0');   /* 0912-345-678、+886 912… 都收 */
 /* 刷卡後台的品項代號：r 文字、o 一對一、c 代燒、x 占卜＋代燒、s 官網訂單 */
 function service(){
   const l=items();
@@ -148,7 +151,7 @@ const v=i=>$(i).value.trim();
 function render(){
   const l=items();
   $('empty').hidden=!!l.length;$('cols').hidden=!l.length;if(!l.length)return;
-  $('list').innerHTML=l.map(x=>`<div class="it"><img src="${esc(SHOP.pic?.(x)||'img/icon-180.png')}" alt="" width="76" height="76"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經過了，請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre></details></div>`).join('');
+  $('list').innerHTML=l.map(x=>`<div class="it"><img src="${esc(SHOP.pic?.(x)||'img/icon-180.png')}" alt="" width="76" height="76"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經截止（前一天 23:00），請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre>${x.form?'<p>要修改的話，刪除這一項再回去填，你寫過的字會留著。</p>':''}</details></div>`).join('');
   $('rows').innerHTML=l.map(x=>`<dt>${esc(x.title)}</dt><dd>${nt(x.price)}</dd>`).join('')+(quoting()?'<dt>貔貅</dt><dd>另外報價</dd>':'')+(off()?`<dt>滿額折扣（滿 ${nt(tier().min)}）</dt><dd style="color:var(--gd)">−${nt(off())}</dd>`:'');
   if(parcel())$('rows').innerHTML+=`<dt>運費</dt><dd>${abroad()?'另外報價':pixiu()?'看最後總金額':fee()?nt(fee()):'免運'}</dd>`;
   $('ship').hidden=!parcel();$('shipTip').hidden=!parcel()||abroad()||goods()>=FREE_SHIP;$('shipTip').textContent=`再買 ${nt(FREE_SHIP-goods())} 就免運。`;
@@ -168,22 +171,26 @@ function render(){
   $('bankBox').hidden=card;$('cardBox').hidden=!card;$('fBank').hidden=card||q;$('fPayer').hidden=!card||q||!manual();
   $('form').href=onlyC?FORM_CRYSTAL:FORM;$('calGo').href=CAL;
   const link=has('crystal')?CARD_LINK_CRYSTAL:CARD_LINK;$('cardGo').href=$('cardAltGo').href=link;$('cardAlt').hidden=!service();
-  if(!busy)$('cardHint').textContent=!service()?`會打開綠界付款頁，請自己輸入金額 ${nt(total())}。付款完成後，再回到這一頁。`:orderNo()?'付款頁已經打開過，金額也帶好了。付款完成後，繼續下面的步驟。':pay().no?'購物車的金額改過了，請重新按一次付款。如果剛才已經付過款，先不要再付，直接 LINE 問小都。':'會打開綠界付款頁，金額已經帶好。付款完成後，再回到這一頁。';
+  if(!busy)$('cardHint').textContent=!service()?`會打開綠界付款頁，請自己輸入金額 ${nt(total())}。付款完成後，再回到這一頁。`:orderNo()?'付款頁已經打開過，金額也帶好了。付款完成後不用按「返回商店」，直接回到這一頁，往下按「送出給小都」，訂單才算完成。':pay().no?'購物車的金額改過了，請重新按一次付款。如果剛才已經付過款，先不要再付，直接 LINE 問小都。':'會打開綠界付款頁，金額已經帶好。付款完成後，要回到這一頁按「送出給小都」，訂單才算完成。';
   check();
 }
-function reason(){
-  const q=quoting();
-  if(items().some(expired))return '有吉日已經過了，請重新選日期';
+/* 付款前就要填好的：聯絡資料和寄送資料 */
+function info(){
+  if(items().some(expired))return '有吉日已經截止，請重新選日期';
   if(!v('name'))return '請填寫姓名或綽號';
   if(!v('ig'))return '請填寫 IG 帳號';
   if(parcel()){
     if(!v('rec'))return '請填寫收件人姓名';
-    if(!(abroad()?/^[+\d][\d\s-]{6,}$/:/^09\d{8}$/).test(v('tel')))return abroad()?'請填寫收件人電話':'請填寫手機（09 開頭，10 碼）';
+    if(!(abroad()?/^[+\d][\d\s-]{6,}$/:/^09\d{8}$/).test(tel()))return abroad()?'請填寫收件人電話':'請填寫手機（09 開頭，10 碼）';
     if(useMap()){const n=v('rec'),w=[...n].reduce((s,c)=>s+(c.charCodeAt(0)>255?2:1),0);if(w<4||w>10||!/^[\p{L} ]+$/u.test(n))return '收件人請填 2～5 個中文字，或 4～10 個英文字母'}
     if(useMap()&&!mapFail){if(!ship().storeId)return '請選擇取貨門市'}
     else if(!v('store'))return abroad()?'請填寫國家和地址':'請填寫取貨門市';
   }
-  if(q)return '';
+  return '';
+}
+function reason(){
+  const r=info();if(r)return r;
+  if(quoting())return '';
   if(method==='card'){if(manual()){if(!v('payer'))return '請填寫刷卡付款人姓名'}else if(!orderNo())return '請先按「前往信用卡付款」'}
   else{if(!v('bank'))return '請填寫匯款銀行';if(!/^\d{5}$/.test(v('last5')))return '請填寫匯款帳號後五碼'}
   if(!$('chk').checked)return '請勾選「我已完成付款」';
@@ -193,10 +200,11 @@ function check(){if(busy)return;const r=reason();$('send').disabled=!!r;$('send'
 function head(){
   const l=items(),q=quoting();
   let m=`🛒 官網訂單 ${ref}\n━━━━━━━━━━━\n姓名：${v('name')}\nIG 帳號：${v('ig')}\n\n`+l.map((x,i)=>`${i+1}. ${x.title}　${nt(x.price)}${x.quote?'＋貔貅另計':''}${parcel()&&l.length>1?needShip(x)?'（📦要寄）':'（不用寄）':''}`).join('\n')+(off()?`\n滿額折扣：滿 ${nt(tier().min)}，−${nt(off())}`:'')+(parcel()&&!q?`\n運費：${fee()?nt(fee()):'免運'}`:'')+`\n總計：${nt(total())}${pixiu()?'＋貔貅另計':''}${q&&parcel()?abroad()?'＋海外運費另計':'（運費看最後總金額）':''}\n━━━━━━━━━━━\n`;
-  if(parcel())m+=`📦 寄送：${abroad()?'海外':way()+' 取貨'}\n收件人：${v('rec')}\n電話：${v('tel')}\n${abroad()?'國家和地址':'取貨門市'}：${useMap()&&ship().storeId?ship().store:v('store')}\n${useMap()?!booked?'⚠️ 寄件單：沒有確認到，請看寄件表\n':booked.no?`📮 寄件編號：${booked.no}${booked.test?'（測試，不能寄）':''}\n`:`寄件單：還沒建立，請到寄件表按「建立寄件單」${booked.error?'（'+booked.error+'）':''}\n`:''}━━━━━━━━━━━\n`;
+  if(parcel())m+=`📦 寄送：${abroad()?'海外':way()+' 取貨'}\n收件人：${v('rec')}\n電話：${tel()}\n${abroad()?'國家和地址':'取貨門市'}：${useMap()&&ship().storeId?ship().store:v('store')}\n${useMap()?!booked?'⚠️ 寄件單：沒有確認到，請看寄件表\n':booked.no?`📮 寄件編號：${booked.no}${booked.test?'（測試，不能寄）':''}\n`:`寄件單：還沒建立，請到寄件表按「建立寄件單」${booked.error?'（'+booked.error+'）':''}\n`:''}━━━━━━━━━━━\n`;
   if(q)m+=`付款：還沒付款，等小都${pixiu()?'傳貔貅款式、':''}${abroad()?'報海外運費、':''}確認總金額${has('candle')?'\n⚠️ 有代燒，要在吉日前一天 23:00 前收到款項':''}`;
   else if(method==='card')m+=`付款方式：信用卡（綠界）\n${manual()?'付款人姓名：'+v('payer'):'訂單編號：'+orderNo()}\n付款金額：${nt(total())}\n發票表單：已填寫`;
   else m+=`付款方式：銀行匯款\n匯款銀行：${v('bank')}\n帳號後五碼：${v('last5')}\n匯款金額：${nt(total())}\n發票表單：已填寫`;
+  if(items().some(late))m+='\n⚠️ 代燒的吉日已經截止，請跟客人改日期';
   if(!q&&has('oneon1'))m+=`\n一對一時段：${v('slot')||'（還沒填，請看 Google 行事曆）'}`;
   return m;
 }
@@ -213,14 +221,16 @@ let booked=null;
 async function book(){
   if(!useMap()||!ship().storeId)return;
   const l=items().filter(needShip);
-  booked=await shipApi({action:'order',ref,name:v('rec'),tel:v('tel'),way:way(),storeId:ship().storeId,store:ship().store,items:l.map(x=>x.title).join('、'),amount:l.reduce((s,x)=>s+x.price,0),unpaid:quoting()},35000);
+  booked=await shipApi({action:'order',ref,name:v('rec'),tel:tel(),way:way(),storeId:ship().storeId,store:ship().store,items:l.map(x=>x.title).join('、'),amount:l.reduce((s,x)=>s+x.price,0),unpaid:quoting()},35000);
 }
 async function notify(msg){
-  try{const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'官網訂單',msg})});let j=null;try{j=await r.json()}catch(e){}return j?j.ok===true:r.ok}catch(e){return false}
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);   /* 網路卡住就停，讓客人可以重試 */
+  try{const r=await fetch(GAS_URL,{signal:ac.signal,method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'官網訂單',msg})});let j=null;try{j=await r.json()}catch(e){}return j?j.ok===true:r.ok}catch(e){return false}finally{clearTimeout(t)}
 }
 $('send').onclick=async()=>{
   if(busy||reason())return;
-  if(!ref){const n=new Date(),p=x=>String(x).padStart(2,'0');ref='W'+p(n.getMonth()+1)+p(n.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+  ref=ref||SHOP.get().ref||'';
+  if(!ref){const n=new Date(),p=x=>String(x).padStart(2,'0');ref='W'+p(n.getMonth()+1)+p(n.getDate())+'-'+Math.random().toString(36).slice(2,6).padEnd(4,'0').toUpperCase();const d=SHOP.get();d.ref=ref;SHOP.set(d)}
   busy=true;$('send').disabled=true;$('send').textContent='送出中…';$('cols').inert=true;
   if(!sent)await book();
   const ps=parts();let ok=true;
@@ -236,9 +246,13 @@ $('copy').onclick=e=>copy(all(),e.currentTarget,'複製訂單內容');
 $('line').onclick=()=>{try{navigator.clipboard.writeText(all())}catch(e){}};
 $('cpAcc').onclick=e=>copy('204035013142',e.currentTarget,'複製帳號');
 $('list').onclick=e=>{const b=e.target.closest('.del');if(b){SHOP.remove(b.dataset.id);sent=0;render()}};
-$('mBank').onclick=()=>{method='bank';render()};$('mCard').onclick=()=>{method='card';render()};
-$('cardAltGo').onclick=()=>{setPay({manual:true});render()};
+const setForm=(i,x)=>{const d=SHOP.get();d.form={...d.form,[i]:x};SHOP.set(d)};
+$('mBank').onclick=()=>{method='bank';setForm('method',method);render()};$('mCard').onclick=()=>{method='card';setForm('method',method);render()};
+/* 先填好資料才去付款，不然付了錢小都不知道是誰、要寄到哪 */
+const ready=e=>{const r=info();if(!r)return true;e.preventDefault();$('cardHint').innerHTML=`<b class="err">先不要付款，${esc(r)}。</b>填好後再按一次。`;$('cardHint').scrollIntoView({block:'center'});return false};
+$('cardAltGo').onclick=e=>{if(!ready(e))return;setPay({manual:true});render()};
 $('cardGo').onclick=async e=>{
+  if(!ready(e))return;
   const s=service();if(!s)return;            /* 含水晶：直接開付款連結 */
   e.preventDefault();if(busy)return;
   const amt=total(),w=window.open('','ecpay_site');  /* 要在點擊當下開，不然會被瀏覽器擋 */
@@ -246,13 +260,13 @@ $('cardGo').onclick=async e=>{
   busy=true;$('cardGo').classList.add('off');$('cardGo').textContent='正在產生付款頁…';
   let d=null;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
   try{const ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').split(/[/?]/)[0].replace(/^@/,'');
-    d=await(await fetch(PAY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({service:s,amount:amt,contact:ig}),signal:ac.signal})).json()}catch(x){}
+    d=await(await fetch(PAY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({service:s,amount:amt,contact:ig,site:1}),signal:ac.signal})).json()}catch(x){}
   clearTimeout(t);busy=false;$('cardGo').classList.remove('off');$('cardGo').textContent='前往信用卡付款';
-  if(!w||!d||!d.ok||!/^https:\/\/payment(-stage)?\.ecpay\.com\.tw\//.test(d.url)){if(w)w.close();render();$('cardHint').textContent='付款頁沒有順利打開，請再按一次，或改用下面的付款連結。';return}
-  const f=document.createElement('form');f.method='POST';f.action=d.url;f.target='ecpay_site';f.hidden=true;
+  if(!d||!d.ok||!/^https:\/\/payment(-stage)?\.ecpay\.com\.tw\//.test(d.url)){if(w)w.close();render();$('cardHint').textContent='付款頁沒有順利打開，請再按一次，或改用下面的付款連結。';return}
+  const f=document.createElement('form');f.method='POST';f.action=d.url;f.target=w?'ecpay_site':'_self';   /* IG 內建瀏覽器不能開新分頁，就在同一頁打開 */f.hidden=true;
   for(const k in d.params){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.params[k];f.appendChild(i)}
-  document.body.appendChild(f);f.submit();f.remove();
   setPay({no:d.tradeNo,amt});render();
+  document.body.appendChild(f);f.submit();f.remove();
 };
 $('shipTabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.w===way())return;const d=SHOP.get();d.ship={...d.ship,way:b.dataset.w,store:'',storeId:''};mapFail=false;$('store').value='';SHOP.set(d);sent=0;render()};
 $('mapGo').onclick=async()=>{
@@ -273,10 +287,12 @@ if(location.hash.startsWith('#store=')){
 }
 ['rec','tel','store'].forEach(i=>{$(i).value=ship()[i]||'';$(i).oninput=()=>{const d=SHOP.get();d.ship={...d.ship,[i]:v(i),...(i==='store'?{storeId:''}:{})};SHOP.set(d);check()}});
 const who=SHOP.get().who;$('name').value=who.name||'';$('ig').value=who.ig||'';
-['name','ig','bank','last5','payer','slot'].forEach(i=>$(i).oninput=()=>{if(i==='last5')$(i).value=$(i).value.replace(/\D/g,'');if(i==='name'||i==='ig'){const d=SHOP.get();d.who[i]=v(i);SHOP.set(d)}check()});
+['name','ig','bank','last5','payer','slot'].forEach(i=>$(i).oninput=()=>{if(i==='last5')$(i).value=$(i).value.normalize('NFKC').replace(/\D/g,'');if(i!=='name'&&i!=='ig')setForm(i,v(i));if(i==='name'||i==='ig'){const d=SHOP.get();d.who[i]=v(i);SHOP.set(d)}check()});
 $('chk').onchange=check;
-if(pay().no||pay().manual)method='card';
+{const f=SHOP.get().form||{};['bank','last5','payer','slot'].forEach(i=>$(i).value=f[i]||'');method=f.method||(pay().no||pay().manual?'card':'bank')}
 render();addEventListener('storage',render);
+if(/[?&]paid=1/.test(location.search)&&items().length)setTimeout(()=>$('send').scrollIntoView({block:'center'}),300);   /* 從綠界按「返回商店」回來 */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});   /* 按上一頁回來時，重新讀購物車 */
 }
 </script>
 </body>

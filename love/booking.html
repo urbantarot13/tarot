@@ -551,6 +551,7 @@ body.combo .no-combo{display:none}
     <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="t-contact" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/" oninput="rValidate()"></div>
     <div class="field"><label>事情的經過／阻礙<span class="req">必填</span></label><textarea id="t-bg" placeholder="請描述事情的來龍去脈或目前的阻礙" style="min-height:110px" oninput="rValidate()"></textarea></div>
     <div class="field"><label>想透過塔羅牌知道什麼未來方向<span class="req">必填</span></label><textarea id="t-q" placeholder="你想知道的方向或問題" oninput="rValidate()"></textarea></div>
+    <div class="field"><label>你選的數字<span class="opt-t">選填</span></label><div class="tip">從 1～78 選，不要重複。單題選 3 個，套組選 6 個。</div><input id="t-num" inputmode="text" placeholder="例：7、23、56" oninput="rValidate()"></div>
     <div class="form-sub">💕 感情補充題問區<small>單身者問桃花不用填</small></div>
     <div class="field"><label>對象姓名或綽號<span class="opt-t">選填</span></label><input id="t-p-name" oninput="rValidate()"></div>
     <div class="field"><label>對象性別、星座<span class="opt-t">選填</span></label><input id="t-p-gender" placeholder="例：男、雙魚座" oninput="rValidate()"></div>
@@ -816,7 +817,7 @@ function rValidate(){
 }
 function rBuildMsg(){
   const n=tv('t-name'),g=tv('t-gender'),bg=tv('t-bg'),q=tv('t-q'),pn=tv('t-p-name'),pg=tv('t-p-gender'),ps=document.getElementById('t-status').value,job=tv('t-job'),exp=tv('t-exp');
-  let msg=`🔮 小都塔羅文字占卜\n【服務】${RS.svcName} / ${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名或綽號：${n}\n性別、星座：${g}\nIG 帳號：${tv('t-contact')}\n\n事情的經過/阻礙：\n${bg}\n\n想透過塔羅牌知道什麼未來方向：\n${q}\n`;
+  let msg=`🔮 小都塔羅文字占卜\n【服務】${RS.svcName} / ${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名或綽號：${n}\n性別、星座：${g}\nIG 帳號：${tv('t-contact')}\n\n事情的經過/阻礙：\n${bg}\n\n想透過塔羅牌知道什麼未來方向：\n${q}\n\n選的數字：${tv('t-num')||'（沒有填）'}\n`;
   if(pn||pg||ps){msg+=`\n── 感情補充 ──\n`;if(pn)msg+=`對象姓名或綽號：${pn}\n`;if(pg)msg+=`對象性別、星座：${pg}\n`;if(ps)msg+=`目前感情狀況：${ps}\n`;}
   if(job||exp){msg+=`\n── 工作補充 ──\n`;if(job)msg+=`工作性質、行業：${job}\n`;if(exp)msg+=`工作年資：${exp}\n`;}
   msg+=``;
@@ -867,8 +868,9 @@ function upcoming(type,n){
   return out.slice(0,n);
 }
 function upcomingAll(n){
-  const a=upcoming('new',n).map(e=>({...e,phase:'new'})),b=upcoming('full',n).map(e=>({...e,phase:'full'}));
-  return a.concat(b).sort((x,y)=>x.date-y.date).slice(0,n);
+  const open=e=>Math.floor((+e.date+288e5)/864e5)*864e5-288e5-36e5>Date.now();
+  const a=upcoming('new',n+1).map(e=>({...e,phase:'new'})),b=upcoming('full',n+1).map(e=>({...e,phase:'full'}));
+  return a.concat(b).filter(open).sort((x,y)=>x.date-y.date).slice(0,n);
 }
 function tpParts(d){
   const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
