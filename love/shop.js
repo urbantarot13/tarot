@@ -126,10 +126,27 @@
 
   window.SHOP = {
     esc, nt, pic, get: read, set: write,
-    add(it) { const d = read(); it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); d.items.push(it); if (it.who) Object.assign(d.who, it.who); delete it.who; write(d); openSide(it); },
+    add(it) { const d = read(); it.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); d.items.push(it); if (it.who) Object.assign(d.who, it.who); delete it.who; write(d); dropDraft(it.type); openSide(it); },
     remove(id) { const d = read(); d.items = d.items.filter(x => x.id !== id); write(d); },
     clear() { write(blank()); }
   };
+
+  /* 問卷填到一半離開也會留著（只存在客人自己的裝置，7 天）；加入購物車後就清掉那一份 */
+  const DK = 'xd_draft_v1', FORM = { text: /^t-/, candle: /^f[A-Z]/, crystal: /^(oname|owrist|onote)$/ };
+  const draft = () => { try { const d = JSON.parse(ls(DK)); if (d && d.v && Date.now() - d.t < DAYS * 864e5) return d.v; } catch (e) {} return {}; };
+  const keep = v => ls(DK, JSON.stringify({ t: Date.now(), v }));
+  function dropDraft(type) { const v = draft(), r = FORM[type]; if (!r) return; for (const k in v) if (r.test(k)) delete v[k]; keep(v); }
+  if (/\/(booking|crystal)(\.html)?$/.test(location.pathname)) {
+    const mine = e => e && e.matches && e.matches('input,textarea,select') && Object.values(FORM).some(r => r.test(e.id));
+    const save = e => { if (mine(e.target)) { const v = draft(); v[e.target.id] = e.target.value; keep(v); } };
+    addEventListener('input', save); addEventListener('change', save);
+    addEventListener('DOMContentLoaded', () => {
+      for (const [k, x] of Object.entries(draft())) {
+        const e = document.getElementById(k);
+        if (mine(e) && x && !e.value) { e.value = x; e.dispatchEvent(new Event(e.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+      }
+    });
+  }
 
   /* 首頁已有自己的頁首，其他頁由這裡產生 */
   const h = document.getElementById('xh');
