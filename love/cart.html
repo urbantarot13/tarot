@@ -53,7 +53,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
 <body>
 <header id="xh"></header>
 <script src="config.js"></script>
-<script src="shop.js"></script>
+<script src="shop.js?v=3"></script>
 <script src="goods.js"></script>
 <main>
   <h1>購物車</h1>
@@ -104,10 +104,8 @@ const LINE_OA='@urban_tarot',CARD_LINK='https://p.ecpay.com.tw/5929EB8',CARD_LIN
 const FORM='https://forms.gle/kU4Q3SBa4XdTpvUi9',FORM_CRYSTAL='https://forms.gle/NPozYZuV1DBV6YGN9';
 /* 刷卡後台加上「官網訂單」品項後改成 true，含水晶的訂單也會自動帶金額（後台/刷卡後台_加官網訂單.md） */
 const PAY_HAS_SITE=false;
-/* 滿額折扣：同時有占卜和代燒才折，滿多少折多少，改這裡就好（加急費、水晶、魔法商品不算進門檻） */
-const TIERS=[{min:3000,off:150},{min:5000,off:400},{min:8000,off:800}],RUSH=500;
-/* 寄送運費：未滿 FREE_SHIP 收 SHIP_FEE，滿額免運（看折扣後的整筆訂單金額） */
-const SHIP_FEE=69,FREE_SHIP=3000;
+/* 滿額折扣、免運門檻寫在 shop.js 的「優惠規則」；這裡只有未滿門檻時收的運費 */
+const {TIERS,FREE_SHIP}=SHOP,SHIP_FEE=69;
 /* 綠界物流後台的網址（後台/物流後台/安裝步驟.md）；留空就維持讓客人自己填門市 */
 const SHIP_API='https://script.google.com/macros/s/AKfycbwyshc2juhe7WzS8dH-QUoxPeJLr-sdREE0ZAgOIeNp2inKDKHBt4Rm7XyL80ZPskVk6A/exec';
 /* 物流後台切成正式（SITE_URL、LOG_MODE=live 都填好）後改成 true；false＝正式網站先讓客人自己填門市，只有本機預覽用測試地圖 */
@@ -119,9 +117,7 @@ const $=i=>document.getElementById(i),{esc,nt}=SHOP;
 let method='bank',busy=false,sent=0,ref='';
 const items=()=>SHOP.get().items,has=t=>items().some(x=>x.type===t);
 const isRead=x=>x.type==='text'||x.type==='oneon1';
-const combo=()=>items().some(isRead)&&has('candle');
-const base=()=>items().reduce((s,x)=>s+(isRead(x)?x.price:x.type==='candle'?x.price-(x.rush?RUSH:0):0),0);
-const tier=()=>combo()?TIERS.filter(t=>base()>=t.min).pop():null,off=()=>tier()?.off||0;
+const combo=()=>SHOP.deal(items()).combo,base=()=>SHOP.deal(items()).base,tier=()=>SHOP.deal(items()).tier,off=()=>SHOP.deal(items()).off;
 const goods=()=>items().reduce((s,x)=>s+x.price,0)-off();
 const ship=()=>SHOP.get().ship||{},way=()=>ship().way||'7-11',abroad=()=>parcel()&&way()==='海外';
 const needShip=x=>x.type==='crystal'||x.type==='goods',parcel=()=>items().some(needShip);   /* 要寄的東西：水晶、魔法商品 */

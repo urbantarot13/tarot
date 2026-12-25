@@ -28,6 +28,25 @@
   const ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12.5H6L5 8z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>';
   const cartLink = () => `<a class="xcart" href="cart.html">${ICON}<b hidden></b></a>`;
 
+  /* ── 優惠規則：要改門檻、折多少，只改這裡，滑出來的購物車和結帳頁會一起變 ──
+     TIERS：同時有占卜和代燒才折（加急費、水晶、魔法商品不算進門檻）；FREE_SHIP：看折扣後的整筆訂單金額 */
+  const TIERS = [{ min: 3000, off: 150 }, { min: 5000, off: 400 }, { min: 8000, off: 800 }], RUSH = 500, FREE_SHIP = 3000;
+  const isRead = x => x.type === 'text' || x.type === 'oneon1', needShip = x => x.type === 'crystal' || x.type === 'goods';
+  const deal = l => {
+    const base = l.reduce((s, x) => s + (isRead(x) ? x.price : x.type === 'candle' ? x.price - (x.rush ? RUSH : 0) : 0), 0);
+    const read = l.some(isRead), candle = l.some(x => x.type === 'candle'), combo = read && candle;
+    const tier = combo ? TIERS.filter(t => base >= t.min).pop() || null : null;
+    return { base, read, candle, combo, tier, off: tier ? tier.off : 0, next: TIERS.find(t => base < t.min) || null };
+  };
+  /* 再買多少就有優惠的提示：[文字, 進度 0～1, 達成了沒] */
+  function nudge(l) {
+    const d = deal(l), sum = l.reduce((s, x) => s + x.price, 0) - d.off, out = [];
+    if (l.some(needShip) && (read().ship || {}).way !== '海外') out.push(sum >= FREE_SHIP ? ['這筆訂單已經免運', 1, 1] : [`再買 <b>${nt(FREE_SHIP - sum)}</b> 就免運`, sum / FREE_SHIP]);
+    if (d.combo && d.next) out.push([`占卜和代燒再加 <b>${nt(d.next.min - d.base)}</b>，就折 ${nt(d.next.off)}`, d.base / d.next.min]);
+    else if (d.read !== d.candle) { const t = d.next || TIERS[TIERS.length - 1]; out.push([`加一項<a href="${d.read ? 'booking.html#candle' : 'booking.html#single'}">${d.read ? '蠟燭代燒' : '占卜'}</a>，兩種合計滿 ${nt(t.min)} 就折 ${nt(t.off)}`, 0]); }
+    return out;
+  }
+
   /* ── 右邊滑出來的購物車 ── */
   const SVC = {   /* 服務類的圖和推薦文字 */
     text: { n: '文字占卜', d: '抽牌看這段關係', p: 'NT$666 起', img: 'img/price/p_single.jpg', url: 'booking.html#single' },
@@ -58,11 +77,11 @@
   }
   let side = null, fresh = null, dup = 0;
   function drawSide() {
-    const l = read().items, r = recs(l), sum = l.reduce((s, x) => s + x.price, 0), top = side.querySelector('.xs-b') ? side.querySelector('.xs-b').scrollTop : 0;
+    const l = read().items, r = recs(l), off = deal(l).off, sum = l.reduce((s, x) => s + x.price, 0) - off, top = side.querySelector('.xs-b') ? side.querySelector('.xs-b').scrollTop : 0;
     side.innerHTML = `<div class="xs-h"><h2>${dup ? '這一項已經在購物車' : fresh ? '已加入購物車' : '購物車'}</h2><button type="button" class="xs-x" aria-label="關閉購物車"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
       <div class="xs-b">${l.length && read().pay && read().pay.no ? '<p class="xs-n">付款完成後，要到結帳頁按「送出給小都」，訂單才算完成。</p>' : ''}${l.length ? '<ul>' + l.map(x => `<li><img src="${esc(pic(x))}" alt="" width="88" height="88"><div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><b data-fx>${x.quote ? esc(x.priceText) : nt(x.price)}</b></div><button type="button" class="xs-d" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}"><svg width="14" height="14" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></li>`).join('') + '</ul>' : '<p class="xs-e">購物車還是空的。</p>'}
       ${r.length ? `<h2 class="xs-r">你可能會喜歡</h2><ul>${r.map(x => `<li><a href="${x.url}"><img src="${x.img}" alt="" width="88" height="88"><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><b data-fx>${x.p}</b></div></a></li>`).join('')}</ul>` : ''}</div>
-      <div class="xs-f">${l.length ? `<p><span>小計${l.some(x => x.quote) ? '（貔貅另計）' : ''}</span><b data-fx>${nt(sum)}</b></p><small>運費和滿額折扣，結帳頁會算好。</small><a class="xs-go" href="cart.html">訂單結帳</a>` : ''}<button type="button" class="xs-c">繼續逛</button></div>`;
+      <div class="xs-f">${l.length ? nudge(l).map(([t, p, ok]) => `<div class="xs-t${ok ? ' ok' : ''}">${t}${p ? `<i><i style="width:${Math.round(p * 100)}%"></i></i>` : ''}</div>`).join('') + (off ? `<p class="xs-o"><span>滿額折扣</span><span>−${nt(off)}</span></p>` : '') + `<p><span>小計${l.some(x => x.quote) ? '（貔貅另計）' : ''}</span><b data-fx>${nt(sum)}</b></p>${l.some(needShip) && !nudge(l).some(x => x[2]) ? '<small>運費在結帳頁計算。</small>' : ''}<a class="xs-go" href="cart.html">訂單結帳</a>` : ''}<button type="button" class="xs-c">繼續逛</button></div>`;
     side.querySelector('.xs-b').scrollTop = top;
     if (cur !== 'TWD') conv();
   }
@@ -125,7 +144,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.xcur>button').forEach(b => b.setAttribute('aria-expanded', false)); });
 
   window.SHOP = {
-    esc, nt, pic, get: read, set: write,
+    esc, nt, pic, deal, TIERS, FREE_SHIP, get: read, set: write,
     add(it) {
       const d = read();
       /* 同一份占卜、代燒內容已經在購物車，就不重複加 */
