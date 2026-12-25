@@ -1,0 +1,14 @@
+/* 試算表後台的網址（部署後以 /exec 結尾）。空白＝先用 readings.js 裡的內容 */
+const API_URL = '';
+/* 後台連不到時的備用選單；平常以試算表「選單」分頁為準 */
+const MENU = [
+  { en: 'TAROT', zh: '大眾占卜', url: '#readings' },
+  { en: 'READING', zh: '線上占卜', url: '#price' },
+  { en: 'CANDLE', zh: '魔法蠟燭', url: '#candle' },
+  { en: 'SHOP', zh: '魔法商品', url: '#goods' },
+  { en: 'CRYSTAL', zh: '靈數水晶', url: '#crystal' },
+  { en: 'REVIEWS', zh: '客人回饋', url: '#feedback' },
+  { en: 'CONTACT', zh: '找小都', url: '#contact' },
+  { zh: 'LINE 問小都', url: 'https://lin.ee/RNGOLzO', under: '找小都' },
+  { zh: 'Instagram', url: 'https://www.instagram.com/urban_legend_magic/', under: '找小都' }
+];

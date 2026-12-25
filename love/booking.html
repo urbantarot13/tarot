@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小都塔羅占卜｜線上占卜・魔法蠟燭代燒預約</title>
+<meta name="description" content="小都｜塔羅占卜・感情復合・魔法蠟燭。線上文字占卜、一對一深度諮詢、依月相魔法蠟燭代燒，一站預約。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小都塔羅占卜">
+<meta property="og:url" content="https://urbantarot13.github.io/tarot/love/booking.html">
+<meta property="og:title" content="小都塔羅占卜｜線上預約">
+<meta property="og:description" content="線上文字占卜、一對一占卜、魔法蠟燭代燒，選好就能預約。">
+<meta property="og:image" content="https://urbantarot13.github.io/tarot/love/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="shop.css">
+<style>
+/* 配色：D2 藕紫＋藕粉 */
+:root{
+  --bg:#FFFFFF; --ink:#454145; --ink-2:#5E5A5E; --mute:#9A969A;
+  --line:#E6E3DD; --acc:#587C70; --acc-dk:#4A6A5F; --soft:#F1F5F3;
+  --hl:#F0DDBB; --btn:#587C70; --btn-dk:#4A6A5F; --pink-soft:#F6F9F7;
+  --ok:#6F8C72; --ok-soft:#F1F5F1; --warn:#A9682F;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+mark{background:linear-gradient(transparent 60%,var(--hl) 60%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--acc);font-weight:700;font-size:17px;letter-spacing:.14em;white-space:nowrap;cursor:pointer;background:none;border:0}
+.brand small{font-size:10px;letter-spacing:.28em;color:var(--mute);font-weight:400}
+.spark{width:16px;height:16px;color:var(--acc);flex-shrink:0}
+.line-ic{width:30px;height:30px;display:block}
+.line-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;background:#06C755;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px 10px 12px;font-size:14px;font-weight:500;letter-spacing:.08em;box-shadow:0 8px 22px -10px rgba(6,199,85,.8)}
+.line-float .line-ic{width:22px;height:22px}
+
+/* views */
+.view{display:none;padding-bottom:90px}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* common type */
+.tag{display:inline-block;border:1.5px solid var(--acc);color:var(--acc);font-size:12px;letter-spacing:.14em;padding:3px 12px;border-radius:5px;font-weight:500}
+.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
+h1,h2,h3{color:var(--acc);font-weight:700;letter-spacing:.06em}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.95}
+.hint{font-size:12.5px;color:var(--mute);line-height:1.7}
+
+/* hero */
+.hero{padding:40px 0 8px}
+.hero h1{font-size:28px;line-height:1.5;margin:16px 0 14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px 0;margin:22px 0 4px;font-size:12.5px;color:var(--mute);letter-spacing:.06em}
+.steps span{display:inline-flex;align-items:center}
+.steps span+span::before{content:"";width:20px;height:1px;background:var(--line);margin:0 9px}
+.steps span.on{color:var(--acc);font-weight:700}
+.steps span.done{color:var(--ink-2)}
+
+/* home service picker */
+.pick{display:block;width:100%;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--acc);border-radius:10px;padding:20px 20px 18px;margin-top:14px;transition:.2s}
+.pick:hover{background:var(--pink-soft)}
+.pick.on{background:var(--soft);border-width:1.5px;padding:19.5px 19.5px 17.5px}
+.pick h3{font-size:19px;margin:6px 0 4px;display:flex;align-items:center;gap:8px}
+.pick p{font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.pick .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--acc);background:#fff;white-space:nowrap}
+.pick.on .pill.chk{border-color:var(--acc)}
+.price{font-size:13px;color:var(--ink);white-space:nowrap}
+.price b{color:var(--acc);font-size:19px;font-weight:500}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center;cursor:pointer;border:1.5px solid var(--btn);background:var(--btn);color:#fff;font-weight:700;font-size:15px;letter-spacing:.18em;padding:15px 18px;border-radius:6px;text-decoration:none;transition:.2s;margin-top:18px}
+.btn:hover{background:var(--btn-dk);border-color:var(--btn-dk)}
+.btn[disabled],.btn.off{opacity:.42;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--acc);border-color:var(--acc)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.line{background:#06C755;border-color:#06C755}
+.btn.line:hover{filter:brightness(.95)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.sm{font-size:13.5px;padding:12px;letter-spacing:.1em}
+.backlink{background:none;border:0;cursor:pointer;font-size:13px;color:var(--mute);letter-spacing:.06em;padding:18px 0 0;display:inline-block}
+.backlink:hover{color:var(--acc)}
+
+/* sections */
+.sec{padding:34px 0 0}
+.sec-head{display:grid;gap:8px;margin-bottom:16px}
+.sec-head .tag{justify-self:start}
+.sec-head h2{font-size:22px;line-height:1.45}
+.divider{height:1px;background:var(--line);margin:40px 0 0}
+
+/* option cards (shared) */
+.opt{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;transition:.18s;position:relative}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border:1.5px solid var(--acc);background:var(--soft);padding:13.5px 15.5px}
+.opt .on-t{font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:.03em}
+.opt.sel .on-t{color:var(--acc)}
+.opt .on-d{font-size:12px;color:var(--mute);line-height:1.7;margin-top:3px}
+.opt .on-p{font-size:18px;color:var(--acc);font-weight:500;margin-top:6px}
+.badge{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.06em;background:var(--hl);color:var(--acc-dk);padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.badge.top{position:absolute;top:-10px;left:14px;margin:0;background:var(--btn);color:#fff}
+
+/* reading: service cards */
+.svc{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px;transition:.2s}
+.svc:hover{border-color:var(--acc)}
+.svc.sel{border:1.5px solid var(--acc);padding:15.5px 17.5px}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.svc-name{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+.svc.sel .svc-name{color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:11px;color:var(--ink-2);border:1px solid var(--line);padding:1px 9px;border-radius:999px;background:#fff}
+.check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:2px}
+.svc.sel .check{background:var(--acc);border-color:var(--acc)}
+.svc-body{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.svc.sel .svc-body{display:block}
+.svc-body .opt{margin-bottom:10px}
+.info{font-size:12px;color:var(--mute);line-height:1.85;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.flow4 div{text-align:center;font-size:11px;color:var(--mute);padding:8px 2px;line-height:1.5}
+.flow4 div+div{border-left:1px solid var(--line)}
+.flow4 b{display:block;color:var(--acc);font-size:12px}
+
+/* draw box */
+.drawbox{background:var(--pink-soft);border:1px solid var(--line);border-radius:8px;padding:14px;margin:4px 0 12px}
+.drawbox .dt{font-size:13px;font-weight:700;color:var(--acc);display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cards-row{display:flex;gap:7px;justify-content:center;margin:6px 0}
+.tcard{width:42px;height:64px;border:1.5px solid var(--btn);border-radius:5px;display:grid;place-items:center;font-size:14px;color:var(--btn);background:#fff}
+.dsteps{font-size:12px;color:var(--ink-2);line-height:2;margin-top:8px}
+.dsteps b{color:var(--acc);margin-right:8px;font-weight:500}
+.dnote{font-size:11px;color:var(--mute);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.zw-label{font-size:11px;color:var(--mute);text-align:center;padding:5px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:10px 0 8px}
+.zw{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;aspect-ratio:1}
+.zc{background:#fff;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;padding:4px 4px 3px;min-height:0}
+.zc.center{background:transparent;border:0;align-items:center;justify-content:center;grid-column:2/4;grid-row:2/4;text-align:center}
+.zs{font-size:11px;color:var(--ink);line-height:1.55;font-weight:500}.zs span{display:block}.zs .r{color:var(--warn)}
+.zp{font-size:8px;color:var(--mute);display:flex;justify-content:space-between}.zp .hz{color:var(--acc)}
+.zc .y{font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.1em}.zc .t{font-size:11px;color:var(--mute);letter-spacing:.1em}
+.zw-note{font-size:11px;color:var(--mute);text-align:center;margin-top:8px}
+
+/* accordion */
+.acc{margin-top:22px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;padding:15px 2px;font-size:14.5px;font-weight:500;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .pm{color:var(--acc);font-size:20px;font-weight:300;transition:.2s;line-height:1}
+.acc details[open] summary .pm{transform:rotate(45deg)}
+.acc .body{font-size:13.5px;color:var(--ink-2);padding:0 2px 16px;line-height:1.9}
+.acc .body b{color:var(--ink)}
+.note-box{background:var(--soft);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--ink-2);line-height:1.9;margin-top:18px}
+.note-box b{color:var(--acc)}
+
+/* forms */
+.field{margin-top:18px}
+.field label{display:block;font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:.06em;margin-bottom:5px}
+.field label .req{font-size:10.5px;color:var(--warn);margin-left:6px;font-weight:400;letter-spacing:.04em}
+.field label .opt-t{font-size:11px;color:var(--mute);margin-left:6px;font-weight:400}
+.field .tip{font-size:12px;color:var(--mute);margin-bottom:7px;line-height:1.7}
+.field input,.field textarea,.field select{width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;padding:11px 13px;font-size:15px;line-height:1.7;transition:.15s;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(88,124,112,.12)}
+.field input::placeholder,.field textarea::placeholder{color:#C2BCC2}
+.form-sub{font-size:14px;font-weight:700;color:var(--acc);margin:28px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:.06em}
+.form-sub small{font-weight:400;color:var(--mute);font-size:11.5px;margin-left:6px;letter-spacing:0}
+.msgbox{background:#fff;border:1px dashed var(--acc);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--ink-2);white-space:pre-wrap;line-height:1.85;margin-top:14px}
+.msgbox-t{font-size:13px;font-weight:700;color:var(--acc);margin-top:22px}
+
+/* summary & pay */
+.paycard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 18px;margin-top:12px}
+.paycard.strong{border:1.5px solid var(--acc)}
+.paytag{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.14em;padding:14px 0 2px}
+.payrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+.payrow:last-child{border-bottom:0}
+.payrow .k{font-size:13px;color:var(--mute);letter-spacing:.06em;white-space:nowrap}
+.payrow .v{font-size:14.5px;color:var(--ink);font-weight:500;text-align:right}
+.payrow .v.amt{font-size:22px;color:var(--acc);font-weight:500;font-variant-numeric:tabular-nums}
+.payrow .v.mono{letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.pstep{display:flex;gap:13px;align-items:flex-start;margin-top:26px}
+.pstep .no{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:500;margin-top:1px}
+.pstep .t{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+.pstep .d{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.7}
+.pstep .b{flex:1;min-width:0}
+.done-hero{text-align:center;padding:34px 0 6px}
+.done-hero .ic{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px;font-size:24px;color:var(--acc)}
+.done-hero h2{font-size:22px}
+.done-hero p{font-size:13.5px;color:var(--ink-2);margin-top:6px;line-height:1.85}
+.copied{font-size:12px;color:var(--ok);text-align:center;margin-top:8px;display:none}
+
+/* calendar */
+.cal{border:1.5px solid var(--acc);border-radius:10px;overflow:hidden;margin-top:12px;background:#fff}
+.cal-head{background:var(--soft);padding:12px 14px;border-bottom:1px solid var(--line)}
+.cal-head .t{font-size:14px;font-weight:700;color:var(--acc);letter-spacing:.08em}
+.cal-head .s{font-size:11px;color:var(--mute);letter-spacing:.06em}
+.cal-body{padding:14px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--acc);font-size:16px;cursor:pointer;line-height:1}
+.cal-month{font-size:15px;font-weight:500;color:var(--ink);letter-spacing:.12em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-wd{font-size:11px;color:var(--mute);text-align:center;margin-bottom:4px}
+.cal-day{aspect-ratio:1;display:grid;place-items:center;font-size:13px;border-radius:50%;cursor:pointer;color:var(--ink);transition:.15s;font-variant-numeric:tabular-nums}
+.cal-day.empty{cursor:default}
+.cal-day.past{color:#D8D3D8;cursor:not-allowed}
+.cal-day:not(.empty):not(.past):hover{background:var(--soft)}
+.cal-day.today{box-shadow:inset 0 0 0 1px var(--btn)}
+.cal-day.selected{background:var(--acc);color:#fff}
+.cal-div{height:1px;background:var(--line);margin:12px 0}
+.cal-sl{font-size:12px;color:var(--mute);margin-bottom:8px}
+.cal-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cal-slot{border:1px solid var(--line);border-radius:6px;padding:8px 4px;text-align:center;font-size:13.5px;cursor:pointer;background:#fff;font-variant-numeric:tabular-nums;transition:.15s}
+.cal-slot:hover{border-color:var(--acc)}
+.cal-slot.selected{background:var(--acc);border-color:var(--acc);color:#fff}
+.cal-foot{padding:0 14px 14px}
+.cal-foot .btn{margin-top:0}
+
+/* candle: moon hero */
+.moonhero{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(155deg,#F1F5F3 0%,#F6F9F7 55%,#fff 100%);padding:22px 20px 20px;margin-top:22px}
+.moonhero svg{position:absolute;right:16px;top:14px;width:84px;height:84px}
+.moonhero .lbl{font-size:13px;color:var(--ink-2);margin-top:12px}
+.moonhero .date{font-size:38px;line-height:1.1;color:var(--acc);font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.moonhero .meta{font-size:12.5px;color:var(--ink-2);margin-top:6px;letter-spacing:.03em}
+.moonhero .cd{display:inline-block;margin-top:12px;font-size:12px;border:1px solid var(--btn);color:var(--acc-dk);border-radius:999px;padding:2px 12px;background:#fff}
+
+/* candle: identity */
+.idcard{border:1.5px solid var(--acc);border-radius:10px;padding:18px 18px 16px;margin-top:24px}
+.idcard h3{font-size:17px;margin-top:6px}
+.idrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.idrow .opt{text-align:center;padding:13px 8px}
+.idrow .opt.sel{padding:12.5px 7.5px}
+.perk{display:none;font-size:13px;border-radius:6px;padding:10px 12px;margin-top:12px;line-height:1.8}
+.perk.show{display:block}
+.perk-warn{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;font-size:12.5px;color:#B0605A}
+.oldchk{margin-top:14px}
+.perk.old{color:var(--ok);background:var(--ok-soft)}
+.perk.new{color:var(--acc-dk);background:var(--pink-soft)}
+
+/* candle: themes / subs / plans */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.themes .opt{text-align:center;padding:14px 6px 12px}
+.themes .opt.sel{padding:13.5px 5.5px 11.5px}
+.themes .ic{display:block;width:52px;height:52px;margin:0 auto 7px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line)}
+.themes .opt.sel .ic{border-color:var(--acc)}
+.themes .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.themes .on-d{font-size:10.5px}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.subgrid .opt{padding:11px 12px}.subgrid .opt.sel{padding:10.5px 11.5px}
+.subgrid .on-t{font-size:13.5px}.subgrid .on-d{font-size:11px}
+.subgrid .ph{font-size:10.5px;color:var(--warn);margin-top:3px}
+.plans{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.plans .opt{display:flex;align-items:center;gap:12px}
+.plans .pp{margin-left:auto;text-align:right;flex-shrink:0}
+.plans .pp .now{font-size:20px;color:var(--ink);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.plans .opt.sel .pp .now{color:var(--acc)}
+.plans .pp .cur{font-size:10.5px;color:var(--mute)}
+.qtyrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.qtyrow .ql{font-size:13.5px;font-weight:500}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stepper button{width:36px;height:32px;border:0;background:var(--soft);font-size:18px;line-height:1;cursor:pointer;color:var(--acc)}
+.stepper button[disabled]{opacity:.35;pointer-events:none}
+.stepper .qn{width:40px;text-align:center;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.stepper.sm button{width:28px;height:28px;font-size:15px}.stepper.sm .qn{width:30px;font-size:13.5px}
+.cart{margin-top:14px}
+.cart-empty{font-size:12.5px;color:var(--mute);line-height:1.8;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:8px}
+.cart-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:9px;letter-spacing:.04em}
+.cart-h span{font-size:12.5px;color:var(--acc);font-weight:500}
+.ci{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.ci-main{flex:1;min-width:0}
+.ci-t{font-size:13.5px;font-weight:500;color:var(--ink)}
+.ci-s{font-size:11.5px;color:var(--mute)}
+.ci-x{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;background:var(--soft);color:var(--mute);font-size:16px;line-height:1}
+.addon{display:flex;align-items:flex-start;gap:12px}
+.addon .ax-p{color:var(--acc);font-size:13px;font-weight:500;margin-left:6px}
+.addon .box{margin-left:auto;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);flex-shrink:0;display:grid;place-items:center;margin-top:2px;color:#fff;font-size:13px}
+.addon.sel .box{background:var(--acc);border-color:var(--acc)}
+.totalbar{margin-top:12px;border:1px solid var(--line);border-top:2px solid var(--acc);border-radius:0 0 8px 8px;padding:14px 16px}
+.totalbar .trow{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:5px}
+.totalbar .trow.disc{color:var(--ok);font-weight:500}
+.totalbar .trow.rush{color:var(--acc);font-weight:500}
+.totalbar .tt{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.totalbar .tt .l{font-size:14px;font-weight:700}
+.totalbar .tt .a{font-size:28px;color:var(--acc);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.totalbar .tt .a small{font-size:13px;color:var(--mute);margin-right:3px;font-weight:400}
+.totalbar .min{font-size:12.5px;margin-top:8px;line-height:1.6}
+.totalbar .min.ok{color:var(--ok)}
+.totalbar .min.under{color:var(--warn)}
+.placeholder{font-size:12.5px;color:var(--mute);text-align:center;padding:16px;border:1px dashed var(--line);border-radius:8px;line-height:1.7}
+.dates{display:flex;gap:10px;overflow-x:auto;padding:2px 0 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-top:12px}
+.dates::-webkit-scrollbar{display:none}
+.dates .opt{flex:0 0 auto;width:112px;scroll-snap-align:start;text-align:center;padding:14px 8px 12px}
+.dates .opt.sel{padding:13.5px 7.5px 11.5px}
+.dc-day{font-size:32px;font-weight:300;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.dc-day small{display:block;font-size:11px;color:var(--mute);margin-top:4px;font-weight:400;letter-spacing:.08em}
+.dates .opt.sel .dc-day{color:var(--acc)}
+.dc-ph{font-size:13px;font-weight:500;margin-top:10px}
+.dc-sign{font-size:11px;color:var(--mute)}
+.dc-badge{font-size:11px;color:var(--acc);margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.swipe{text-align:center;font-size:11px;color:var(--mute);letter-spacing:.14em}
+
+/* testimonials */
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-size:14px;letter-spacing:.1em;cursor:pointer;color:var(--mute);margin-bottom:-1px}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--btn);font-weight:700}
+.rv-track{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:14px 18px 10px;margin:0 -18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-card{flex:0 0 auto;width:236px;scroll-snap-align:center;border:1px solid var(--line);border-radius:10px;padding:7px;background:#fff}
+.rv-view{position:relative;height:300px;overflow:hidden;border-radius:6px;background:#F5F8F6}
+.rv-pan{position:absolute;left:0;top:0;width:100%;transition:transform 1.5s cubic-bezier(.45,.05,.25,1)}
+.rv-pan img{width:100%;height:auto;display:block}
+.rv-mk{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rv-mk path{fill:none;stroke:#D9506A;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.9}
+.rv-mk path.u{stroke-width:1.1}
+.rv-mk path.go{transition:stroke-dashoffset .9s ease-in-out;stroke-dashoffset:0}
+.rv-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(255,255,255,.96) 45%);font-size:13.5px;font-weight:700;color:var(--acc-dk);letter-spacing:.06em;text-align:center;transform:translateY(100%);opacity:0;transition:transform .5s ease,opacity .5s ease}
+.rv-cap.on{transform:none;opacity:1}
+.rv-cap mark{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 3px}
+
+/* about */
+.about{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
+.about img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--hl)}
+.about .n{font-size:16px;font-weight:700;color:var(--acc);letter-spacing:.08em}
+.about .d{font-size:12.5px;color:var(--ink-2);line-height:1.8;margin-top:2px}
+
+footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 18px 100px;text-align:center;font-size:11.5px;color:var(--mute);letter-spacing:.12em;line-height:2}
+footer .dot{color:var(--btn);margin:0 6px}
+
+/* 橫向滑動：電腦版箭頭＋拖曳 */
+.slider{position:relative}
+.sl-btn{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);color:var(--acc);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px -6px rgba(69,65,69,.35);transition:.2s}
+.sl-btn:hover{background:var(--soft);border-color:var(--acc)}
+.sl-btn.prev{left:-6px}.sl-btn.next{right:-6px}
+.sl-btn[disabled]{opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.sl-btn{display:grid;place-items:center}.rv-track,.dates{cursor:grab}.rv-track.drag,.dates.drag{cursor:grabbing;scroll-snap-type:none}.rv-track.drag *,.dates.drag *{pointer-events:none}}
+@media (min-width:700px){.sl-btn.prev{left:-20px}.sl-btn.next{right:-20px}}
+
+/* 抽牌動畫 */
+.tstage{position:relative;width:100%;overflow:hidden;margin:2px 0 4px;height:220px;transition:height .3s}
+.ts-card{position:absolute;left:0;top:0;width:40px;height:72px;perspective:400px;will-change:transform}
+.ts-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1)}
+.ts-in.flipped{transform:rotateY(180deg)}
+.ts-back,.ts-face{position:absolute;inset:0;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.ts-face{transform:rotateY(180deg);background:#fff;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--btn),0 3px 10px -4px rgba(69,65,69,.5)}
+.ts-face img{width:100%;height:100%;object-fit:cover;display:block}
+.ts-face .nm{position:absolute;inset:3px;border:1px solid var(--hl);border-radius:3px;display:grid;place-items:center;text-align:center;font-size:8.5px;line-height:1.3;color:var(--acc);font-weight:700;padding:2px;background:linear-gradient(160deg,#fff,#F6F9F7)}
+.ts-face.rev img,.ts-face.rev .nm{transform:rotate(180deg)}
+.ts-back{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.3) 0 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 2px,transparent 2px 6px),linear-gradient(150deg,#8FB0A2,#587C70);border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(88,124,112,.45),0 3px 8px -4px rgba(69,65,69,.5);will-change:transform}
+.ts-back::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;opacity:.9}
+.ts-card.lift .ts-back,.ts-card.lift .ts-face{box-shadow:0 0 0 1.5px var(--btn),0 0 16px 3px rgba(240,221,187,.95)}
+.ts-cap{position:absolute;left:0;top:2px;font-size:12px;color:var(--acc);letter-spacing:.08em;font-weight:500}
+.ts-re{position:absolute;right:0;top:0;font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--acc);border-radius:999px;padding:1px 10px;cursor:pointer;z-index:300}
+.ts-re:hover{border-color:var(--acc)}
+.ts-no{position:absolute;transform:translateX(-50%);font-size:11px;line-height:1.45;text-align:center;color:var(--acc);opacity:0;transition:opacity .4s;font-weight:500;white-space:nowrap}
+.ts-no.on{opacity:1}
+.ts-no .rv{display:block;font-size:10.5px;font-weight:700;color:var(--warn)}
+.ts-no .up{display:block;font-size:10.5px;font-weight:700;color:var(--ok)}
+.ts-no .cn{display:block;font-size:11px;color:var(--ink);font-weight:500}
+/* 紫微動畫 */
+.zw-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 8px;min-height:22px}
+.zw-cap{font-size:12px;color:var(--acc);font-weight:500;letter-spacing:.04em;line-height:1.5}
+.zw-head .ts-re{position:static;flex-shrink:0}
+.zw-anim{position:relative}
+.zw-anim .zc{transition:opacity .35s,transform .35s,background .35s,box-shadow .35s}
+.zw-anim .zc.hid{opacity:0;transform:scale(.85)}
+.zw-anim .zc.center.hid{transform:none}
+.zw-anim .zc.ming{background:var(--hl)}
+.zw-anim .zc.sf{background:var(--pink-soft);box-shadow:inset 0 0 0 1.5px var(--btn)}
+.zw-anim .zs span{width:fit-content;position:relative}
+.zw-anim .zs span.ring::before{content:"";position:absolute;inset:1px -4px;border:1.5px solid var(--hc);border-radius:50%;animation:ringIn .5s ease both}
+@keyframes ringIn{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+.hua{font-style:normal;font-size:9px;line-height:1.4;color:#fff;background:var(--hc);border-radius:3px;padding:0 3px;margin-left:5px;vertical-align:1px;display:inline-block;animation:huaPop .35s ease both}
+@keyframes huaPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.h-lu{--hc:#6F8C72}.h-quan{--hc:#587C70}.h-ke{--hc:#6F93BF}.h-ji{--hc:#A9682F}
+.zw-lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.zw-lines line{stroke:var(--warn);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease;stroke-linecap:round}
+.zw-lines line.opp{stroke:var(--acc)}
+.zw-lines line.draw{stroke-dashoffset:0}
+.zw-lines circle{fill:var(--warn);opacity:0;transition:opacity .3s}
+.zw-lines circle.on{opacity:1}
+.zw-legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:10.5px;color:var(--mute);margin-top:8px}
+.zw-legend i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--hc);margin-right:3px;vertical-align:0}
+
+/* 尺寸對照 */
+.sizecmp{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.sizecmp summary{cursor:pointer;list-style:none;padding:12px 0;font-size:13.5px;font-weight:500;color:var(--acc);display:flex;justify-content:space-between;align-items:center}
+.sizecmp summary::-webkit-details-marker{display:none}
+.sizecmp summary .pm{font-size:18px;font-weight:300;transition:.2s}
+.sizecmp[open] summary .pm{transform:rotate(45deg)}
+.sizecmp img{width:100%;display:block;border-radius:6px}
+.sz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+.sz-grid>div{background:var(--soft);border-radius:6px;padding:10px 12px}
+.sz-t{font-size:14px;font-weight:700;color:var(--acc)}
+.sz-s{font-size:11px;color:var(--mute);margin-bottom:6px}
+.sz-r{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);line-height:1.9}
+.sz-r b{color:var(--ink);font-weight:500}
+
+/* 尺寸圖卡 */
+.szinfo{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:4px 0 14px}
+.sz-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.sz-hd b{font-size:15px;color:var(--acc);letter-spacing:.08em}
+.sz-photo{position:relative;line-height:0}
+.sz-photo img{width:100%;display:block}
+.sz-pin{position:absolute;transform:translate(-50%,-50%);line-height:1.35;background:rgba(255,255,255,.95);border-radius:999px;padding:5px 12px;text-align:center;box-shadow:0 6px 16px -8px rgba(69,65,69,.55);white-space:nowrap}
+.sz-pin b{display:block;font-size:13px;color:var(--acc-dk);letter-spacing:.06em}
+.sz-pin small{display:block;font-size:10.5px;color:var(--mute)}
+.sz-pin.big{border:1.5px solid var(--acc)}.sz-pin.sm{border:1.5px solid var(--btn)}
+.sz-cmp{padding:14px 14px 4px;display:grid;gap:14px}
+.sz-mt{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-bottom:6px}
+.sz-row{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;font-size:12.5px;margin-top:5px}
+.sz-row .k{color:var(--ink-2);font-weight:500}
+.sz-track{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.sz-track span{display:block;height:100%;border-radius:999px}
+.sz-row.big .sz-track span{background:linear-gradient(90deg,#8FB0A2,var(--acc))}
+.sz-row.sm .sz-track span{background:linear-gradient(90deg,var(--hl),var(--btn))}
+.sz-row .v{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:72px;text-align:right}
+.sz-row.sm .v{color:var(--btn-dk)}
+.sz-tip{margin:10px 14px 14px;background:var(--pink-soft);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.75;color:var(--acc-dk)}
+.sz-tip b{color:var(--warn)}
+
+/* 送出狀態 */
+.sent-ok{display:none;margin-top:18px;background:var(--ok-soft);color:var(--ok);border:1px solid #D5E2D6;border-radius:8px;padding:14px 16px;font-weight:700;text-align:center;line-height:1.7}
+.sent-ok small{font-weight:400;font-size:12.5px;color:var(--ink-2)}
+.sent-ok.show{display:block}
+.send-err{margin-top:10px;font-size:12.5px;color:var(--warn);text-align:center;line-height:1.7}
+
+.paytabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.paytabs button{font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.06em;color:var(--mute);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px 8px;cursor:pointer;transition:.2s}
+.paytabs button[aria-pressed="true"]{color:var(--acc);border-color:var(--acc);background:var(--soft)}
+.chkrow{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer;background:#fff}
+.chkrow input{width:20px;height:20px;accent-color:var(--acc);flex-shrink:0}
+.chkrow:has(input:checked){border-color:var(--acc);background:var(--soft)}
+
+/* 組合預約 */
+.pick{position:relative}
+.pick.combo{border-color:var(--btn);background:linear-gradient(160deg,#F6F9F7 0%,#fff 70%)}
+.pick.combo.on{background:var(--soft)}
+.pick .badge.top{left:18px}
+.combo-bar{display:none;margin-top:18px}
+body.combo .combo-bar{display:block}
+body.combo .steps-flow{display:none}
+body.combo .svc[data-svc=free]{display:none}
+.only-combo{display:none}
+body.combo .only-combo{display:block}
+body.combo .no-combo{display:none}
+.cb-t{display:inline-block;font-size:12px;color:var(--acc-dk);font-weight:700;letter-spacing:.12em;background:var(--hl);padding:2px 12px;border-radius:999px}
+.combo-bar .steps{margin-top:10px}
+.totalbar .trow.tier{color:var(--warn);font-weight:500}
+.tierhint{font-size:12.5px;line-height:1.7;margin-top:10px;padding:9px 12px;border-radius:6px;background:var(--pink-soft);color:var(--acc-dk)}
+.tierhint b{color:var(--warn)}
+.tiers{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tiers span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute);background:#fff}
+.tiers span.hit{border-color:var(--warn);color:var(--warn);background:var(--pink-soft);font-weight:500}
+
+@media (min-width:700px){.hero h1{font-size:34px}.wrap{max-width:600px}}
+.svcnav{display:grid;grid-template-columns:1fr 1fr;margin:26px 0 6px;border:1px solid var(--acc)}
+.svcnav button{background:#fff;border:0;min-height:48px;cursor:pointer;color:var(--acc);font-weight:500;letter-spacing:.08em}
+.svcnav [aria-pressed=true]{background:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.5 5.4 2.7 8.9 10.5 10.5-7.8 1.6-10 5.1-10.5 10.5-.5-5.4-2.7-8.9-10.5-10.5C9.3 10.4 11.5 6.9 12 1.5z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#06C755"/><path fill="#fff" d="M12 5.2c-4.2 0-7.6 2.7-7.6 6.1 0 3 2.7 5.5 6.4 6 .3.1.6.2.7.4.1.2.1.5 0 .7l-.1.7c0 .2-.2.8.7.4s4.8-2.8 6.5-4.8c1.2-1.3 1.7-2.6 1.7-3.9 0-3.4-3.4-6.1-7.6-6.1z"/><path fill="#06C755" d="M8 9.6h.7v2.8h1.5v.6H8zm2.8 0h.7V13h-.7zm1.4 0h.6l1.5 2.1V9.6h.7V13h-.6l-1.5-2.1V13h-.7zm3.3 0h2.2v.6H16v.8h1.5v.6H16v.8h1.6v.6h-2.3z"/></symbol>
+</svg>
+
+<header id="xh"></header>
+<script src="config.js"></script>
+<script src="shop.js"></script>
+<main class="wrap">
+
+<nav class="svcnav" aria-label="服務"><button type="button" id="nv-r" onclick="show('r1')">線上占卜</button><button type="button" id="nv-c" onclick="show('c1')">魔法蠟燭代燒</button></nav>
+<!-- ═════════════ READING 1：選服務 ═════════════ -->
+<section class="view" id="v-r1">
+  
+  <div class="steps"><span class="on">選服務</span><span>填資料</span><span>加入購物車</span></div>
+  <div class="sec" style="padding-top:22px">
+    <div class="sec-head"><span class="tag">TAROT READING ｜ 線上占卜</span><h2>想用哪一種方式占卜？</h2></div>
+
+    <div class="svc" data-svc="text" onclick="rPickSvc(this,'text')">
+      <div class="svc-top"><div><div class="svc-name">✦ 文字占卜</div><div class="chips"><span class="chip">離線文字</span><span class="chip">無需同時在線</span></div></div><div class="check">✓</div></div>
+      <div class="svc-body">
+        <div class="opt" id="ts1" onclick="rPickText(event,'ts1','單題占卜','$666')">
+          <div class="on-t">單題占卜<span class="badge">抽 3 張牌</span></div>
+          <div class="on-d">簡易塔羅指引・半年內問題方向・未來桃花・事情該不該做<br>問題為不急迫性</div>
+          <div class="on-p">$666</div>
+        </div>
+        <div class="opt" id="ts2" onclick="rPickText(event,'ts2','套組占卜','$1,000')">
+          <div class="on-t">套組占卜<span class="badge">抽 6 張牌</span></div>
+          <div class="on-d">更多塔羅信號・半年詳細方向・桃花特徵・對方內心・我們的機會・感情想法・整體建議<br>＋神諭卡指引</div>
+          <div class="on-p">$1,000</div>
+        </div>
+        <div id="r-draw"></div>
+        <p class="info">⚠ 同一方向一個月內禁止多問（含給其他塔羅師）<br>可問方向：桃花・工作・財運・單戀・曖昧・復合・創業</p>
+      </div>
+    </div>
+
+    <div class="svc" data-svc="oneon1" onclick="rPickSvc(this,'oneon1')">
+      <div class="svc-top"><div><div class="svc-name">一對一深度占卜諮詢</div><div class="chips"><span class="chip">即時視訊／語音</span><span class="chip">塔羅 × 紫微斗數</span></div></div><div class="check">✓</div></div>
+      <div class="svc-body">
+        <div class="flow4"><div><b>① 選方案</b>加入購物車</div><div><b>② 付款</b>匯款或刷卡</div><div><b>③ 預約</b>選時段</div><div><b>④ 發票</b>填表單</div></div>
+        <div class="opt" id="os1" onclick="rPickO1(event,'os1','30 分鐘','$2,680')">
+          <div class="on-t">30 分鐘</div>
+          <div class="on-d">塔羅深度解讀 × 紫微斗數命盤解析<br>✦ 含紫微斗數命盤</div>
+          <div class="on-p">$2,680</div>
+        </div>
+        <div id="demo-os1" style="display:none"></div>
+        <div class="opt" id="os2" onclick="rPickO1(event,'os2','60 分鐘','$3,680')" style="margin-top:14px">
+          <span class="badge top">✦ 推薦</span>
+          <div class="on-t">60 分鐘</div>
+          <div class="on-d">塔羅深度解讀 × 紫微斗數命盤完整解析<br>✦ 含紫微斗數命盤・更充裕的解讀時間</div>
+          <div class="on-p">$3,680</div>
+        </div>
+        <div id="demo-os2" style="display:none"></div>
+        <div class="acc" onclick="event.stopPropagation()" style="margin-top:12px">
+          <details><summary>🔮 預約須知（請點開閱讀）<span class="pm">+</span></summary><div class="body">
+            <b>✨ 諮詢方式</b><br>本次為即時通話占卜，預約時段開始後請務必準時上線並保持可聯繫狀態。如遇突發狀況，請提前通知老師調整時間。<br><br>
+            <b>✨ 請準備安靜的空間</b><br>請選擇安靜、不被打擾、網路穩定的環境進行通話。占卜與命盤解讀需要穩定專注的能量場。<br><br>
+            <b>✨ 預約流程</b><br>選擇方案 → 完成付款（匯款或信用卡） → 至行事曆選擇預約時段 → 填寫表單開立發票 → 小都確認入帳後聯繫。
+          </div></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box"><b>注意事項</b><br>✦ 文字占卜：先填問卷，再加入購物車結帳<br>✦ 一對一：加入購物車 → 付款（匯款或信用卡） → 選時段 → 填表單開立發票</div>
+    <button class="btn" id="r-next1" disabled onclick="rNext1()">請先選擇服務方案</button>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tag">REAL FEEDBACK ｜ 占卜見證</span></div>
+    <div class="rv-track" id="r-rv"></div>
+    <div class="swipe">← 左右滑動看更多 →</div>
+  </div>
+</section>
+
+<!-- ═════════════ READING 2B：文字問卷 ═════════════ -->
+<section class="view" id="v-r2b">
+  <button class="backlink" id="r2b-back" onclick="r2bBack()">← 上一步，修改服務</button>
+  <div class="steps"><span class="done">選服務</span><span class="on">填資料</span><span>加入購物車</span></div>
+  <div class="sec" style="padding-top:22px">
+    <div class="sec-head"><span class="tag">STEP 02 ｜ 占卜問卷</span><h2>寫下你想問的事</h2><p class="hint">越詳細，小都解牌會越精準。填完加入購物車，結帳時會一起送給小都 ✨</p></div>
+    <div class="field"><label>姓名或綽號<span class="req">必填</span></label><input id="t-name" placeholder="請輸入姓名或綽號" oninput="rValidate()"></div>
+    <div class="field"><label>性別、星座<span class="req">必填</span></label><input id="t-gender" placeholder="例：女、天蠍座" oninput="rValidate()"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="t-contact" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/" oninput="rValidate()"></div>
+    <div class="field"><label>事情的經過／阻礙<span class="req">必填</span></label><textarea id="t-bg" placeholder="請描述事情的來龍去脈或目前的阻礙" style="min-height:110px" oninput="rValidate()"></textarea></div>
+    <div class="field"><label>想透過塔羅牌知道什麼未來方向<span class="req">必填</span></label><textarea id="t-q" placeholder="你想知道的方向或問題" oninput="rValidate()"></textarea></div>
+    <div class="form-sub">💕 感情補充題問區<small>單身者問桃花不用填</small></div>
+    <div class="field"><label>對象姓名或綽號<span class="opt-t">選填</span></label><input id="t-p-name" oninput="rValidate()"></div>
+    <div class="field"><label>對象性別、星座<span class="opt-t">選填</span></label><input id="t-p-gender" placeholder="例：男、雙魚座" oninput="rValidate()"></div>
+    <div class="field"><label>目前感情狀況<span class="opt-t">選填</span></label>
+      <select id="t-status" onchange="rValidate()"><option value="">請選擇</option><option>單身</option><option>暗戀中</option><option>曖昧中</option><option>交往中</option><option>分手/復合考慮中</option></select></div>
+    <div class="form-sub">💼 工作補充題問區<small>非工作題不用填</small></div>
+    <div class="field"><label>工作性質、行業<span class="opt-t">選填</span></label><input id="t-job" placeholder="例：業務、科技業" oninput="rValidate()"></div>
+    <div class="field"><label>工作年資<span class="opt-t">選填</span></label><input id="t-exp" placeholder="例：3年" oninput="rValidate()"></div>
+    <div id="t-preview" style="display:none"><div class="msgbox-t">你填的內容</div><div class="msgbox" id="t-msg"></div></div>
+    <button class="btn" id="t-submit" disabled onclick="rSubmitText()">請填完必填欄位</button>
+  </div>
+</section>
+
+<section class="view" id="v-c1">
+  
+  <div class="steps"><span class="on">選蠟燭・吉日</span><span>許願資料</span><span>加入購物車</span></div>
+
+  <div class="sec" style="padding-top:22px">
+    <div class="sec-head"><span class="tag">CANDLE RITUAL ｜ 魔法蠟燭代燒</span><h2>於新月許願，於滿月釋放</h2>
+      <p class="lead" style="font-size:14px">代燒，是由小都在月亮能量最強的時刻，替你點燃許願蠟燭、傳遞你的心願。你只需要選好日子、填好資料，其餘的交給月光。</p></div>
+  </div>
+
+  <div class="moonhero">
+    <svg id="moonSvg" viewBox="0 0 100 100"></svg>
+    <div class="eyebrow">NEXT RITUAL DATE</div>
+    <div class="lbl">最近的代燒吉日</div>
+    <div class="date" id="heroDate">—</div>
+    <div class="meta" id="heroMeta">—</div>
+    <div class="cd" id="heroCount">—</div>
+  </div>
+
+  <div class="idcard">
+    <div class="eyebrow">WELCOME ・ 選擇身分</div>
+    <h3>你是第一次來，還是回購的舊客戶？</h3>
+    <div class="idrow">
+      <div class="opt" id="idNew" onclick="setIdentity('new')"><div class="on-t">我是新客戶</div><div class="on-d">第一次代燒</div></div>
+      <div class="opt" id="idOld" onclick="setIdentity('old')"><div class="on-t">我是舊客戶 ✦</div><div class="on-d">95折＋塔羅解析</div></div>
+    </div>
+    <div class="perk" id="idPerk"></div>
+    <div class="field oldchk" id="oldChk" style="display:none"><label>上次代燒大約什麼時候？<span class="req">必填</span></label><div class="tip">小都會用你的 IG 帳號＋這個時間核對購買紀錄。</div><input id="fLastBuy" placeholder="例：2026 年 10 月" oninput="renderTotals();cRender()"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tag">01 ｜ 選擇蠟燭</span><h2>想點燃哪一種心願？</h2><p class="hint">可加入多種功效／尺寸，一起燒</p></div>
+    <div class="themes" id="themeRow"></div>
+    <div id="subWrap"></div>
+    <div id="planWrap"></div>
+    <button class="btn ghost" id="addBtn" onclick="addToCart()" disabled>選好功效與尺寸後加入</button>
+    <div class="cart" id="cartBox"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tag">02 ｜ 訂單總計</span><p class="hint">低消 NT$2,000（組合包不受限）</p></div>
+    <div id="totalWrap"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tag">03 ｜ 選擇代燒吉日</span><p class="hint">新月與滿月都是吉日，不必特別挑——選最近、最順的日子即可。</p></div>
+    <div class="dates" id="dateList"></div>
+    <div class="swipe">← 左右滑動看更多吉日 →</div>
+  </div>
+
+  <button class="btn" id="nextBtn" onclick="cNext()">下一步：填寫許願資料 →</button>
+
+  <div class="acc" style="margin-top:34px">
+    <details><summary>我該選擇大顆還是小顆？<span class="pm">+</span></summary><div class="body">
+      <div id="acc-size"></div>
+      當願望推進得順利時，蠟燭會燒得比較快——<b>大顆的燃燒表現會比小顆更精確</b>。<br><br>
+      更重要的是<b>燒完後的殘蠟判讀</b>：大顆的殘蠟更清楚，比較能看出這次燃燒是否完整，解讀也會更準。<br><br>
+      ✦ 若你的願望比較重要、想看到更精準的結果，會建議直接選大顆。</div></details>
+    <details><summary>新月與滿月有什麼不同？<span class="pm">+</span></summary><div class="body">
+      兩種都是代燒吉日，<b>不必特別挑</b>，選最近、最方便的日子就好。若想了解能量差異：<br><br>
+      <b>🌙 新月</b>偏「種下意圖」，多用於許願、招來、展開新的——招財、招桃花、新計畫。<br><br>
+      <b>🌕 滿月</b>偏「收成與釋放」，多用於釋放、淨化、放下——斬孽緣、清理負能量、讓事情圓滿收尾。<br><br>
+      小都會依你選的日期，在當天月相時刻替你點燃，能量都會圓滿傳遞。</div></details>
+    <details><summary>代燒須知<span class="pm">+</span></summary><div class="body">
+      · 請於所選月相日期的<b>前一天晚上 23:00 前</b>完成預約與填單。<br>
+      · 代燒當日小都會依月相時刻點燃蠟燭，並回傳燃燒照片給你。<br>
+      · 蠟燭燃燒時間依品項而定，完成後會通知你結果。<br>
+      · <b>費用與付款</b>：加入購物車後，結帳時可選擇銀行匯款或信用卡付款，並可填寫表單由小都開立發票，確認入帳後安排代燒。</div></details>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><span class="tag">REAL FEEDBACK ｜ 魔法成真的回饋</span><p class="hint">這些都是客人燒完蠟燭後，回來親自分享的好消息 ✦</p></div>
+    <div class="rv-track" id="c-rv"></div>
+    <div class="swipe">← 左右滑動看更多 →</div>
+  </div>
+</section>
+
+<!-- ═════════════ CANDLE 2：許願資料＋付款 ═════════════ -->
+<section class="view" id="v-c2">
+  <button class="backlink" id="c2-back" onclick="c2Back()">← 上一步，修改身份／方案</button>
+  <div class="steps"><span class="done">選蠟燭・吉日</span><span class="on">許願資料</span><span>加入購物車</span></div>
+  <div class="sec" style="padding-top:22px">
+    <div class="sec-head"><span class="tag">04 ｜ 填寫許願資料</span><h2>越具體，能量越聚焦</h2></div>
+    <div class="field"><label>我的姓名 &amp; 生日<span class="req">必填</span></label><div class="tip">請填國曆。例：王小明 1990/03/15</div><input id="fMe" oninput="cRender()" placeholder="姓名 + 國曆生日"></div>
+    <div class="field"><label>你的 IG 帳號<span class="req">必填</span></label><div class="tip">小都收到後會用 IG 私訊聯絡你。請複製你的 IG 帳號貼上，或直接貼你的 IG 個人頁連結也可以。</div><input id="fContact" oninput="cRender()" placeholder="例：xiaomei123 或 https://www.instagram.com/xiaomei123/"></div>
+    <div class="field"><label>對方姓名 &amp; 生日<span class="opt-t">選填</span></label><div class="tip">感情／復合類代燒請填；不知道生日可留空。例：李大華 1988/07/22</div><input id="fYou" oninput="cRender()" placeholder="對方姓名 + 生日（可留空）"></div>
+    <div class="field"><label>對方特徵<span class="opt-t">選填</span></label><div class="tip">外型、個性、你們現在的關係狀態…寫得越具體，越能幫能量鎖定對象。</div><textarea id="fFeat" oninput="cRender()" placeholder="例：178公分、戴眼鏡、個性悶騷，目前是曖昧中的同事…"></textarea></div>
+    <div class="field"><label>心願<span class="req">必填</span></label><div class="tip">用「肯定句」寫出你想實現的結果，像它已經發生一樣。<br>例：「我和○○順利復合，感情穩定升溫。」</div><textarea id="fWish" oninput="cRender()" placeholder="寫下你最想成真的那件事…"></textarea></div>
+    <div class="field"><label>許願日期 &amp; 簽名</label><div class="tip">許願日期已依你選的月相自動帶入，簽名請填你的姓名。</div><input id="fSign" oninput="cRender()" placeholder="簽名（你的姓名）"></div>
+  </div>
+
+  <button class="btn" id="c2-add" onclick="cAdd()">加入購物車</button>
+</section>
+
+</main>
+
+<footer><img src="img/logo.webp" width="72" height="72" alt="" style="display:block;margin:0 auto 10px">小都塔羅占卜<span class="dot">✦</span>URBAN LEGEND TAROT<br>塔羅占卜・感情復合・魔法蠟燭</footer>
+
+<a class="line-float" href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener"><svg class="line-ic"><use href="#i-line"/></svg>LINE 諮詢</a>
+
+<script>
+/* ═════════ 圖片 ═════════ */
+const IMG_READ=["img/pages/d4945b638c58.png", "img/pages/e91e719555ac.png", "img/pages/1257e1d0412a.png", "img/pages/eb8895f121c3.png", "img/pages/f2d356cf735f.png"];
+const IMG_CANDLE=["img/pages/a5c68459433c.jpg", "img/pages/2bc329745fbb.jpg", "img/pages/2657b8532872.jpg", "img/pages/10a118f3668e.jpg", "img/pages/13f388569dd7.jpg", "img/pages/a3fb4cc51469.jpg", "img/pages/ad0b387ad8c1.jpg", "img/pages/5b3cff35b3e7.jpg", "img/pages/1b3cbdaf2c76.jpg", "img/pages/e6e6b20861d7.jpg"];
+const ICONS={love:"img/pages/0b9280f61a31.jpg",wealth:"img/pages/13b3c57ec54b.jpg",fortune:"img/pages/38fc76f7e907.jpg"};
+
+/* 見證重點：x,y,w,h 為圖片的百分比位置；t:'o' 圈起來、'u' 畫底線 */
+const RV_META_R=[
+ {cap:'跟對方在一起了',m:[{x:6.57,y:11.88,w:50.71,h:3.75,t:'o'},{x:6.57,y:53.75,w:62.52,h:8.36,t:'u'}]},
+ {cap:'真的太準了',m:[{x:4.33,y:49.13,w:50.44,h:5.13,t:'o'},{x:4.33,y:66.92,w:47.10,h:6.00,t:'u'}]},
+ {cap:'交到女友・時間算得好準',m:[{x:3.66,y:59.87,w:58.81,h:4.85,t:'o'}]},
+ {cap:'上次就看到第三者',m:[{x:37.95,y:50.96,w:55.82,h:8.90,t:'o'},{x:4.29,y:16.03,w:28.53,h:4.79,t:'u'}]},
+ {cap:'我跟他在一起了',m:[{x:8.08,y:3.44,w:42.57,h:2.27,t:'o'},{x:8.08,y:87.42,w:24.53,h:2.27,t:'u'}]}
+];
+const RV_META_C=[
+ {cap:'不到半顆就成真',m:[{x:26.92,y:85.75,w:49.42,h:6.42,t:'o'},{x:5.58,y:35.47,w:64.42,h:6.42,t:'u'}]},
+ {cap:'過沒幾天就在一起',m:[{x:8.08,y:59.45,w:30.58,h:4.78,t:'o'},{x:8.08,y:45.79,w:48.08,h:4.78,t:'u'}]},
+ {cap:'點完，對方隔天就找我',m:[{x:5.38,y:30.20,w:54.42,h:8.72,t:'o'}]},
+ {cap:'遇到男友，條件跟許願一樣',m:[{x:5.00,y:38.11,w:53.08,h:5.34,t:'o'},{x:5.00,y:54.37,w:42.31,h:5.34,t:'u'}]},
+ {cap:'前夫回頭找我',m:[{x:35.19,y:10.45,w:54.42,h:4.10,t:'o'},{x:7.50,y:24.07,w:82.12,h:3.54,t:'u'}]},
+ {cap:'感情拉近了',m:[{x:6.15,y:10.62,w:52.12,h:7.37,t:'o'}]},
+ {cap:'他突然常回訊息了',m:[{x:40.96,y:78.98,w:56.35,h:8.25,t:'o'},{x:6.73,y:88.02,w:16.15,h:5.11,t:'u'}]},
+ {cap:'跟男友和好了',m:[{x:6.92,y:19.91,w:38.46,h:4.86,t:'o'},{x:6.92,y:50.46,w:65.77,h:4.86,t:'u'}]},
+ {cap:'看見喜歡的人還對到眼',m:[{x:5.00,y:22.06,w:64.27,h:3.91,t:'o'},{x:20.00,y:16.55,w:60.77,h:3.91,t:'u'}]},
+ {cap:'突然就聊上，越走越近',m:[{x:8.18,y:58.15,w:41.24,h:7.41,t:'o'}]}
+];
+function rvMarkPath(b,H){
+  const k=H/100,by=b.y*k,bh=b.h*k;
+  if(b.t==='u'){const y=by+bh+1.3;let d=`M${b.x.toFixed(2)} ${y.toFixed(2)}`;for(let i=1;i<=8;i++){const x=b.x+b.w*i/8;d+=` L${x.toFixed(2)} ${(y+(i%2?.55:-.25)).toFixed(2)}`;}return d;}
+  const px=1.6,py=Math.max(1.1,bh*.22)+.6;
+  const x0=Math.max(.7,b.x-px),x1=Math.min(99.3,b.x+b.w+px),y0=by-py,y1=by+bh+py,r=Math.min((y1-y0)/2,(x1-x0)/2);
+  const f=n=>n.toFixed(2);
+  return `M${f(x0+r+2)} ${f(y0-.5)} L${f(x1-r)} ${f(y0)} A${f(r)} ${f(r)} 0 0 1 ${f(x1-r)} ${f(y1)} L${f(x0+r)} ${f(y1)} A${f(r)} ${f(r)} 0 0 1 ${f(x0+r)} ${f(y0)} L${f(Math.min(x1-r,x0+r+9))} ${f(y0+.7)}`;
+}
+function rvDraw(card,i){
+  const meta=(card.closest('.rv-track')._meta||[])[i],img=card.querySelector('img'),svg=card.querySelector('.rv-mk');
+  if(!meta||!img.naturalWidth)return;const H=100*img.naturalHeight/img.naturalWidth;
+  svg.setAttribute('viewBox',`0 0 100 ${H.toFixed(2)}`);
+  svg.innerHTML=meta.m.map(b=>`<path pathLength="1" class="${b.t}" d="${rvMarkPath(b,H)}"/>`).join('');
+}
+function rvHTML(list,alt){
+  const meta=list===IMG_READ?RV_META_R:RV_META_C;
+  return list.map((s,i)=>{const m=meta[i]||{cap:'',m:[]};
+    return `<div class="rv-card"><div class="rv-view"><div class="rv-pan"><img src="${s}" alt="${alt} ${i+1}"><svg class="rv-mk" viewBox="0 0 100 100"></svg></div>${m.cap?`<div class="rv-cap">✦ <mark>${m.cap}</mark></div>`:''}</div></div>`;}).join('');
+}
+function rvFocus(card,i){
+  const meta=(card.closest('.rv-track')._meta||[])[i];const view=card.querySelector('.rv-view'),pan=card.querySelector('.rv-pan'),img=pan.querySelector('img');
+  const FH=view.clientHeight,IH=img.clientHeight;
+  if(!meta||!meta.m.length||!IH)return 0;
+  const b=meta.m[0],ky=(b.y+b.h/2)/100*IH;
+  const av=FH-40;return IH<=av?(av-IH)/2:Math.max(av-IH,Math.min(0,av*.45-ky));
+}
+function rvPlay(card,i){
+  if(card._played)return;card._played=1;
+  const pan=card.querySelector('.rv-pan'),img=pan.querySelector('img');
+  const go=async()=>{
+    const FH=card.querySelector('.rv-view').clientHeight,IH=img.clientHeight;
+    if(IH<=FH-40){pan.style.transition='none';pan.style.transform=`translateY(${(FH-40-IH)/2}px)`;}
+    else{pan.style.transform=`translateY(${rvFocus(card,i)}px)`;await sl(1500);}
+    for(const p of card.querySelectorAll('.rv-mk path')){p.classList.add('go');await sl(750);}
+    const c=card.querySelector('.rv-cap');if(c)c.classList.add('on');
+  };
+  if(img.complete&&img.naturalHeight)go();else img.addEventListener('load',go,{once:true});
+}
+function initRVm(track,meta){track._meta=meta;initRV(track);}
+function initRV(track){
+  const cards=[...track.querySelectorAll('.rv-card')];
+  cards.forEach((c,i)=>{
+    const img=c.querySelector('img'),FH=300;
+    const pre=()=>{rvDraw(c,i);const IH=img.clientHeight;if(IH&&IH<=FH-40){c.querySelector('.rv-pan').style.transition='none';c.querySelector('.rv-pan').style.transform=`translateY(${(FH-40-IH)/2}px)`;}};
+    if(img.complete)pre();else img.addEventListener('load',pre,{once:true});
+    if(!('IntersectionObserver' in window)){rvPlay(c,i);return;}
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>=.6)){io.disconnect();setTimeout(()=>rvPlay(c,i),150);}},{threshold:[.6]});
+    io.observe(c);
+  });
+}
+
+/* ═════════ 頁面切換 ═════════ */
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('v-'+id).classList.add('on');
+  ['r','c'].forEach(k=>document.getElementById('nv-'+k).setAttribute('aria-pressed',id[0]===k));
+  window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  setTimeout(()=>document.querySelectorAll('.view.on .rv-track,.view.on .dates').forEach(t=>t.dispatchEvent(new Event('scroll'))),60);
+  onShow(id);
+}
+
+/* ═════════════════ 線上占卜 ═════════════════ */
+const RS={svc:null,svcName:'',subName:'',price:'',textSubId:null,o1SubId:null,freeUrl:'https://reurl.cc/N2eM6m',msg:''};
+function tcards(n){let h='';for(let r=0;r<n/3;r++){h+='<div class="cards-row">'+'<div class="tcard">✦</div>'.repeat(3)+'</div>';}return h;}
+function stepsHTML(n){return `<div class="dsteps"><div><b>步驟一</b>閉上眼，內心冷靜下來</div><div><b>步驟二</b>默想你的問題畫面</div><div><b>步驟三</b>在 1～78 中選出 ${n} 個數字</div></div><div class="dnote">數字請勿重複，不要選 0 或 79 以上</div>`;}
+function drawHTML(title,n){return `<div class="drawbox"><div class="dt">${title}<span class="badge">抽 ${n} 張牌</span></div><div class="tstage" data-n="${n}"></div>${stepsHTML(n)}</div>`;}
+const ZW=[['天相','','田宅宮','巳'],['天梁','','官祿宮','午'],['*七殺,廉貞','','交友宮','未'],['','','遷移宮','申'],['巨門','','福德宮','辰'],null,['','','疾厄宮','酉'],['*紫微,貪狼','','父母宮','卯'],['天同','','財帛宮','戌'],['天機,太陰','','命宮','寅'],['天府','','兄弟宮','丑'],['太陽','','夫妻宮','子'],['武曲,*破軍','','子女宮','亥']];
+function zwHTML(){return '<div class="zw">'+ZW.map(c=>{if(!c)return '<div class="zc center"><div><div class="y">紫微斗數</div><div class="t">命盤解析</div></div></div>';const stars=c[0]?c[0].split(',').map(s=>s.startsWith('*')?`<span class="r">${s.slice(1)}</span>`:`<span>${s}</span>`).join(''):'';return `<div class="zc"><div class="zs">${stars}</div><div class="zp"><span>${c[2]}</span><span class="hz">${c[3]}</span></div></div>`;}).join('')+'</div>';}
+function o1Demo(n,full){return `<div class="drawbox"><div class="dt">塔羅 × 紫微斗數<span class="badge">${n===3?'單題':'套組'} ${n} 張牌</span></div><div class="tstage" data-n="${n}"></div>${stepsHTML(n)}<div class="zw-label">＋ 紫微斗數命盤${full?'完整':''}解析</div><div class="zstage"></div><div class="zw-note">提供出生年月日・時間・地點，小都為你事前排盤 🔮</div></div>`;}
+
+function rPickSvc(el,id){
+  if(RS.svc===id)return;
+  document.querySelectorAll('.svc').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');RS.svc=id;RS.textSubId=null;RS.o1SubId=null;RS.subName='';RS.price='';
+  ['ts1','ts2','os1','os2'].forEach(i=>document.getElementById(i).classList.remove('sel'));
+  document.getElementById('r-draw').innerHTML='';
+  ['demo-os1','demo-os2'].forEach(d=>{const e=document.getElementById(d);e.style.display='none';e.innerHTML='';});
+  RS.svcName=id==='free'?'免費占卜體驗':id==='text'?'文字占卜':'一對一深度占卜諮詢';
+  rCheck();
+}
+function rPickText(e,id,name,price){
+  e.stopPropagation();['ts1','ts2'].forEach(i=>document.getElementById(i).classList.remove('sel'));
+  document.getElementById(id).classList.add('sel');RS.textSubId=id;RS.subName=name;RS.price=price;
+  const rd=document.getElementById('r-draw');rd.innerHTML=id==='ts1'?drawHTML('單題選牌',3):drawHTML('套組選牌',6);mountAnims(rd);rCheck();
+}
+function rPickO1(e,id,name,price){
+  e.stopPropagation();
+  ['os1','os2'].forEach(i=>{document.getElementById(i).classList.remove('sel');const d=document.getElementById('demo-'+i);d.style.display='none';d.innerHTML='';});
+  document.getElementById(id).classList.add('sel');
+  const d=document.getElementById('demo-'+id);d.innerHTML=id==='os1'?o1Demo(3,false):o1Demo(6,true);d.style.display='block';mountAnims(d);
+  RS.o1SubId=id;RS.subName=name;RS.price=price;rCheck();
+}
+function resetR1(){
+  RS.svc=null;RS.textSubId=null;RS.o1SubId=null;RS.subName='';RS.price='';RS.svcName='';
+  document.querySelectorAll('.svc').forEach(c=>c.classList.remove('sel'));
+  ['ts1','ts2','os1','os2'].forEach(i=>document.getElementById(i).classList.remove('sel'));
+  document.getElementById('r-draw').innerHTML='';
+  ['demo-os1','demo-os2'].forEach(d=>{const e=document.getElementById(d);e.style.display='none';e.innerHTML='';});
+}
+function rCheck(){
+  const b=document.getElementById('r-next1');
+  const ok=(RS.svc==='free'&&MODE!=='combo')||(RS.svc==='text'&&RS.textSubId)||(RS.svc==='oneon1'&&RS.o1SubId);
+  b.disabled=!ok;
+  if(MODE==='combo'){b.textContent=ok?'下一步：選擇蠟燭與吉日 →':(RS.svc?'請選擇方案':'請先選擇占卜方式');return;}
+  if(RS.svc==='free')b.textContent='下一步：前往免費體驗 →';
+  else if(RS.svc==='oneon1'&&RS.o1SubId)b.textContent='加入購物車';
+  else if(RS.svc==='text'&&RS.textSubId)b.textContent='下一步：填寫占卜問卷 →';
+  else if(RS.svc)b.textContent='請選擇方案';
+  else b.textContent='請先選擇服務方案';
+}
+function sumRows(){return `<div class="payrow"><span class="k">服務</span><span class="v">${RS.svcName}</span></div><div class="payrow"><span class="k">方案</span><span class="v">${RS.subName}</span></div><div class="payrow"><span class="k">費用</span><span class="v amt">${RS.price}</span></div>`;}
+function rNext1(){
+  if(MODE==='combo'){show('c1');return;}
+  if(RS.svc==='free'){window.open(RS.freeUrl,'_blank');}
+  else if(RS.svc==='text'){show('r2b');rValidate();}
+  else if(RS.svc==='oneon1')SHOP.add({type:'oneon1',title:'一對一占卜諮詢・'+RS.subName,desc:'塔羅 × 紫微斗數，視訊或語音',price:rPriceNum(),msg:'🔮 '+RS.svcName+'\n【方案】'+RS.subName+'（'+RS.price+'）\n預約時段：付款後於 Google 行事曆選擇'});
+}
+function tv(id){return document.getElementById(id).value.trim();}
+function rValidate(){
+  const ok=tv('t-name')&&tv('t-gender')&&tv('t-contact')&&tv('t-bg')&&tv('t-q');
+  const b=document.getElementById('t-submit');b.disabled=!ok;b.textContent=ok?'加入購物車':'請填完必填欄位';
+  document.getElementById('t-preview').style.display=ok?'block':'none';
+  if(ok)document.getElementById('t-msg').textContent=rBuildMsg();
+}
+function rBuildMsg(){
+  const n=tv('t-name'),g=tv('t-gender'),bg=tv('t-bg'),q=tv('t-q'),pn=tv('t-p-name'),pg=tv('t-p-gender'),ps=document.getElementById('t-status').value,job=tv('t-job'),exp=tv('t-exp');
+  let msg=`🔮 小都塔羅文字占卜\n【服務】${RS.svcName} / ${RS.subName}（${RS.price}）\n━━━━━━━━━━━\n姓名或綽號：${n}\n性別、星座：${g}\nIG 帳號：${tv('t-contact')}\n\n事情的經過/阻礙：\n${bg}\n\n想透過塔羅牌知道什麼未來方向：\n${q}\n`;
+  if(pn||pg||ps){msg+=`\n── 感情補充 ──\n`;if(pn)msg+=`對象姓名或綽號：${pn}\n`;if(pg)msg+=`對象性別、星座：${pg}\n`;if(ps)msg+=`目前感情狀況：${ps}\n`;}
+  if(job||exp){msg+=`\n── 工作補充 ──\n`;if(job)msg+=`工作性質、行業：${job}\n`;if(exp)msg+=`工作年資：${exp}\n`;}
+  msg+=``;
+  return msg;
+}
+function rSubmitText(){
+  SHOP.add({type:'text',title:'文字占卜・'+RS.subName,desc:RS.textSubId==='ts1'?'抽 3 張牌':'抽 6 張牌＋神諭卡',price:rPriceNum(),msg:rBuildMsg().trim(),who:{name:tv('t-name'),ig:tv('t-contact')}});
+}
+
+/* ═════════════════ 魔法蠟燭代燒 ═════════════════ */
+/* 月相天文引擎（Meeus） */
+function toRad(d){return d*Math.PI/180;}
+function norm360(x){x=x%360;return x<0?x+360:x;}
+function moonPhaseJDE(k){
+  const T=k/1236.85;
+  let JDE=2451550.09766+29.530588861*k+0.00015437*T*T-0.000000150*T*T*T+0.00000000073*T*T*T*T;
+  const E=1-0.002516*T-0.0000074*T*T;
+  const M=2.5534+29.10535670*k-0.0000014*T*T-0.00000011*T*T*T;
+  const Mp=201.5643+385.81693528*k+0.0107582*T*T+0.00001238*T*T*T-0.000000058*T*T*T*T;
+  const F=160.7108+390.67050284*k-0.0016118*T*T-0.00000227*T*T*T+0.000000011*T*T*T*T;
+  const Om=124.7746-1.56375588*k+0.0020672*T*T+0.00000215*T*T*T;
+  const Mr=toRad(M),Mpr=toRad(Mp),Fr=toRad(F),Omr=toRad(Om);
+  const ph=k-Math.floor(k);let c;
+  if(Math.abs(ph)<0.001){
+    c=-0.40720*Math.sin(Mpr)+0.17241*E*Math.sin(Mr)+0.01608*Math.sin(2*Mpr)+0.01039*Math.sin(2*Fr)+0.00739*E*Math.sin(Mpr-Mr)-0.00514*E*Math.sin(Mpr+Mr)+0.00208*E*E*Math.sin(2*Mr)-0.00111*Math.sin(Mpr-2*Fr)-0.00057*Math.sin(Mpr+2*Fr)+0.00056*E*Math.sin(2*Mpr+Mr)-0.00042*Math.sin(3*Mpr)+0.00042*E*Math.sin(Mr+2*Fr)+0.00038*E*Math.sin(Mr-2*Fr)-0.00024*E*Math.sin(2*Mpr-Mr)-0.00017*Math.sin(Omr);
+  }else{
+    c=-0.40614*Math.sin(Mpr)+0.17302*E*Math.sin(Mr)+0.01614*Math.sin(2*Mpr)+0.01043*Math.sin(2*Fr)+0.00734*E*Math.sin(Mpr-Mr)-0.00515*E*Math.sin(Mpr+Mr)+0.00209*E*E*Math.sin(2*Mr)-0.00111*Math.sin(Mpr-2*Fr)-0.00057*Math.sin(Mpr+2*Fr)+0.00056*E*Math.sin(2*Mpr+Mr)-0.00042*Math.sin(3*Mpr)+0.00042*E*Math.sin(Mr+2*Fr)+0.00038*E*Math.sin(Mr-2*Fr)-0.00024*E*Math.sin(2*Mpr-Mr)-0.00017*Math.sin(Omr);
+  }
+  const A1=toRad(299.77+0.107408*k-0.009173*T*T);c+=0.000325*Math.sin(A1);
+  return JDE+c;
+}
+function sunLon(jd){
+  const T=(jd-2451545.0)/36525.0;
+  const L0=norm360(280.46646+36000.76983*T+0.0003032*T*T);
+  const M=norm360(357.52911+35999.05029*T-0.0001537*T*T);const Mr=toRad(M);
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(Mr)+(0.019993-0.000101*T)*Math.sin(2*Mr)+0.000289*Math.sin(3*Mr);
+  return norm360(L0+C);
+}
+const SIGNS=['牡羊','金牛','雙子','巨蟹','獅子','處女','天秤','天蠍','射手','摩羯','水瓶','雙魚'];
+function signOf(l){return SIGNS[Math.floor(norm360(l)/30)];}
+function jdToDate(jd){return new Date((jd-2440587.5)*86400000);}
+function upcoming(type,n){
+  const now=new Date();
+  const k0=Math.round(((now.getFullYear()+(now.getMonth())/12)-2000)*12.3685)-2;
+  const off=type==='full'?0.5:0;const out=[];
+  for(let k=k0;out.length<n+2;k++){const jd=moonPhaseJDE(k+off);const d=jdToDate(jd);
+    if(d>now)out.push({date:d,sign:type==='new'?signOf(sunLon(jd)):signOf(sunLon(jd)+180)});}
+  return out.slice(0,n);
+}
+function upcomingAll(n){
+  const a=upcoming('new',n).map(e=>({...e,phase:'new'})),b=upcoming('full',n).map(e=>({...e,phase:'full'}));
+  return a.concat(b).sort((x,y)=>x.date-y.date).slice(0,n);
+}
+function tpParts(d){
+  const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  const p={};f.formatToParts(d).forEach(x=>p[x.type]=x.value);
+  const wd=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',weekday:'short'}).format(d).replace('週','').replace('星期','');
+  return {y:p.year,m:p.month,d:p.day,hh:p.hour==='24'?'00':p.hour,mm:p.minute,wd};
+}
+function fmtFull(d){const p=tpParts(d);return `${p.y}/${p.m}/${p.d}（${p.wd}）`;}
+function daysUntil(d){return Math.ceil((d-new Date())/86400000);}
+function drawMoon(type){
+  const defs='<defs><radialGradient id="mg" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFF8F4"/><stop offset="65%" stop-color="#F0DDBB"/><stop offset="100%" stop-color="#587C70"/></radialGradient><filter id="mb"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+  if(type==='full')return defs+'<circle cx="50" cy="50" r="34" fill="#F0DDBB" opacity=".55" filter="url(#mb)"/><circle cx="50" cy="50" r="27" fill="url(#mg)"/><circle cx="41" cy="42" r="4" fill="#587C70" opacity=".25"/><circle cx="58" cy="57" r="3" fill="#587C70" opacity=".22"/><circle cx="53" cy="39" r="2.4" fill="#587C70" opacity=".22"/>';
+  return defs+'<circle cx="50" cy="50" r="32" fill="#F0DDBB" opacity=".45" filter="url(#mb)"/><path d="M62 24 A27 27 0 1 0 62 76 A21 21 0 1 1 62 24 Z" fill="url(#mg)"/>';
+}
+
+const CS={list:[],selIdx:0};
+const LOWSPEND=2000;
+const THEMES=[
+  {key:'love',img:ICONS.love,name:'感情',ds:'桃花·複合·加溫',subs:[
+    {id:'peach',n:'招桃花',d:'吸引新對象、增強異性緣'},
+    {id:'reunite',n:'複合挽回',d:'與特定對象重修舊好',combo:true},
+    {id:'warm',n:'感情加溫',d:'穩定關係、增進熱度信任'},
+    {id:'cut',n:'斬爛桃花',d:'斷孽緣、清理糾纏三角'}]},
+  {key:'wealth',img:ICONS.wealth,name:'事業財運',ds:'招財·事業·偏財',subs:[
+    {id:'money',n:'增加財運',d:'正財穩定、收入提升'},
+    {id:'career',n:'事業發展',d:'升遷、轉職、把握機會'},
+    {id:'sidemoney',n:'偏財投資運',d:'投資、副業、意外之財'},
+    {id:'biz',n:'招客生意',d:'開店、接案、客源穩定'}]},
+  {key:'fortune',img:ICONS.fortune,name:'整體運勢',ds:'運勢·貴人·淨化',subs:[
+    {id:'overall',n:'提升整體運勢',d:'全方位好運加持'},
+    {id:'noble',n:'貴人運',d:'遇對的人、得到提攜'},
+    {id:'cleanse',n:'淨化轉運',d:'除穢、清理卡關負能量'},
+    {id:'peace',n:'健康平安',d:'身心安定、趨吉避凶'}]},
+];
+const PLAN_SINGLE=[{id:'s',n:'小顆蠟燭',price:666,d:'50ml・燃燒 6–8 小時・功效 3–4 週'},{id:'l',n:'大顆蠟燭',price:1222,d:'100ml・燃燒 18–20 小時・功效 5–7 週'}];
+const PLAN_COMBO=[{id:'cs',n:'複合組合包 · 小',price:1999,reco:true,d:'淨化＋複合＋維納斯　共三顆'},{id:'cl',n:'複合組合包 · 大',price:2999,d:'淨化＋複合＋維納斯　容量加大'}];
+let cart=[],bld={themeKey:null,sub:null,planId:null,qty:1},identity=null,rush=false;
+const OLD_DISC=0.95,RUSH_FEE=500;
+const SIZE_IMG="img/pages/82171d1397ff.jpg";
+const SZ_INFO=`<div class="szinfo"><div class="sz-hd"><b>魔法蠟燭・尺寸對照</b><span class="eyebrow">CANDLE SIZE</span></div>
+<div class="sz-photo"><img src="${SIZE_IMG}" alt="左：大顆 100ml 星空罐；右：小顆 50ml 銀罐" loading="lazy"><span class="sz-pin big" style="left:29%;top:79%"><b>大顆 100ml</b><small>星空罐</small></span><span class="sz-pin sm" style="left:76%;top:72%"><b>小顆 50ml</b><small>銀罐</small></span></div>
+<div class="sz-cmp"><div><div class="sz-mt">🔥 可燃燒時間</div>
+<div class="sz-row big"><span class="k">大顆</span><div class="sz-track"><span style="width:100%"></span></div><span class="v">18–20 小時</span></div>
+<div class="sz-row sm"><span class="k">小顆</span><div class="sz-track"><span style="width:37%"></span></div><span class="v">6–8 小時</span></div></div>
+<div><div class="sz-mt">✨ 功效維持</div>
+<div class="sz-row big"><span class="k">大顆</span><div class="sz-track"><span style="width:100%"></span></div><span class="v">5–7 週</span></div>
+<div class="sz-row sm"><span class="k">小顆</span><div class="sz-track"><span style="width:57%"></span></div><span class="v">3–4 週</span></div></div></div>
+<div class="sz-tip">✦ 願望比較重要、想看<b>更精準的殘蠟判讀</b>，建議直接選<b>大顆</b>。</div></div>`;
+let sizeOpen=false;
+const SIZE_HTML_FN=()=>`<details class="sizecmp" ${sizeOpen?"open":""} ontoggle="sizeOpen=this.open"><summary>📏 大顆／小顆尺寸對照<span class="pm">+</span></summary>${SZ_INFO}</details>`;
+
+function toggleRush(){rush=!rush;renderTotals();cRender();}
+function setIdentity(v){
+  identity=v;
+  document.getElementById('idNew').classList.toggle('sel',v==='new');
+  document.getElementById('idOld').classList.toggle('sel',v==='old');
+  const p=document.getElementById('idPerk');
+  if(v==='old'){p.className='perk old show';p.innerHTML='✓ 舊客戶回饋已套用：本次自動 <b>95 折</b>，並由小都為你加做 <b>塔羅解析</b>，搭配蠟燭做更精準的能量判讀。<div class="perk-warn">⚠ 小都會核對購買紀錄，查不到的話會請你補 5% 差額，也不會加做塔羅解析。</div>';}
+  else{p.className='perk new show';p.innerHTML='歡迎你第一次來代燒 ✦ 完成這次後就成為舊客，下次回購即享 <b>95 折＋塔羅解析</b>。';}
+  document.getElementById('oldChk').style.display=v==='old'?'block':'none';
+  renderTotals();cRender();
+}
+function isOld(){return identity==='old';}
+function fmtNT(n){return 'NT$'+n.toLocaleString('en-US');}
+function findTheme(k){return THEMES.find(t=>t.key===k);}
+function isComboId(id){return id==='cs'||id==='cl';}
+function bldPlans(){if(!bld.sub)return [];return bld.sub.combo?PLAN_COMBO.concat(PLAN_SINGLE.map(p=>({...p,n:'複合蠟燭 · '+(p.id==='s'?'小':'大')}))):PLAN_SINGLE;}
+function findBldPlan(id){return bldPlans().find(p=>p.id===id);}
+function cartSubtotal(){return cart.reduce((s,it)=>s+it.price*it.qty,0);}
+function cartCount(){return cart.reduce((s,it)=>s+it.qty,0);}
+function cartHasCombo(){return cart.some(it=>it.combo);}
+function lowMet(){return cart.length>0&&((MODE==='combo'?rPriceNum():0)+cartSubtotal()>=LOWSPEND||cartHasCombo());}
+function discSubtotal(){const s=cartSubtotal();return isOld()?Math.round(s*OLD_DISC):s;}
+function orderDisc(){return cartSubtotal()-discSubtotal();}
+function orderFinal(){return discSubtotal()+(rush?RUSH_FEE:0);}
+
+function buildThemeRow(){
+  document.getElementById('themeRow').innerHTML=THEMES.map(t=>`<div class="opt ${bld.themeKey===t.key?'sel':''}" onclick="setTheme('${t.key}')"><span class="ic"><img src="${t.img}" alt=""></span><div class="on-t">${t.name}</div><div class="on-d">${t.ds}</div></div>`).join('');
+}
+function setTheme(k){bld.themeKey=k;bld.sub=null;bld.planId=null;bld.qty=1;buildThemeRow();renderSub();renderSize();updateAddBtn();}
+function renderSub(){
+  const w=document.getElementById('subWrap');if(!bld.themeKey){w.innerHTML='';return;}
+  const t=findTheme(bld.themeKey);
+  w.innerHTML='<div class="subgrid">'+t.subs.map(s=>`<div class="opt ${bld.sub&&bld.sub.id===s.id?'sel':''}" onclick="setSub('${s.id}')"><div class="on-t">${s.n}</div><div class="on-d">${s.d}</div>${s.combo?'<div class="ph">含三顆組合包方案</div>':''}</div>`).join('')+'</div>';
+}
+function setSub(id){const t=findTheme(bld.themeKey);bld.sub=t.subs.find(s=>s.id===id);bld.planId=null;bld.qty=1;renderSub();renderSize();updateAddBtn();}
+function renderSize(){
+  const w=document.getElementById('planWrap');if(!bld.sub){w.innerHTML='';return;}
+  let h='<div class="plans">'+bldPlans().map(p=>`<div class="opt ${bld.planId===p.id?'sel':''}" onclick="setPlan('${p.id}')">${p.reco?'<span class="badge top">最受歡迎</span>':''}<div><div class="on-t">${p.n}</div><div class="on-d">${p.d}</div></div><div class="pp"><div class="now">${fmtNT(p.price)}</div><div class="cur">${isComboId(p.id)?'整組':'／顆'}</div></div></div>`).join('')+'</div>';
+  h+=SIZE_HTML_FN();
+  const sel=findBldPlan(bld.planId);
+  if(sel&&!isComboId(sel.id))h+=`<div class="qtyrow"><div class="ql">數量</div><div class="stepper"><button ${bld.qty<=1?'disabled':''} onclick="chQty(-1)">−</button><span class="qn">${bld.qty}</span><button ${bld.qty>=9?'disabled':''} onclick="chQty(1)">＋</button></div></div>`;
+  w.innerHTML=h;
+}
+function setPlan(id){bld.planId=id;bld.qty=1;renderSize();updateAddBtn();}
+function chQty(d){bld.qty=Math.max(1,Math.min(9,bld.qty+d));renderSize();}
+function updateAddBtn(){const b=document.getElementById('addBtn'),ok=bld.themeKey&&bld.sub&&bld.planId;b.disabled=!ok;b.textContent=ok?'＋ 加入清單':'選好功效與尺寸後加入';}
+function addToCart(){
+  if(!(bld.themeKey&&bld.sub&&bld.planId))return;
+  const t=findTheme(bld.themeKey),p=findBldPlan(bld.planId),combo=isComboId(p.id),qty=combo?1:bld.qty,key=bld.themeKey+'|'+bld.sub.id+'|'+bld.planId;
+  const ex=cart.find(it=>it.key===key);
+  if(ex)ex.qty=Math.min(99,ex.qty+qty);else cart.push({key,themeName:t.name,subName:bld.sub.n,planName:p.n,combo,price:p.price,qty});
+  bld.sub=null;bld.planId=null;bld.qty=1;
+  renderSub();renderSize();updateAddBtn();renderCart();renderTotals();cRender();
+}
+function renderCart(){
+  const w=document.getElementById('cartBox');
+  if(!cart.length){w.innerHTML='<div class="cart-empty">尚未加入蠟燭——選好「功效＋尺寸」後按「＋ 加入清單」，可加入多種不同的蠟燭一起燒。</div>';return;}
+  w.innerHTML=`<div class="cart-h">你的蠟燭清單<span>${cartCount()} 顆</span></div>`+cart.map((it,i)=>`<div class="ci"><div class="ci-main"><div class="ci-t">${it.themeName}・${it.subName}</div><div class="ci-s">${it.planName}　${fmtNT(it.price)}${it.combo?'／組':'／顆'}</div></div><div class="stepper sm"><button onclick="ciQty(${i},-1)">−</button><span class="qn">${it.qty}</span><button onclick="ciQty(${i},1)">＋</button></div><button class="ci-x" onclick="ciDel(${i})" aria-label="刪除">×</button></div>`).join('');
+}
+function ciQty(i,d){const it=cart[i];if(!it)return;it.qty=Math.max(1,Math.min(99,it.qty+d));renderCart();renderTotals();cRender();}
+function ciDel(i){cart.splice(i,1);renderCart();renderTotals();cRender();}
+function renderTotals(){
+  const w=document.getElementById('totalWrap');
+  if(!cart.length){w.innerHTML='<div class="placeholder">加入蠟燭後，這裡會顯示低消、急單加購與應付金額。</div>';return;}
+  let h=`<div class="opt addon ${rush?'sel':''}" onclick="toggleRush()"><div><div class="on-t">⚡ 加急單代燒<span class="ax-p">+NT$500</span></div><div class="on-d">不等月相吉日，小都會在 <b>3–5 天內</b>為你製作、祝福並提前點燃，適合很急、想盡快推動的狀況。</div></div><div class="box">${rush?'✓':''}</div></div>`;
+  const sub=cartSubtotal(),fin=orderFinal(),met=lowMet(),combo=cartHasCombo();
+  let ml;
+  if(met&&combo&&sub<LOWSPEND)ml='<div class="min ok">✓ 含組合包，不受低消限制</div>';
+  else if(met)ml=`<div class="min ok">✓ 已達低消 ${fmtNT(LOWSPEND)}，可送出預約</div>`;
+  else ml=`<div class="min under">尚未達低消，還差 <b>${fmtNT(LOWSPEND-sub-(MODE==='combo'?rPriceNum():0))}</b>（請再加入蠟燭或選大顆）</div>`;
+  const cb=MODE==='combo';
+  let rows=cb?`<div class="trow"><span>占卜：${RS.svcName}・${RS.subName}</span><span>${fmtNT(rPriceNum())}</span></div>`:'';
+  rows+=`<div class="trow"><span>蠟燭小計（${cartCount()} 顆）</span><span>${fmtNT(sub)}</span></div>`;
+  if(isOld())rows+=`<div class="trow disc"><span>舊客回饋 95 折（蠟燭）</span><span>−${fmtNT(orderDisc())}</span></div>`;
+  if(cb&&tierOff())rows+=`<div class="trow tier"><span>組合優惠（滿 ${fmtNT(curTier().min)}）</span><span>−${fmtNT(tierOff())}</span></div>`;
+  if(rush)rows+=`<div class="trow rush"><span>加急單代燒</span><span>+${fmtNT(RUSH_FEE)}</span></div>`;
+  h+=`<div class="totalbar">${rows}<div class="tt"><div class="l">${cb?'組合應付金額':'應付金額'}</div><div class="a"><small>NT$</small>${(cb?comboFinal():fin).toLocaleString('en-US')}</div></div>${ml}${cb?tierHintHTML():''}</div>`;
+  w.innerHTML=h;
+}
+function orderSummary(){
+  if(!cart.length)return null;
+  let s='願望蠟燭清單：\n'+cart.map(it=>`・${it.themeName}·${it.subName}　${it.planName} ${fmtNT(it.price)} ×${it.qty}`).join('\n')+'\n';
+  s+=`小計：${fmtNT(cartSubtotal())}\n`;
+  if(isOld())s+=`舊客回饋：95 折（−${fmtNT(orderDisc())}）\n`;
+  if(rush)s+=`加急單代燒：+${fmtNT(RUSH_FEE)}\n`;
+  return MODE==='combo'?s:s+`代燒金額：${fmtNT(orderFinal())}\n`;
+}
+function buildDates(){
+  CS.list=upcomingAll(6);
+  const f=CS.list[0],p0=tpParts(f.date);
+  document.getElementById('moonSvg').innerHTML=drawMoon(f.phase);
+  document.getElementById('heroDate').textContent=`${parseInt(p0.m,10)}/${parseInt(p0.d,10)}`;
+  document.getElementById('heroMeta').textContent=`${p0.y} · 星期${p0.wd} · ${p0.hh}:${p0.mm} · ${f.sign}座${f.phase==='new'?'新月':'滿月'}`;
+  const du=daysUntil(f.date);
+  document.getElementById('heroCount').textContent=du<=0?'就是今天':`還有 ${du} 天`;
+  renderDates();
+}
+function renderDates(){
+  document.getElementById('dateList').innerHTML=CS.list.map((e,i)=>{const p=tpParts(e.date),du=daysUntil(e.date);
+    return `<div class="opt ${i===CS.selIdx?'sel':''}" onclick="selDate(${i})"><div class="dc-day">${parseInt(p.d,10)}<small>${parseInt(p.m,10)}月</small></div><div class="dc-ph">${e.phase==='new'?'🌙 新月':'🌕 滿月'}</div><div class="dc-sign">${e.sign}座 · 週${p.wd}</div><div class="dc-badge">${du<=0?'今天':'還有 '+du+' 天'}</div></div>`;}).join('');
+}
+function selDate(i){CS.selIdx=i;renderDates();cRender();}
+function cv(id){return document.getElementById(id).value.trim();}
+function cBuildMsg(){
+  const e=CS.list[CS.selIdx],phZh=e.phase==='new'?'新月':'滿月';
+  let m=`🌙 代燒預約｜${phZh}代燒\n`;
+  if(identity==='old')m+='🎁 舊客戶回購 ✦ 已套用 95 折＋塔羅解析（請小都搭配本次代燒做能量判讀）\n'+`上次代燒時間：${cv('fLastBuy')||'（待填）'}\n`;
+  else if(identity==='new')m+='🌟 新客戶｜首次代燒\n';
+  const od=orderSummary();if(od)m+=od+'────────────\n';
+  m+=`代燒日期：${fmtFull(e.date)} ${e.sign}座${phZh}\n`;
+  if(rush)m+='⚡ 急單代燒：不等吉日，3–5天內製作＋祝福提前點燃\n';
+  const me=cv('fMe'),you=cv('fYou'),feat=cv('fFeat'),wish=cv('fWish'),sign=cv('fSign');
+  m+='────────────\n';
+  m+=`我的姓名 & 生日：${me||'（待填）'}\nIG 帳號：${cv('fContact')||'（待填）'}\n對方姓名 & 生日：${you||'—'}\n對方特徵：${feat?'\n'+feat:'—'}\n心願：${wish?'\n'+wish:'（待填）'}\n`;
+  m+='────────────\n'+`許願日期 & 簽名：${fmtFull(e.date)}　${sign||'（簽名）'}`;
+  return m;
+}
+function selectionReason(){
+  if(!identity)return '請先選擇「新客戶 / 舊客戶」';
+  if(identity==='old'&&!cv('fLastBuy'))return '請填寫「上次代燒大約什麼時候」';
+  if(!cart.length)return '請至少加入一項蠟燭';
+  if(!lowMet())return '未達低消 '+fmtNT(LOWSPEND)+'，請再加入蠟燭';
+  return '';
+}
+function fillReason(){if(!cv('fMe'))return '請填寫「姓名 & 生日」';if(!cv('fContact'))return '請填寫「IG 帳號」';if(!cv('fWish'))return '請填寫「心願」';return '';}
+function cNext(){if(selectionReason())return;if(MODE==='combo'&&RS.svc==='text'){show('r2b');rValidate();}else show('c2');}
+function cRender(){
+  const sr=selectionReason(),nb=document.getElementById('nextBtn');
+  nb.disabled=!!sr;nb.textContent=sr||'下一步：填寫許願資料 →';
+  const fr=sr||fillReason(),b=document.getElementById('c2-add');
+  b.disabled=!!fr;b.textContent=fr||'加入購物車　'+fmtNT(orderFinal());
+}
+function cAdd(){
+  if(selectionReason()||fillReason())return;
+  const e=CS.list[CS.selIdx];
+  SHOP.add({type:'candle',title:'魔法蠟燭代燒・'+cartCount()+' 項',desc:cart.map(it=>it.subName+'／'+it.planName+' ×'+it.qty).join('、')+(isOld()?'，舊客 95 折':'')+(rush?'，加急單':'')+'，'+fmtFull(e.date)+(e.phase==='new'?'新月':'滿月'),price:orderFinal(),date:+e.date,rush,msg:cBuildMsg(),who:{ig:cv('fContact')}});
+  cart=[];rush=false;renderCart();renderTotals();cRender();
+}
+
+/* ═════════ 抽牌／紫微 動畫 ═════════ */
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sl=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+function whenVisible(el,fn){
+  if(!('IntersectionObserver' in window)){fn();return;}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn();}},{threshold:.3});io.observe(el);
+}
+function mountAnims(root){
+  root.querySelectorAll('.tstage').forEach(el=>whenVisible(el,()=>runTarot(el,+el.dataset.n)));
+  root.querySelectorAll('.zstage').forEach(el=>{el.innerHTML=zwAnimHTML();whenVisible(el,()=>runZiwei(el));});
+}
+function runTarot(stage,n){
+  const tok={};stage._tok=tok;const alive=()=>stage._tok===tok&&stage.isConnected;
+  stage.innerHTML='<div class="ts-cap">準備洗牌…</div><button class="ts-re" type="button">↻ 再洗一次</button>';
+  const cap=stage.querySelector('.ts-cap');
+  stage.querySelector('.ts-re').onclick=e=>{e.stopPropagation();runTarot(stage,n);};
+  const W=stage.clientWidth||300,CW=40,CH=72,cx=W/2,deckY=44,N=16;
+  const R=Math.min(W*.55,210),A=38*Math.PI/180;
+  const fanBottom=deckY+R*(1-Math.cos(A))+CH;
+  const S=1.3,rows=Math.ceil(n/3),gapX=CW*S+22,rowH=CH*S+56,slotsTop=fanBottom+28;
+  stage.style.height=(slotsTop+rows*rowH+2)+'px';
+  const cards=[];
+  for(let i=0;i<N;i++){const c=document.createElement('div');c.className='ts-card';c.innerHTML='<div class="ts-in"><div class="ts-back"></div><div class="ts-face"></div></div>';stage.appendChild(c);cards.push(c);}
+  const set=(c,x,y,r=0,sc=1,d=0,dl=0)=>{c.style.transition=`transform ${RM?0:d}ms cubic-bezier(.22,.8,.3,1) ${RM?0:dl}ms,opacity ${RM?0:d}ms,box-shadow .3s`;c.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`;};
+  cards.forEach((c,i)=>{c.style.zIndex=i;set(c,cx-CW/2,deckY-i*.5);});
+  (async()=>{
+    await sl(350);if(!alive())return;
+    cap.textContent='洗牌中…';
+    for(let r=0;r<3;r++){
+      cards.forEach((c,i)=>{const side=i%2?-1:1;set(c,cx-CW/2+side*CW*.95+(Math.random()*6-3),deckY-i*.4,side*(5+Math.random()*7),1,240,i*10);});
+      await sl(430);if(!alive())return;
+      const order=cards.map((c,i)=>i).sort(()=>Math.random()-.5);
+      order.forEach((ci,z)=>{cards[ci].style.zIndex=z;});
+      cards.forEach((c,i)=>set(c,cx-CW/2+(Math.random()*4-2),deckY-(+c.style.zIndex)*.5,Math.random()*4-2,1,240,i*10));
+      await sl(430);if(!alive())return;
+    }
+    cap.textContent='攤牌';
+    const fan=[...cards].sort((a,b)=>a.style.zIndex-b.style.zIndex);
+    const fpos=i=>{const a=-A+2*A*i/(N-1);return {x:cx-CW/2+R*Math.sin(a),y:deckY+R*(1-Math.cos(a)),r:a*180/Math.PI,a};};
+    fan.forEach((c,i)=>{const p=fpos(i);c.style.zIndex=i;set(c,p.x,p.y,p.r,1,450,i*35);});
+    await sl(450+N*35+250);if(!alive())return;
+    cap.textContent=`默想問題，抽出 ${n} 張`;
+    const idx=[...Array(N).keys()].sort(()=>Math.random()-.5).slice(0,n);
+    for(let k=0;k<n;k++){
+      const i=idx[k],c=fan[i],p=fpos(i);
+      c.style.zIndex=100+k;c.classList.add('lift');
+      set(c,p.x+Math.sin(p.a)*14,p.y-20,p.r,1.08,220);
+      await sl(300);if(!alive())return;
+      const row=Math.floor(k/3),col=k%3,inRow=Math.min(3,n-row*3);
+      const sx=cx+(col-(inRow-1)/2)*gapX-CW/2,sy=slotsTop+row*rowH-CH/2+CH*S/2;
+      set(c,sx,sy,0,S,520);
+      const lb=document.createElement('div');lb.className='ts-no';lb.textContent='第 '+(k+1)+' 張';
+      lb.style.left=(sx+CW/2)+'px';lb.style.top=(sy+CH/2+CH*S/2+5)+'px';stage.appendChild(lb);
+      setTimeout(()=>lb.classList.add('on'),RM?0:420);
+      await sl(400);if(!alive())return;
+    }
+    fan.forEach((c,i)=>{if(!idx.includes(i))c.style.opacity='.28';});
+    await sl(350);if(!alive())return;
+    cap.textContent='翻牌…';
+    const deal=[...Array(78).keys()].sort(()=>Math.random()-.5).slice(0,n);
+    const labels=[...stage.querySelectorAll('.ts-no')];
+    for(let k=0;k<n;k++){
+      const c=fan[idx[k]],ci=deal[k],rev=Math.random()<.5,name=TAROT[ci],img=CARD_IMGS[name];
+      const face=c.querySelector('.ts-face');face.classList.toggle('rev',rev);
+      face.innerHTML=img?`<img src="${img}" alt="${name}">`:`<div class="nm">${name}</div>`;
+      c.querySelector('.ts-in').classList.add('flipped');c.classList.remove('lift');
+      labels[k].innerHTML=`第 ${k+1} 張<span class="cn">${name}</span><span class="${rev?'rv':'up'}">${rev?'逆位':'正位'}</span>`;
+      await sl(520);if(!alive())return;
+    }
+    cap.textContent=`✦ 已抽出 ${n} 張牌（示範）`;
+  })();
+}
+const TAROT=['愚者','魔術師','女祭司','皇后','皇帝','教皇','戀人','戰車','力量','隱者','命運之輪','正義','吊人','死神','節制','惡魔','高塔','星星','月亮','太陽','審判','世界'].concat(...['權杖','聖杯','寶劍','星幣'].map(s=>['一','二','三','四','五','六','七','八','九','十','侍者','騎士','皇后','國王'].map(r=>s+r)));
+/* 牌名 → 圖片（之後放入 78 張牌圖） */
+const CARD_IMGS={"寶劍三": "img/pages/800ce9eeb215.jpg", "寶劍侍者": "img/pages/c329980a4482.jpg", "寶劍四": "img/pages/733700213914.jpg", "寶劍二": "img/pages/a3410ddfab04.jpg", "寶劍騎士": "img/pages/20b51d5ff8cd.jpg", "寶劍八": "img/pages/558967a59b07.jpg", "寶劍六": "img/pages/a4d0adc1ed5c.jpg", "寶劍一": "img/pages/a1bdc7606943.jpg", "寶劍五": "img/pages/29680b53373a.jpg", "寶劍國王": "img/pages/23aa84ceaab1.jpg", "寶劍皇后": "img/pages/05e7b3e951e1.jpg", "寶劍九": "img/pages/87ba3e6e0b2f.jpg", "寶劍七": "img/pages/65f984921d5b.jpg", "寶劍十": "img/pages/3cdf1e90515c.jpg", "聖杯六": "img/pages/fad7460a38da.jpg", "聖杯九": "img/pages/2f7a56110a05.jpg", "聖杯二": "img/pages/e638770ea153.jpg", "聖杯五": "img/pages/8ce34ff5caac.jpg", "聖杯十": "img/pages/b8df39680552.jpg", "聖杯騎士": "img/pages/0f093b334ab0.jpg", "聖杯國王": "img/pages/2ea92b9cf76d.jpg", "聖杯皇后": "img/pages/3d1cdfff4ec2.jpg", "聖杯七": "img/pages/a8fad5ed704b.jpg", "聖杯三": "img/pages/4ffdbd76f7d5.jpg", "聖杯四": "img/pages/e3b07442a8f7.jpg", "聖杯侍者": "img/pages/43edf9fecbdb.jpg", "聖杯八": "img/pages/7981fd1a1d84.jpg", "聖杯一": "img/pages/83aa80f0b83d.jpg", "星幣四": "img/pages/c1af088b53c7.jpg", "星幣騎士": "img/pages/f3ff6473e7fa.jpg", "星幣九": "img/pages/63726845511e.jpg", "星幣一": "img/pages/55000f25ab83.jpg", "星幣五": "img/pages/af3edb24cc33.jpg", "星幣二": "img/pages/ad4c8161fc7d.jpg", "星幣侍者": "img/pages/b02d90659736.jpg", "星幣七": "img/pages/7e371d279c25.jpg", "星幣國王": "img/pages/0ec1fc6cf894.jpg", "星幣三": "img/pages/cef876c59588.jpg", "星幣六": "img/pages/a60aa395b943.jpg", "星幣八": "img/pages/c7ace17e4c75.jpg", "星幣皇后": "img/pages/00333ded949f.jpg", "星幣十": "img/pages/6724b8f1f2ab.jpg", "皇后": "img/pages/aaf22b717b9b.jpg", "愚者": "img/pages/047a2548c96b.jpg", "節制": "img/pages/2c00fb9a7bc2.jpg", "死神": "img/pages/45ca4d91c2e4.jpg", "正義": "img/pages/18ed133a5518.jpg", "力量": "img/pages/74eb2e983039.jpg", "高塔": "img/pages/47b0b6ef08c7.jpg", "女祭司": "img/pages/72083c5686ee.jpg", "惡魔": "img/pages/63caee0b906a.jpg", "太陽": "img/pages/46f7ccf8b0f5.jpg", "皇帝": "img/pages/a92371a4cf8d.jpg", "審判": "img/pages/2f01221a0110.jpg", "月亮": "img/pages/5bfb5b003fb6.jpg", "戀人": "img/pages/85fe15cbda90.jpg", "魔術師": "img/pages/1a276badf3f6.jpg", "戰車": "img/pages/81a82f06c7f1.jpg", "隱者": "img/pages/78d08945a2df.jpg", "吊人": "img/pages/b91495c675b2.jpg", "星星": "img/pages/e98df84fc3e8.jpg", "世界": "img/pages/756eafc53eb1.jpg", "命運之輪": "img/pages/d6abee250aba.jpg", "教皇": "img/pages/51d8d84be173.jpg", "權杖五": "img/pages/22cbfcad66e2.jpg", "權杖七": "img/pages/44b3894b33d8.jpg", "權杖騎士": "img/pages/61dac7e05e83.jpg", "權杖九": "img/pages/44978aec6af0.jpg", "權杖六": "img/pages/e22fa72d7347.jpg", "權杖一": "img/pages/dc7a8611c244.jpg", "權杖四": "img/pages/dd5551cea787.jpg", "權杖八": "img/pages/cd03e607159b.jpg", "權杖侍者": "img/pages/2ae5b298b11f.jpg", "權杖皇后": "img/pages/336bb8cc136e.jpg", "權杖十": "img/pages/02e9b3b47011.jpg", "權杖二": "img/pages/838cd7144329.jpg", "權杖國王": "img/pages/bd49609f43b9.jpg", "權杖三": "img/pages/b7e77aecb736.jpg"};
+const HUA=[['天機','祿','lu'],['天梁','權','quan'],['紫微','科','ke'],['太陰','忌','ji']];
+function zwAnimHTML(){
+  const cells=ZW.map(c=>{if(!c)return '<div class="zc center hid"><div><div class="y">紫微斗數</div><div class="t">命盤解析</div></div></div>';
+    const stars=c[0]?c[0].split(',').map(x=>{const red=x.startsWith('*'),nm=red?x.slice(1):x;return `<span data-s="${nm}"${red?' class="r"':''}>${nm}</span>`;}).join(''):'';
+    return `<div class="zc hid" data-b="${c[3]}"><div class="zs">${stars}</div><div class="zp"><span>${c[2]}</span><span class="hz">${c[3]}</span></div></div>`;}).join('');
+  return `<div class="zw-head"><span class="zw-cap">準備排盤…</span><button class="ts-re" type="button">↻ 重播</button></div><div class="zw zw-anim">${cells}<svg class="zw-lines"></svg></div><div class="zw-legend"><span class="h-lu"><i></i>化祿</span><span class="h-quan"><i></i>化權</span><span class="h-ke"><i></i>化科</span><span class="h-ji"><i></i>化忌</span><span style="--hc:var(--warn)"><i></i>三方四正</span></div>`;
+}
+function runZiwei(stage){
+  const tok={};stage._tok=tok;const alive=()=>stage._tok===tok&&stage.isConnected;
+  stage.innerHTML=zwAnimHTML();
+  const cap=stage.querySelector('.zw-cap'),board=stage.querySelector('.zw'),svg=stage.querySelector('.zw-lines');
+  stage.querySelector('.ts-re').onclick=e=>{e.stopPropagation();runZiwei(stage);};
+  const cell=b=>board.querySelector(`.zc[data-b="${b}"]`);
+  (async()=>{
+    await sl(300);if(!alive())return;
+    cap.textContent='① 排出十二宮位';
+    for(const b of ['寅','卯','辰','巳','午','未','申','酉','戌','亥','子','丑']){cell(b).classList.remove('hid');await sl(110);if(!alive())return;}
+    board.querySelector('.zc.center').classList.remove('hid');
+    await sl(500);if(!alive())return;
+    cap.textContent='② 圈出四化：化祿・化權・化科・化忌';
+    for(const [st,h,k] of HUA){
+      const sp=board.querySelector(`[data-s="${st}"]`);if(!sp)continue;
+      sp.classList.add('ring','h-'+k);
+      const t=document.createElement('i');t.className='hua h-'+k;t.textContent=h;sp.appendChild(t);
+      await sl(520);if(!alive())return;
+    }
+    await sl(300);if(!alive())return;
+    cap.textContent='③ 三方四正：命宮 × 官祿 × 財帛 × 遷移';
+    cell('寅').classList.add('ming');
+    const W=board.clientWidth,H=board.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const ctr=b=>{const c=cell(b),hw=c.offsetWidth/2,hh=c.offsetHeight/2,x=c.offsetLeft+hw,y=c.offsetTop+hh,dx=W/2-x,dy=H/2-y,t=Math.min(dx?hw/Math.abs(dx):1e9,dy?hh/Math.abs(dy):1e9)*.82;return [x+dx*t,y+dy*t];};
+    const links=[['寅','午',''],['午','戌',''],['戌','寅',''],['寅','申','opp']];
+    let html='';
+    links.forEach(([a,b,cl])=>{const p=ctr(a),q=ctr(b);html+=`<line pathLength="1" class="${cl}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;});
+    ['寅','午','戌','申'].forEach(b=>{const p=ctr(b);html+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5"/>`;});
+    svg.innerHTML=html;svg.getBoundingClientRect();
+    svg.querySelectorAll('circle')[0].classList.add('on');
+    const lines=svg.querySelectorAll('line'),dots=svg.querySelectorAll('circle'),tg=['午','戌','寅','申'];
+    for(let i=0;i<lines.length;i++){
+      lines[i].classList.add('draw');await sl(650);if(!alive())return;
+      if(tg[i]!=='寅'){cell(tg[i]).classList.add('sf');dots[['寅','午','戌','申'].indexOf(tg[i])].classList.add('on');}
+    }
+    cap.textContent='✦ 小都會依你的命盤做完整解析';
+  })();
+}
+
+const MODE='reading';
+function rPriceNum(){return parseInt(String(RS.price||'0').replace(/[^0-9]/g,''),10)||0;}
+function r2bBack(){show('r1');}
+function c2Back(){show('c1');}
+function onShow(id){if(id==='c1'){renderTotals();cRender();}}
+
+/* 橫向滑動：電腦版箭頭＋滑鼠拖曳 */
+function initSliders(){
+  document.querySelectorAll('.rv-track,.dates').forEach(tr=>{
+    if(tr.dataset.sl)return;tr.dataset.sl=1;
+    const wrap=document.createElement('div');wrap.className='slider';tr.parentNode.insertBefore(wrap,tr);wrap.appendChild(tr);
+    const mk=(c,t)=>{const b=document.createElement('button');b.type='button';b.className='sl-btn '+c;b.textContent=t;b.setAttribute('aria-label',c==='prev'?'上一張':'下一張');wrap.appendChild(b);return b;};
+    const pv=mk('prev','‹'),nx=mk('next','›');
+    const step=()=>Math.max(160,tr.clientWidth*0.8);
+    pv.onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});
+    nx.onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+    const upd=()=>{pv.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;};
+    tr.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+    new MutationObserver(()=>setTimeout(upd,50)).observe(tr,{childList:true});
+    tr.querySelectorAll('img').forEach(i=>i.addEventListener('load',upd));
+    setTimeout(upd,300);
+    let down=false,sx=0,sl=0,moved=false;
+    tr.addEventListener('mousedown',e=>{if(e.button!==0)return;down=true;moved=false;sx=e.pageX;sl=tr.scrollLeft;e.preventDefault();});
+    window.addEventListener('mousemove',e=>{if(!down)return;const dx=e.pageX-sx;if(Math.abs(dx)>5){moved=true;tr.classList.add('drag');}tr.scrollLeft=sl-dx;});
+    window.addEventListener('mouseup',()=>{if(!down)return;down=false;setTimeout(()=>tr.classList.remove('drag'),0);});
+    tr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+  });
+  document.querySelectorAll('.view.on .rv-track,.view.on .dates').forEach(t=>t.dispatchEvent(new Event('scroll')));
+}
+
+/* ═════════ init ═════════ */
+document.getElementById('r-rv').innerHTML=rvHTML(IMG_READ,'占卜見證');initRVm(document.getElementById('r-rv'),RV_META_R);
+document.getElementById('c-rv').innerHTML=rvHTML(IMG_CANDLE,'魔法成真回饋');initRVm(document.getElementById('c-rv'),RV_META_C);
+buildThemeRow();renderSub();renderSize();updateAddBtn();renderCart();renderTotals();
+buildDates();cRender();
+document.getElementById('acc-size').innerHTML=SZ_INFO;
+initSliders();
+/* 網址後面帶 #single #set #o30 #o60 #candle，會直接選好那一項 */
+function route(){
+  const h=location.hash.slice(1),pick={single:['text','ts1','單題占卜','$666'],set:['text','ts2','套組占卜','$1,000'],o30:['oneon1','os1','30 分鐘','$2,680'],o60:['oneon1','os2','60 分鐘','$3,680']}[h];
+  if(h==='candle'||h==='c1')return show('c1');
+  show('r1');
+  if(pick){document.querySelector('.svc[data-svc="'+pick[0]+'"]').click();document.getElementById(pick[1]).click();}
+}
+route();addEventListener('hashchange',route);
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>購物車｜小都塔羅占卜</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小都塔羅占卜">
+<meta property="og:url" content="https://urbantarot13.github.io/tarot/love/cart.html">
+<meta property="og:title" content="購物車｜小都塔羅占卜">
+<meta property="og:description" content="小都塔羅占卜">
+<meta property="og:image" content="https://urbantarot13.github.io/tarot/love/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="shop.css">
+<style>
+:root{color-scheme:light;--ink:#454145;--ink2:#5e5a5e;--line:#e6e3dd;--g:#587c70;--gd:#4f7468;--soft:#f1f5f3;--gold:#e1bd83;--red:#a33f36}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#fff;color:var(--ink);font:15px/1.85 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+main{max-width:1060px;margin:auto;padding:clamp(30px,5vw,60px) 18px 90px}
+h1{font-size:24px;font-weight:500;letter-spacing:.12em;color:var(--gd);margin-bottom:26px}
+h2{font-size:17px;font-weight:500;letter-spacing:.08em;color:var(--gd);margin-bottom:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,5vw,60px);align-items:start}
+section{padding:26px 0;border-top:1px solid var(--line)}section:first-child{border-top:0;padding-top:0}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0;padding-top:0}
+.it h3{font-size:16px;font-weight:500}.it p{color:var(--ink2);font-size:14px;line-height:1.7}.it .pr{text-align:right;font-weight:500;color:var(--gd);white-space:nowrap}
+.it details{grid-column:1/-1;font-size:14px}.it summary{cursor:pointer;color:var(--gd);display:inline-block;min-height:36px;line-height:36px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13.5px;line-height:1.75;background:var(--soft);padding:14px 16px}
+.del{background:none;border:0;padding:0;min-height:36px;text-align:right;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;font-size:14px;cursor:pointer}
+.bad{grid-column:1/-1;color:var(--red)!important}
+label.f{display:block;margin-bottom:16px}label.f span{display:block;font-weight:500}label.f small{display:block;color:var(--ink2);font-size:13px;line-height:1.6}
+label.f input{width:100%;height:48px;border:1px solid #b9c7c1;border-radius:0;background:#fff;padding:0 12px;font-size:16px;margin-top:6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--g);margin-bottom:18px}.tabs button{min-height:48px;border:0;background:#fff;color:var(--gd);cursor:pointer;font-weight:500}.tabs [aria-pressed=true]{background:var(--g);color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;font-weight:500;margin:0}dt{color:var(--ink2)}
+.btn{display:grid;place-items:center;width:100%;min-height:52px;padding:8px 16px;text-align:center;border:1px solid var(--g);background:var(--g);color:#fff;font-weight:500;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.btn.o{background:#fff;color:var(--gd)}.btn[disabled],.btn.off{background:#e9ecea;border-color:#e9ecea;color:#5e5a5e;cursor:default;pointer-events:none}
+.btn+.btn{margin-top:10px}.n{color:var(--ink2);font-size:14px;margin:10px 0}
+.sum{position:sticky;top:140px;background:var(--soft);padding:24px}.sum dl{margin-bottom:16px}.tot{font-size:22px;color:var(--gd)}.sum .n:last-child{margin-bottom:0}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:8px 0 16px;cursor:pointer}.ck input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--g)}
+.mid{text-align:center;padding:50px 0}.mid .btn{max-width:260px;margin:20px auto 0}.err{color:var(--red);margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+</style>
+</head>
+<body>
+<header id="xh"></header>
+<script src="config.js"></script>
+<script src="shop.js"></script>
+<main>
+  <h1>購物車</h1>
+  <div id="empty" class="mid" hidden><p>購物車還是空的。</p><a class="btn" href="index.html#price">看服務項目</a></div>
+  <div id="done" class="mid" hidden><h2>已經送出給小都</h2><p>小都對帳後會用 IG 私訊聯絡你，請留意訊息。</p><p class="n" id="doneNo"></p><a class="btn o" href="index.html">回首頁</a></div>
+  <div class="cols" id="cols" hidden>
+    <div>
+      <section><div id="list"></div></section>
+      <section><h2>你的聯絡資料</h2>
+        <label class="f"><span>姓名或綽號</span><input id="name" autocomplete="name"></label>
+        <label class="f"><span>IG 帳號</span><small>小都會用 IG 私訊聯絡你，貼帳號或個人頁連結都可以。</small><input id="ig" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例：xiaomei123"></label>
+      </section>
+      <section id="ship" hidden><h2>商品怎麼拿</h2>
+        <div class="tabs" id="shipTabs" style="grid-template-columns:repeat(3,1fr)"><button type="button" data-w="7-11">7-11</button><button type="button" data-w="全家">全家</button><button type="button" data-w="海外">海外</button></div>
+        <label class="f"><span>收件人姓名</span><small id="recTip"></small><input id="rec" autocomplete="name"></label>
+        <label class="f"><span>收件人手機</span><input id="tel" type="tel" autocomplete="tel"></label>
+        <label class="f"><span id="storeT"></span><small id="storeTip"></small><input id="store"></label>
+        <div id="pick" hidden><p style="font-weight:500">取貨門市</p><p id="picked" style="color:var(--gd)"></p><button type="button" class="btn o" id="mapGo" style="margin-top:8px"></button><p class="err" id="mapErr" role="alert" hidden>門市地圖沒有打開，請再按一次，或先在下面自己填門市。</p></div>
+      </section>
+      <section id="quote" hidden><h2>先不用付款</h2><p id="quoteT"></p></section>
+      <section id="pay"><h2>付款</h2>
+        <div class="tabs"><button type="button" id="mBank" aria-pressed="true">銀行匯款</button><button type="button" id="mCard" aria-pressed="false">信用卡</button></div>
+        <div id="bankBox"><dl><dt>銀行</dt><dd>013 國泰世華銀行</dd><dt>帳號</dt><dd>204035013142</dd><dt>戶名</dt><dd>小都塔羅有限公司</dd><dt>金額</dt><dd class="amt"></dd></dl><button type="button" class="btn o" id="cpAcc" style="margin-top:14px">複製帳號</button></div>
+        <div id="cardBox" hidden><p class="n" id="cardHint" style="margin-top:0"></p><a class="btn" id="cardGo" target="_blank" rel="noopener">前往信用卡付款</a><p class="n" id="cardAlt">付款頁打不開？<a id="cardAltGo" target="_blank" rel="noopener">改用這個付款連結</a>，金額請自己輸入 <b class="amt"></b>。</p></div>
+      </section>
+      <section id="cal" hidden><h2>選一對一的時段</h2><p>付款後，到 Google 行事曆選你方便的時間。</p><a class="btn o" id="calGo" target="_blank" rel="noopener" style="margin:14px 0">打開 Google 行事曆</a>
+        <label class="f"><span>你選的時段</span><small>選好後寫在這裡，方便小都核對。</small><input id="slot" placeholder="例：1/5 19:00"></label></section>
+      <section id="inv"><h2>發票資料</h2><p>付款後填表單，小都會開立電子發票給你。</p><a class="btn o" id="form" target="_blank" rel="noopener" style="margin-top:14px">填寫發票表單</a></section>
+      <section><h2>送出給小都</h2>
+        <div id="fBank"><label class="f"><span>匯款銀行</span><input id="bank" placeholder="例：國泰世華、中國信託、郵局"></label><label class="f"><span>匯款帳號後五碼</span><input id="last5" inputmode="numeric" maxlength="5" placeholder="例：12345"></label></div>
+        <label class="f" id="fPayer" hidden><span>刷卡付款人姓名</span><small>請填在綠界付款時用的姓名。</small><input id="payer"></label>
+        <label class="ck" id="ckRow"><input type="checkbox" id="chk"><span>我已完成付款，也填好發票表單了</span></label>
+        <button type="button" class="btn" id="send"></button>
+        <div id="fb" hidden><p class="err" role="alert">自動送出沒有成功，請改用 LINE 傳給小都。</p><a class="btn" id="line" target="_blank" rel="noopener" style="background:#06823b;border-color:#06823b">用 LINE 傳給小都</a><button type="button" class="btn o" id="copy">複製訂單內容</button></div>
+        <p class="n">不方便先付款，或有問題想先問？<a href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener">LINE 問小都</a></p>
+      </section>
+    </div>
+    <aside class="sum"><h2>訂單金額</h2><dl id="rows"></dl><dl style="border-top:1px solid #cfdad5;padding-top:14px"><dt>總計</dt><dd class="tot amt" data-fx></dd></dl><p class="n" id="tip" hidden></p><p class="n" id="shipTip" hidden></p><p class="n">以新台幣收款。</p></aside>
+  </div>
+</main>
+<footer class="xfoot"><img src="img/logo.webp" width="240" height="240" alt=""><p>小都塔羅占卜</p></footer>
+<script>
+{
+/* ───── 設定：都沿用原本預約頁、水晶頁的 ───── */
+const GAS_URL='https://script.google.com/macros/s/AKfycbx9Hml3GnN5Up5BaKBfSL776aRP6G71zfMeb2OPSFuoVJVlHQ1JWn-Hp4NYsVHmKTBg/exec'; /* 送出後推播到小都的 LINE */
+const PAY_URL='https://script.google.com/macros/s/AKfycbzGRbc_2SO_bp4jlSnXMcCX-aQp6guzIGZGUG9lAlB4JC7vLBrm-UtgGnai5SHuzClA/exec'; /* 綠界自動帶金額 */
+const LINE_OA='@urban_tarot',CARD_LINK='https://p.ecpay.com.tw/5929EB8',CARD_LINK_CRYSTAL='https://p.ecpay.com.tw/3DC0347';
+const FORM='https://forms.gle/kU4Q3SBa4XdTpvUi9',FORM_CRYSTAL='https://forms.gle/NPozYZuV1DBV6YGN9';
+/* 刷卡後台加上「官網訂單」品項後改成 true，含水晶的訂單也會自動帶金額（後台/刷卡後台_加官網訂單.md） */
+const PAY_HAS_SITE=false;
+/* 滿額折扣：同時有占卜和代燒才折，滿多少折多少，改這裡就好（加急費、水晶、魔法商品不算進門檻） */
+const TIERS=[{min:3000,off:150},{min:5000,off:400},{min:8000,off:800}],RUSH=500;
+/* 寄送運費：未滿 FREE_SHIP 收 SHIP_FEE，滿額免運（看折扣後的整筆訂單金額） */
+const SHIP_FEE=69,FREE_SHIP=3000;
+/* 綠界物流後台的網址（後台/物流後台/安裝步驟.md）；留空就維持讓客人自己填門市 */
+const SHIP_API='https://script.google.com/macros/s/AKfycbwyshc2juhe7WzS8dH-QUoxPeJLr-sdREE0ZAgOIeNp2inKDKHBt4Rm7XyL80ZPskVk6A/exec';
+/* 物流後台切成正式（SITE_URL、LOG_MODE=live 都填好）後改成 true；false＝正式網站先讓客人自己填門市，只有本機預覽用測試地圖 */
+const SHIP_LIVE=false;
+const MAPS={'7-11':'https://emap.pcsc.com.tw/','全家':'https://www.family.com.tw/Marketing/zh/Map'};
+const CAL='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3FuQI8eIqg0vE5nfOneMWJ7dKcPAXguU4uIvCQVI6sF3K9XZL2uIqBlKLot5E8Ms-3pE9uqyoZ?gv=true';
+
+const $=i=>document.getElementById(i),{esc,nt}=SHOP;
+let method='bank',busy=false,sent=0,ref='';
+const items=()=>SHOP.get().items,has=t=>items().some(x=>x.type===t);
+const isRead=x=>x.type==='text'||x.type==='oneon1';
+const combo=()=>items().some(isRead)&&has('candle');
+const base=()=>items().reduce((s,x)=>s+(isRead(x)?x.price:x.type==='candle'?x.price-(x.rush?RUSH:0):0),0);
+const tier=()=>combo()?TIERS.filter(t=>base()>=t.min).pop():null,off=()=>tier()?.off||0;
+const goods=()=>items().reduce((s,x)=>s+x.price,0)-off();
+const ship=()=>SHOP.get().ship||{},way=()=>ship().way||'7-11',abroad=()=>parcel()&&way()==='海外';
+const needShip=x=>x.type==='crystal'||x.type==='goods',parcel=()=>items().some(needShip);   /* 要寄的東西：水晶、魔法商品 */
+const pixiu=()=>items().some(x=>x.quote),quoting=()=>pixiu()||abroad();   /* 金額還沒確定：先送訂單，之後再付款 */
+const fee=()=>parcel()&&!quoting()&&goods()<FREE_SHIP?SHIP_FEE:0;
+const total=()=>goods()+fee();
+const useMap=()=>(SHIP_LIVE||location.hostname==='localhost')&&!!SHIP_API&&parcel()&&!abroad();   /* 7-11、全家用綠界門市地圖 */
+let mapFail=false;
+const expired=x=>x.type==='candle'&&!x.rush&&x.date<Date.now();
+/* 刷卡後台的品項代號：r 文字、o 一對一、c 代燒、x 占卜＋代燒、s 官網訂單 */
+function service(){
+  const l=items();
+  if(parcel())return PAY_HAS_SITE?'s':'';
+  if(l.every(x=>x.type==='candle'))return 'c';
+  if(l.length===1)return l[0].type==='text'?'r':'o';
+  return 'x';
+}
+const pay=()=>SHOP.get().pay||{};
+const orderNo=()=>pay().no&&pay().amt===total()?pay().no:'';
+const manual=()=>!service()||!!pay().manual;
+const setPay=p=>{const d=SHOP.get();d.pay=p;SHOP.set(d)};
+const v=i=>$(i).value.trim();
+
+function render(){
+  const l=items();
+  $('empty').hidden=!!l.length;$('cols').hidden=!l.length;if(!l.length)return;
+  $('list').innerHTML=l.map(x=>`<div class="it"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經過了，請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre></details></div>`).join('');
+  $('rows').innerHTML=l.map(x=>`<dt>${esc(x.title)}</dt><dd>${nt(x.price)}</dd>`).join('')+(quoting()?'<dt>貔貅</dt><dd>另外報價</dd>':'')+(off()?`<dt>滿額折扣（滿 ${nt(tier().min)}）</dt><dd style="color:var(--gd)">−${nt(off())}</dd>`:'');
+  if(parcel())$('rows').innerHTML+=`<dt>運費</dt><dd>${abroad()?'另外報價':pixiu()?'看最後總金額':fee()?nt(fee()):'免運'}</dd>`;
+  $('ship').hidden=!parcel();$('shipTip').hidden=!parcel()||abroad()||goods()>=FREE_SHIP;$('shipTip').textContent=`再買 ${nt(FREE_SHIP-goods())} 就免運。`;
+  document.querySelectorAll('#shipTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===way()));
+  $('recTip').textContent=abroad()?'':'要跟證件上的名字一樣，取貨時會核對。';
+  $('storeT').textContent=abroad()?'國家和地址':'取貨門市';
+  $('storeTip').innerHTML=abroad()?'小都會先算好運費再跟你說。':`填門市名稱或店號。<a href="${MAPS[way()]}" target="_blank" rel="noopener">查 ${way()} 門市</a>`;
+  $('pick').hidden=!useMap();$('store').parentNode.hidden=useMap()&&!mapFail;$('mapErr').hidden=!mapFail;
+  $('picked').textContent=ship().storeId?ship().store:'';if(!busy)$('mapGo').textContent=ship().storeId?'換一間門市':'選擇門市';
+  $('quoteT').textContent=(pixiu()?'你有加購貔貅，小都會傳幾款給你挑。':'')+(abroad()?'海外寄送的運費要另外算。':'')+'先把訂單送出，確認總金額後再付款。'+(has('candle')?'訂單裡有代燒，要在吉日前一天 23:00 前完成付款；怕來不及的話，請把代燒分開下單。':'');
+  const nx=TIERS.find(t=>base()<t.min),some=l.some(isRead)||has('candle');$('tip').hidden=!some||(combo()&&!nx);
+  $('tip').innerHTML=!combo()?`占卜和蠟燭代燒一起訂，${TIERS.map(t=>`滿 ${nt(t.min)} 折 ${t.off}`).join('、')}。`:nx?`占卜和代燒再加 ${nt(nx.min-base())}，就折 ${nt(nx.off)}。`:'';
+  document.querySelectorAll('.amt').forEach(e=>e.textContent=nt(total()));
+  const q=quoting(),card=method==='card',onlyC=l.every(x=>x.type==='crystal');
+  $('quote').hidden=!q;$('pay').hidden=$('inv').hidden=$('ckRow').hidden=q;$('cal').hidden=q||!has('oneon1');
+  $('mBank').setAttribute('aria-pressed',!card);$('mCard').setAttribute('aria-pressed',card);
+  $('bankBox').hidden=card;$('cardBox').hidden=!card;$('fBank').hidden=card||q;$('fPayer').hidden=!card||q||!manual();
+  $('form').href=onlyC?FORM_CRYSTAL:FORM;$('calGo').href=CAL;
+  const link=has('crystal')?CARD_LINK_CRYSTAL:CARD_LINK;$('cardGo').href=$('cardAltGo').href=link;$('cardAlt').hidden=!service();
+  if(!busy)$('cardHint').textContent=!service()?`會打開綠界付款頁，請自己輸入金額 ${nt(total())}。付款完成後，再回到這一頁。`:orderNo()?'付款頁已經打開過，金額也帶好了。付款完成後，繼續下面的步驟。':pay().no?'購物車的金額改過了，請重新按一次付款。如果剛才已經付過款，先不要再付，直接 LINE 問小都。':'會打開綠界付款頁，金額已經帶好。付款完成後，再回到這一頁。';
+  check();
+}
+function reason(){
+  const q=quoting();
+  if(items().some(expired))return '有吉日已經過了，請重新選日期';
+  if(!v('name'))return '請填寫姓名或綽號';
+  if(!v('ig'))return '請填寫 IG 帳號';
+  if(parcel()){
+    if(!v('rec'))return '請填寫收件人姓名';
+    if(!(abroad()?/^[+\d][\d\s-]{6,}$/:/^09\d{8}$/).test(v('tel')))return abroad()?'請填寫收件人電話':'請填寫手機（09 開頭，10 碼）';
+    if(useMap()){const n=v('rec'),w=[...n].reduce((s,c)=>s+(c.charCodeAt(0)>255?2:1),0);if(w<4||w>10||!/^[\p{L} ]+$/u.test(n))return '收件人請填 2～5 個中文字，或 4～10 個英文字母'}
+    if(useMap()&&!mapFail){if(!ship().storeId)return '請選擇取貨門市'}
+    else if(!v('store'))return abroad()?'請填寫國家和地址':'請填寫取貨門市';
+  }
+  if(q)return '';
+  if(method==='card'){if(manual()){if(!v('payer'))return '請填寫刷卡付款人姓名'}else if(!orderNo())return '請先按「前往信用卡付款」'}
+  else{if(!v('bank'))return '請填寫匯款銀行';if(!/^\d{5}$/.test(v('last5')))return '請填寫匯款帳號後五碼'}
+  if(!$('chk').checked)return '請勾選「我已完成付款」';
+  return '';
+}
+function check(){if(busy)return;const r=reason();$('send').disabled=!!r;$('send').textContent=r||'送出給小都'}
+function head(){
+  const l=items(),q=quoting();
+  let m=`🛒 官網訂單 ${ref}\n━━━━━━━━━━━\n姓名：${v('name')}\nIG 帳號：${v('ig')}\n\n`+l.map((x,i)=>`${i+1}. ${x.title}　${nt(x.price)}${x.quote?'＋貔貅另計':''}${parcel()&&l.length>1?needShip(x)?'（📦要寄）':'（不用寄）':''}`).join('\n')+(off()?`\n滿額折扣：滿 ${nt(tier().min)}，−${nt(off())}`:'')+(parcel()&&!q?`\n運費：${fee()?nt(fee()):'免運'}`:'')+`\n總計：${nt(total())}${pixiu()?'＋貔貅另計':''}${q&&parcel()?abroad()?'＋海外運費另計':'（運費看最後總金額）':''}\n━━━━━━━━━━━\n`;
+  if(parcel())m+=`📦 寄送：${abroad()?'海外':way()+' 取貨'}\n收件人：${v('rec')}\n電話：${v('tel')}\n${abroad()?'國家和地址':'取貨門市'}：${useMap()&&ship().storeId?ship().store:v('store')}\n${useMap()?booked?'寄件表：已經寫進去了\n':'⚠️ 寄件表：沒有寫進去，要自己開寄件單\n':''}━━━━━━━━━━━\n`;
+  if(q)m+=`付款：還沒付款，等小都${pixiu()?'傳貔貅款式、':''}${abroad()?'報海外運費、':''}確認總金額${has('candle')?'\n⚠️ 有代燒，要在吉日前一天 23:00 前收到款項':''}`;
+  else if(method==='card')m+=`付款方式：信用卡（綠界）\n${manual()?'付款人姓名：'+v('payer'):'訂單編號：'+orderNo()}\n付款金額：${nt(total())}\n發票表單：已填寫`;
+  else m+=`付款方式：銀行匯款\n匯款銀行：${v('bank')}\n帳號後五碼：${v('last5')}\n匯款金額：${nt(total())}\n發票表單：已填寫`;
+  if(!q&&has('oneon1'))m+=`\n一對一時段：${v('slot')||'（還沒填，請看 Google 行事曆）'}`;
+  return m;
+}
+/* LINE 一則有字數上限，所以分成「訂單總覽」加「每一項的內容」 */
+function parts(){
+  const l=items(),out=[];
+  l.forEach((x,i)=>{const t=`📄 ${ref}｜第 ${i+1} 項，共 ${l.length} 項\n${x.msg}`;for(let k=0;k<t.length;k+=4000)out.push(t.slice(k,k+4000))});
+  const h=head();
+  return out.length===1&&h.length+out[0].length<4000?[h+'\n\n'+out[0]]:[h,...out];
+}
+const shipApi=async o=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);try{const j=await(await fetch(SHIP_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();return j&&j.ok?j:null}catch(e){return null}finally{clearTimeout(t)}};
+/* 訂單寫進寄件表；沒寫成功不擋客人，會在 LINE 訊息裡提醒小都 */
+let booked=false;
+async function book(){
+  if(!useMap()||!ship().storeId)return;
+  const l=items().filter(needShip);
+  booked=!!await shipApi({action:'order',ref,name:v('rec'),tel:v('tel'),way:way(),storeId:ship().storeId,store:ship().store,items:l.map(x=>x.title).join('、'),amount:l.reduce((s,x)=>s+x.price,0),unpaid:quoting()});
+}
+async function notify(msg){
+  try{const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'官網訂單',msg})});let j=null;try{j=await r.json()}catch(e){}return j?j.ok===true:r.ok}catch(e){return false}
+}
+$('send').onclick=async()=>{
+  if(busy||reason())return;
+  if(!ref){const n=new Date(),p=x=>String(x).padStart(2,'0');ref='W'+p(n.getMonth()+1)+p(n.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+  busy=true;$('send').disabled=true;$('send').textContent='送出中…';$('cols').inert=true;
+  if(!sent)await book();
+  const ps=parts();let ok=true;
+  while(sent<ps.length&&(ok=await notify(ps[sent])))sent++;   /* 中途失敗再按一次，只補還沒送的 */
+  busy=false;$('cols').inert=false;
+  if(ok){SHOP.clear();$('cols').hidden=true;$('done').hidden=false;$('doneNo').textContent='訂單編號 '+ref;scrollTo(0,0);return}
+  $('fb').hidden=false;$('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(LINE_OA)+'/?'+encodeURIComponent(all());
+  check();$('send').textContent='再試一次送出';
+};
+const all=()=>parts().join('\n\n');
+const copy=async(t,b,o)=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='已複製';setTimeout(()=>b.textContent=o,1800)};
+$('copy').onclick=e=>copy(all(),e.currentTarget,'複製訂單內容');
+$('line').onclick=()=>{try{navigator.clipboard.writeText(all())}catch(e){}};
+$('cpAcc').onclick=e=>copy('204035013142',e.currentTarget,'複製帳號');
+$('list').onclick=e=>{const b=e.target.closest('.del');if(b){SHOP.remove(b.dataset.id);sent=0;render()}};
+$('mBank').onclick=()=>{method='bank';render()};$('mCard').onclick=()=>{method='card';render()};
+$('cardAltGo').onclick=()=>{setPay({manual:true});render()};
+$('cardGo').onclick=async e=>{
+  const s=service();if(!s)return;            /* 含水晶：直接開付款連結 */
+  e.preventDefault();if(busy)return;
+  const amt=total(),w=window.open('','ecpay_site');  /* 要在點擊當下開，不然會被瀏覽器擋 */
+  if(w)try{w.document.body.textContent='正在前往綠界付款頁，請稍候…'}catch(x){}
+  busy=true;$('cardGo').classList.add('off');$('cardGo').textContent='正在產生付款頁…';
+  let d=null;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+  try{const ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').split(/[/?]/)[0].replace(/^@/,'');
+    d=await(await fetch(PAY_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({service:s,amount:amt,contact:ig}),signal:ac.signal})).json()}catch(x){}
+  clearTimeout(t);busy=false;$('cardGo').classList.remove('off');$('cardGo').textContent='前往信用卡付款';
+  if(!w||!d||!d.ok||!/^https:\/\/payment(-stage)?\.ecpay\.com\.tw\//.test(d.url)){if(w)w.close();render();$('cardHint').textContent='付款頁沒有順利打開，請再按一次，或改用下面的付款連結。';return}
+  const f=document.createElement('form');f.method='POST';f.action=d.url;f.target='ecpay_site';f.hidden=true;
+  for(const k in d.params){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.params[k];f.appendChild(i)}
+  document.body.appendChild(f);f.submit();f.remove();
+  setPay({no:d.tradeNo,amt});render();
+};
+$('shipTabs').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.w===way())return;const d=SHOP.get();d.ship={...d.ship,way:b.dataset.w,store:'',storeId:''};mapFail=false;$('store').value='';SHOP.set(d);sent=0;render()};
+$('mapGo').onclick=async()=>{
+  if(busy)return;busy=true;$('mapGo').disabled=true;$('mapGo').textContent='正在打開門市地圖…';
+  const d=await shipApi({action:'map',way:way(),local:location.hostname==='localhost'});
+  busy=false;$('mapGo').disabled=false;
+  if(!d||!/^https:\/\/logistics(-stage)?\.ecpay\.com\.tw\//.test(d.url)){mapFail=true;render();return}
+  const f=document.createElement('form');f.method='POST';f.action=d.url;f.hidden=true;   /* 同一頁打開，iPhone 開新分頁會變空白 */
+  for(const k in d.params){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=d.params[k];f.appendChild(i)}
+  document.body.appendChild(f);f.submit();
+};
+/* 從門市地圖選好回來：#store=[超商,店號,店名,地址] */
+if(location.hash.startsWith('#store=')){
+  try{const [w,id,n,a]=JSON.parse(decodeURIComponent(location.hash.slice(7)));
+    if(MAPS[w]&&/^\d{4,6}$/.test(id)){const d=SHOP.get();d.ship={...d.ship,way:w,storeId:id,store:`${String(n).slice(0,20)}（${id}）${String(a).slice(0,60)}`};SHOP.set(d);setTimeout(()=>$('ship').scrollIntoView({block:'center'}),300)}
+  }catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);
+}
+['rec','tel','store'].forEach(i=>{$(i).value=ship()[i]||'';$(i).oninput=()=>{const d=SHOP.get();d.ship={...d.ship,[i]:v(i),...(i==='store'?{storeId:''}:{})};SHOP.set(d);check()}});
+const who=SHOP.get().who;$('name').value=who.name||'';$('ig').value=who.ig||'';
+['name','ig','bank','last5','payer','slot'].forEach(i=>$(i).oninput=()=>{if(i==='last5')$(i).value=$(i).value.replace(/\D/g,'');if(i==='name'||i==='ig'){const d=SHOP.get();d.who[i]=v(i);SHOP.set(d)}check()});
+$('chk').onchange=check;
+if(pay().no||pay().manual)method='card';
+render();addEventListener('storage',render);
+}
+</script>
+</body>
+</html>
