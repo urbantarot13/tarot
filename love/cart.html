@@ -110,7 +110,7 @@ const SHIP_FEE=69,FREE_SHIP=3000;
 /* 綠界物流後台的網址（後台/物流後台/安裝步驟.md）；留空就維持讓客人自己填門市 */
 const SHIP_API='https://script.google.com/macros/s/AKfycbwyshc2juhe7WzS8dH-QUoxPeJLr-sdREE0ZAgOIeNp2inKDKHBt4Rm7XyL80ZPskVk6A/exec';
 /* 物流後台切成正式（SITE_URL、LOG_MODE=live 都填好）後改成 true；false＝正式網站先讓客人自己填門市，只有本機預覽用測試地圖 */
-const SHIP_LIVE=false;
+const SHIP_LIVE=true;
 const MAPS={'7-11':'https://emap.pcsc.com.tw/','全家':'https://www.family.com.tw/Marketing/zh/Map'};
 const CAL='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3FuQI8eIqg0vE5nfOneMWJ7dKcPAXguU4uIvCQVI6sF3K9XZL2uIqBlKLot5E8Ms-3pE9uqyoZ?gv=true';
 
@@ -192,7 +192,7 @@ function check(){if(busy)return;const r=reason();$('send').disabled=!!r;$('send'
 function head(){
   const l=items(),q=quoting();
   let m=`🛒 官網訂單 ${ref}\n━━━━━━━━━━━\n姓名：${v('name')}\nIG 帳號：${v('ig')}\n\n`+l.map((x,i)=>`${i+1}. ${x.title}　${nt(x.price)}${x.quote?'＋貔貅另計':''}${parcel()&&l.length>1?needShip(x)?'（📦要寄）':'（不用寄）':''}`).join('\n')+(off()?`\n滿額折扣：滿 ${nt(tier().min)}，−${nt(off())}`:'')+(parcel()&&!q?`\n運費：${fee()?nt(fee()):'免運'}`:'')+`\n總計：${nt(total())}${pixiu()?'＋貔貅另計':''}${q&&parcel()?abroad()?'＋海外運費另計':'（運費看最後總金額）':''}\n━━━━━━━━━━━\n`;
-  if(parcel())m+=`📦 寄送：${abroad()?'海外':way()+' 取貨'}\n收件人：${v('rec')}\n電話：${v('tel')}\n${abroad()?'國家和地址':'取貨門市'}：${useMap()&&ship().storeId?ship().store:v('store')}\n${useMap()?booked?'寄件表：已經寫進去了\n':'⚠️ 寄件表：沒有寫進去，要自己開寄件單\n':''}━━━━━━━━━━━\n`;
+  if(parcel())m+=`📦 寄送：${abroad()?'海外':way()+' 取貨'}\n收件人：${v('rec')}\n電話：${v('tel')}\n${abroad()?'國家和地址':'取貨門市'}：${useMap()&&ship().storeId?ship().store:v('store')}\n${useMap()?!booked?'⚠️ 寄件單：沒有確認到，請看寄件表\n':booked.no?`📮 寄件編號：${booked.no}${booked.test?'（測試，不能寄）':''}\n`:`寄件單：還沒建立，請到寄件表按「建立寄件單」${booked.error?'（'+booked.error+'）':''}\n`:''}━━━━━━━━━━━\n`;
   if(q)m+=`付款：還沒付款，等小都${pixiu()?'傳貔貅款式、':''}${abroad()?'報海外運費、':''}確認總金額${has('candle')?'\n⚠️ 有代燒，要在吉日前一天 23:00 前收到款項':''}`;
   else if(method==='card')m+=`付款方式：信用卡（綠界）\n${manual()?'付款人姓名：'+v('payer'):'訂單編號：'+orderNo()}\n付款金額：${nt(total())}\n發票表單：已填寫`;
   else m+=`付款方式：銀行匯款\n匯款銀行：${v('bank')}\n帳號後五碼：${v('last5')}\n匯款金額：${nt(total())}\n發票表單：已填寫`;
@@ -206,13 +206,13 @@ function parts(){
   const h=head();
   return out.length===1&&h.length+out[0].length<4000?[h+'\n\n'+out[0]]:[h,...out];
 }
-const shipApi=async o=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);try{const j=await(await fetch(SHIP_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();return j&&j.ok?j:null}catch(e){return null}finally{clearTimeout(t)}};
+const shipApi=async(o,ms=20000)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const j=await(await fetch(SHIP_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();return j&&j.ok?j:null}catch(e){return null}finally{clearTimeout(t)}};
 /* 訂單寫進寄件表；沒寫成功不擋客人，會在 LINE 訊息裡提醒小都 */
-let booked=false;
+let booked=null;
 async function book(){
   if(!useMap()||!ship().storeId)return;
   const l=items().filter(needShip);
-  booked=!!await shipApi({action:'order',ref,name:v('rec'),tel:v('tel'),way:way(),storeId:ship().storeId,store:ship().store,items:l.map(x=>x.title).join('、'),amount:l.reduce((s,x)=>s+x.price,0),unpaid:quoting()});
+  booked=await shipApi({action:'order',ref,name:v('rec'),tel:v('tel'),way:way(),storeId:ship().storeId,store:ship().store,items:l.map(x=>x.title).join('、'),amount:l.reduce((s,x)=>s+x.price,0),unpaid:quoting()},35000);
 }
 async function notify(msg){
   try{const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'官網訂單',msg})});let j=null;try{j=await r.json()}catch(e){}return j?j.ok===true:r.ok}catch(e){return false}
