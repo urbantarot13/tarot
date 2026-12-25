@@ -30,7 +30,7 @@
 
   /* ── 優惠規則：要改門檻、折多少，只改這裡，滑出來的購物車和結帳頁會一起變 ──
      TIERS：占卜、代燒、水晶，至少兩種一起訂才折（加急費、貔貅、魔法商品不算進門檻）；FREE_SHIP：看折扣後的整筆訂單金額 */
-  const TIERS = [{ min: 3000, off: 150 }, { min: 5000, off: 400 }, { min: 8000, off: 800 }], RUSH = 500, FREE_SHIP = 3000;
+  const TIERS = [{ min: 2999, off: 150 }, { min: 5000, off: 400 }, { min: 8000, off: 800 }], RUSH = 500, FREE_SHIP = 2999;
   const isRead = x => x.type === 'text' || x.type === 'oneon1', needShip = x => x.type === 'crystal' || x.type === 'goods';
   const deal = l => {
     const base = l.reduce((s, x) => s + (isRead(x) ? x.price : x.type === 'candle' ? x.price - (x.rush ? RUSH : 0) : x.type === 'crystal' ? x.price : 0), 0);
