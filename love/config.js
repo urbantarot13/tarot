@@ -4,7 +4,7 @@ const API_URL = '';
 const MENU = [
   { en: 'TAROT', zh: '大眾占卜', url: '#readings' },
   { en: 'READING', zh: '線上占卜', url: '#price' },
-  { en: 'CANDLE', zh: '魔法蠟燭', url: '#candle' },
+  { en: 'CANDLE', zh: '蠟燭代燒', url: '#candle' },
   { en: 'SHOP', zh: '魔法商品', url: '#goods' },
   { en: 'CRYSTAL', zh: '靈數水晶', url: '#crystal' },
   { en: 'REVIEWS', zh: '客人回饋', url: '#feedback' },
