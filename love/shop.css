@@ -1,6 +1,7 @@
 /* 官網共用：頁首、購物車圖示、右邊滑出來的購物車 */
 .xcart{position:relative;display:grid;place-items:center;width:44px;height:44px;color:#454145;flex:none}
-.xcart:hover{color:#4f7468}
+.xcart:hover,.xmem:hover{color:#4f7468}
+.xmem{display:grid;place-items:center;width:44px;height:44px;color:#454145;flex:none}.xmemr{display:none!important}
 .xcart b{position:absolute;right:0;top:2px;min-width:19px;height:19px;border-radius:10px;background:#e1bd83;color:#454145;font:500 12px/19px "Noto Sans TC",sans-serif;text-align:center;padding:0 5px;letter-spacing:0}
 .xcart b[hidden]{display:none}
 #xh{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 #e6e3dd;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#454145}
@@ -53,7 +54,7 @@
 @media(max-width:860px){
  .xcur>button{width:44px;padding:0;justify-content:center}.xcur>button span{display:none}.xl{right:-44px}
  #xh .xbar{height:64px;grid-template-columns:88px 1fr 88px;padding:0 12px}#xh .xlogo{gap:8px;justify-self:center}#xh .xlogo img{width:40px;height:40px}#xh .xlogo i{font-size:20px}#xh .xlogo span{font-size:12px;letter-spacing:.14em}
- #xbg{display:block}
+ #xbg{display:block}.xmem{display:none}.xmemr{display:flex!important}
  #xnav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:6px 22px 20px;border-top:1px solid #e6e3dd;box-shadow:0 20px 30px -20px #0005;font-size:16px}
  #xh.open #xnav{display:block}#xnav a{min-height:54px;border-bottom:1px solid #e6e3dd}
 }

@@ -28,6 +28,11 @@
   const ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12.5H6L5 8z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>';
   const cartLink = () => `<a class="xcart" href="cart.html">${ICON}<b hidden></b></a>`;
 
+  /* 會員圖示：電腦版在購物車左邊，手機版放在選單最下面 */
+  const signed = () => { try { return !!JSON.parse(localStorage.getItem('xd_member_v1')).token; } catch (e) { return false; } };
+  const memLink = () => `<a class="xmem" href="member.html" aria-label="${signed() ? '會員' : '會員登入'}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 20.5c.8-4 4-6 8-6s7.200 2 8 6"/></svg></a>`;
+  const memRow = () => `<a class="xmemr" href="member.html"><span class="e">MEMBER</span><span class="z">${signed() ? '會員' : '會員登入'}</span></a>`;
+
   /* ── 優惠規則：要改門檻、折多少，只改這裡，滑出來的購物車和結帳頁會一起變 ──
      TIERS：占卜、代燒、水晶，至少兩種一起訂才折（加急費、貔貅、魔法商品不算進門檻）；FREE_SHIP：看折扣後的整筆訂單金額 */
   const TIERS = [{ min: 2999, off: 150 }, { min: 5000, off: 400 }, { min: 8000, off: 800 }], RUSH = 500, FREE_SHIP = 2999;
@@ -145,7 +150,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.xcur>button').forEach(b => b.setAttribute('aria-expanded', false)); });
 
   window.SHOP = {
-    esc, nt, pic, deal, TIERS, FREE_SHIP, get: read, set: write,
+    esc, nt, pic, deal, memRow, TIERS, FREE_SHIP, get: read, set: write,
     add(it) {
       const d = read();
       /* 同一份占卜、代燒內容已經在購物車，就不重複加 */
@@ -185,15 +190,15 @@
     const url = u => u.startsWith('#') ? 'index.html' + u : u;
     const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
     h.innerHTML = `<div class="xbar"><button type="button" id="xbg" aria-label="開啟選單" aria-expanded="false" aria-controls="xnav"><svg width="24" height="18" stroke="currentColor" stroke-width="1.6"><path d="M0 2h24M0 9h24M0 16h24"/></svg></button>
-      <a class="xlogo" href="index.html"><img src="img/logo.webp" width="240" height="240" alt=""><div><i>Urban Legend</i><span>小都塔羅占卜</span></div></a><div class="xr">${curBtn()}${cartLink()}</div></div>
+      <a class="xlogo" href="index.html"><img src="img/logo.webp" width="240" height="240" alt=""><div><i>Urban Legend</i><span>小都塔羅占卜</span></div></a><div class="xr">${curBtn()}${memLink()}${cartLink()}</div></div>
       <nav id="xnav" aria-label="主選單">${menu.filter(m => !m.under).map(m => {
         return `<a href="${esc(url(m.url))}"${ext(m.url)}>${m.en ? `<span class="e">${esc(m.en)}</span>` : ''}<span class="z">${esc(m.zh)}</span></a>`;
-      }).join('')}</nav>`;
+      }).join('')}${memRow()}</nav>`;
     const b = document.getElementById('xbg');
     b.onclick = () => b.setAttribute('aria-expanded', h.classList.toggle('open'));
   }
   const slot = document.getElementById('cartSlot');
-  if (slot) slot.innerHTML = curBtn() + cartLink();
+  if (slot) slot.innerHTML = curBtn() + memLink() + cartLink();
   paint();
   if (cur !== 'TWD') setCur(cur);
   document.addEventListener('DOMContentLoaded', () => { let w; new MutationObserver(() => { if (cur === 'TWD') return; clearTimeout(w); w = setTimeout(conv, 30); }).observe(document.body, { childList: true, subtree: true, characterData: true }); conv(); });

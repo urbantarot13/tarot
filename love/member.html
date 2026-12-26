@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>會員｜小都塔羅占卜</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="shop.css?v=2">
+<style>
+:root{color-scheme:light;--ink:#454145;--ink2:#5e5a5e;--line:#e6e3dd;--g:#587c70;--gd:#4f7468;--soft:#f1f5f3;--red:#a33f36}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:#fff;color:var(--ink);font:15px/1.85 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}a{color:inherit}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+main{max-width:1060px;margin:auto;padding:clamp(30px,5vw,60px) 18px 90px;min-height:60vh}
+h1{font-size:24px;font-weight:500;letter-spacing:.12em;color:var(--gd)}
+h2{font-size:17px;font-weight:500;letter-spacing:.08em;color:var(--gd);margin-bottom:14px}
+.log{max-width:400px;margin:auto}.log h1{margin-bottom:8px}.log>p{color:var(--ink2);margin-bottom:26px}
+label{display:block;margin-bottom:14px;font-weight:500}label small{display:block;font-weight:400;color:var(--ink2);font-size:13px;line-height:1.6}
+input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radius:0;background:#fff;padding:0 12px;font-size:16px;margin-top:6px}
+#cd{letter-spacing:.4em;font-size:20px}
+.btn{display:grid;place-items:center;width:100%;min-height:52px;padding:8px 16px;text-align:center;border:1px solid var(--g);background:var(--g);color:#fff;font-weight:500;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.btn.o{background:#fff;color:var(--gd)}.btn.l{background:#06823b;border-color:#06823b}.btn[disabled]{background:#e9ecea;border-color:#e9ecea;color:#5e5a5e;cursor:default}
+.or{display:flex;align-items:center;gap:14px;color:var(--ink2);font-size:14px;margin:24px 0 18px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.tx{background:none;border:0;padding:0;min-height:44px;color:var(--gd);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.msg{padding:12px 16px;background:#fbeeeb;color:#8c2f21;margin-bottom:20px}.ok{background:var(--soft);color:var(--gd)}
+.n{color:var(--ink2);font-size:14px}details.n{margin-top:26px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;min-height:44px;line-height:44px;color:var(--gd)}details p+p{margin-top:8px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(34px,5vw,60px);align-items:start}
+.od{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 18px}.od:first-child{border-top:0;padding-top:0}
+.od h3{font-size:16px;font-weight:500;line-height:1.6}.od b{font-weight:500;color:var(--gd);white-space:nowrap}.od p{grid-column:1/-1;color:var(--ink2);font-size:14px;line-height:1.7}.od .s{color:var(--gd);font-weight:500}
+.em{padding:34px 20px;background:var(--soft);text-align:center}.em .btn{max-width:240px;margin:16px auto 0}
+.pf{background:var(--soft);padding:24px}.pf .n{margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header id="xh"></header>
+<script src="config.js?v=3"></script>
+<script src="shop.js?v=7"></script>
+<script src="member.js"></script>
+<main>
+  <div id="wait" class="log" role="status"><p>登入中，請稍候…</p></div>
+  <div id="login" class="log" hidden>
+    <h1>會員登入</h1><p>第一次登入就會加入會員。登入後可以看自己的訂單，下次結帳也不用重填資料。</p>
+    <div class="msg" id="lm" role="alert" hidden></div>
+    <div id="s1"><button type="button" class="btn l" id="goLine">用 LINE 登入</button><div class="or" id="or">沒有 LINE</div>
+      <form id="fm"><label>Email<input id="em" type="email" autocomplete="email" autocapitalize="off" required></label><button class="btn o" id="sm">寄驗證碼給我</button></form></div>
+    <form id="fc" hidden><label>信裡的 6 位數驗證碼<small id="to"></small><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="btn" id="sc">登入</button><button type="button" class="tx" id="bk">換一個 Email，或重新寄一次</button></form>
+    <details class="n"><summary>我們會記錄哪些資料</summary><p>小都塔羅有限公司會記錄你的 LINE 名稱與識別碼或 Email，以及你下單時填的姓名、IG、電話、取貨門市和訂單。</p><p>這些資料只用來確認身分、處理訂單和跟你聯絡，會員存續期間保存在 Google 試算表。寄送和刷卡需要的資料會交給綠界。</p><p>不加入會員也可以下單。想查詢、修改或刪除資料，<a href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener">LINE 跟小都說</a>就可以。</p></details>
+  </div>
+  <div id="acc" hidden>
+    <div class="hd"><h1 id="hi"></h1><button type="button" class="tx" id="out">登出</button></div>
+    <div class="msg" id="am" role="alert" hidden></div>
+    <div class="cols"><section><h2>我的訂單</h2><div id="ol"></div></section>
+      <form class="pf" id="pf"><h2>我的資料</h2><label>姓名或綽號<input id="pn" autocomplete="name" required maxlength="60"></label><label>IG 帳號<input id="pi" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="例：xiaomei123"></label><label>手機<small>寄送商品時才會用到，可以先不填。</small><input id="pt" type="tel" autocomplete="tel" maxlength="30"></label><button class="btn" id="ps">儲存</button><p class="n" id="st"></p><p class="n" id="lw"></p></form></div>
+  </div>
+</main>
+<footer class="xfoot"><img src="img/logo.webp" width="240" height="240" alt=""><p>小都塔羅占卜</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),{esc,nt}=SHOP,M=MEMBER,q=new URLSearchParams(location.search);
+let from=q.get('from')==='cart'?'cart':'';
+if(q.has('code')||q.has('error'))history.replaceState(null,'',location.pathname);   /* 網址上的登入碼用完就拿掉 */
+const only=i=>['wait','login','acc'].forEach(k=>$(k).hidden=k!==i);
+const say=(i,t,ok)=>{$(i).textContent=t||'';$(i).hidden=!t;$(i).classList.toggle('ok',!!ok)};
+const work=async(b,t,f)=>{const o=b.textContent;b.disabled=true;b.textContent=t;try{return await f()}finally{b.disabled=false;b.textContent=o}};
+const step=c=>{$('s1').hidden=c;$('fc').hidden=!c};
+const login=t=>{only('login');step(false);$('goLine').hidden=$('or').hidden=!M.canLine();say('lm',t)};
+/* 登入完成：從購物車來的就回購物車 */
+const enter=(j,f)=>{if(f==='cart'){location.replace('cart.html');return}show(j.me);if(j.isNew)say('am','歡迎加入會員。',1);orders()};
+const ST={'待收款':'等小都確認款項','已收款':'已收到款項，準備中','已完成':'已完成','取消':'已取消'};
+function show(me){
+  only('acc');$('hi').textContent=me.name?me.name+'，你好':'你好';
+  $('pn').value=me.name;$('pi').value=me.ig;$('pt').value=me.tel;
+  $('st').textContent=me.ship?`上次的取貨門市：${me.ship.way} ${me.ship.store}。結帳時會先帶入，也可以換。`:'';
+  $('lw').textContent=me.way==='LINE'?'你是用 LINE 登入。':'登入的 Email：'+me.email;
+}
+async function orders(){
+  $('ol').innerHTML='<p class="n" role="status">讀取訂單中…</p>';
+  try{
+    const j=await M.api({action:'me',token:M.get().token});if(!$('pf').contains(document.activeElement))show(j.me);
+    $('ol').innerHTML=j.orders.length?j.orders.map(o=>`<article class="od"><h3>${esc(o.title)}</h3><b>${o.quote&&o.status==='待收款'?'等報價':nt(o.total)}</b><p class="s">${esc(o.quote&&o.status==='待收款'?'等小都確認總金額':ST[o.status]||o.status)}</p><p>${esc(o.at.slice(0,10).replace(/-/g,'.'))}　訂單編號 ${esc(o.ref)}${o.shipNo?'<br>寄件編號 '+esc(o.shipNo):''}</p></article>`).join(''):'<div class="em"><p>還沒有會員訂單。<br>登入前下的訂單不會出現在這裡。</p><a class="btn" href="index.html#price">看服務項目</a></div>';
+  }catch(e){if(e.login)return login(e.message);$('ol').innerHTML=`<p class="n">${esc(e.message)}</p><button type="button" class="tx" id="again">重新讀取</button>`;$('again').onclick=orders}
+}
+$('goLine').onclick=()=>{try{M.line(from)}catch(e){say('lm','這個瀏覽器不能儲存登入資料，請改用一般模式，或換一個瀏覽器。')}};
+let mail='';
+$('fm').onsubmit=e=>{e.preventDefault();say('lm');work($('sm'),'寄送中…',async()=>{try{await M.api({action:'mail',email:$('em').value});mail=$('em').value.trim();$('to').textContent=`已寄到 ${mail}，10 分鐘內有效。沒看到的話，請找一下垃圾信件。`;$('cd').value='';step(true);$('cd').focus()}catch(x){say('lm',x.message)}})};
+$('fc').onsubmit=e=>{e.preventDefault();say('lm');work($('sc'),'登入中…',async()=>{try{enter(await M.api({action:'code',email:mail,code:$('cd').value}),from)}catch(x){say('lm',x.message);$('cd').select()}})};
+$('bk').onclick=()=>{say('lm');step(false);$('em').focus()};
+$('pf').onsubmit=e=>{e.preventDefault();say('am');work($('ps'),'儲存中…',async()=>{try{const j=await M.api({action:'profile',token:M.get()?.token,name:$('pn').value,ig:$('pi').value,tel:$('pt').value});show(j.me);say('am','資料已經儲存。',1)}catch(x){if(x.login)return login(x.message);say('am',x.message)}$('am').scrollIntoView({block:'center'})})};
+$('out').onclick=()=>{M.clear();from='';login();say('lm','已經登出。',1)};
+(async()=>{
+  if(q.has('code')||q.has('error')){only('wait');try{const j=await M.lineBack(q);return enter(j,j.from)}catch(e){if(!M.get())return login(e.message);show(M.get().me);say('am',e.message);return orders()}}
+  if(M.get()){show(M.get().me);return orders()}
+  login();
+})();
+}
+</script>
+</body>
+</html>

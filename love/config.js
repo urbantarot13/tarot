@@ -2,6 +2,8 @@
 const API_URL = '';
 /* 訂單後台「收訂單用」的網址（後台/訂單後台，部署後以 /exec 結尾）。空白＝訂單只傳 LINE，不存後台 */
 const ORDER_API = 'https://script.google.com/macros/s/AKfycbwtHNr2xWGe9vDeF72fuQECXdXmeFkvQAjHYluRTD9GMub6vRpLPsp17ZmASaWQDD34/exec';
+/* LINE 登入的頻道編號（LINE Developers 的 Channel ID，不是密鑰）。空白＝會員只能用 Email 登入 */
+const LINE_LOGIN_ID = '2004808771';
 /* 後台連不到時的備用選單；平常以試算表「選單」分頁為準 */
 const MENU = [
   { en: 'TAROT', zh: '大眾占卜', url: '#readings' },

@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="shop.css?v=2">
 <style>
 :root{color-scheme:light;--ink:#454145;--ink2:#5e5a5e;--line:#e6e3dd;--g:#587c70;--gd:#4f7468;--soft:#f1f5f3;--gold:#e1bd83;--red:#a33f36}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -52,17 +52,18 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
 </head>
 <body>
 <header id="xh"></header>
-<script src="config.js?v=2"></script>
-<script src="shop.js?v=6"></script>
+<script src="config.js?v=3"></script>
+<script src="shop.js?v=7"></script>
+<script src="member.js"></script>
 <script src="goods.js"></script>
 <main>
   <h1>購物車</h1>
   <div id="empty" class="mid" hidden><p>購物車還是空的。</p><a class="btn" href="index.html#price">看服務項目</a></div>
-  <div id="done" class="mid" hidden><h2>已經送出給小都</h2><p>小都對帳後會用 IG 私訊聯絡你，請留意訊息。</p><p class="n" id="doneNo"></p><a class="btn o" href="index.html">回首頁</a></div>
+  <div id="done" class="mid" hidden><h2>已經送出給小都</h2><p>小都對帳後會用 IG 私訊聯絡你，請留意訊息。</p><p class="n" id="doneNo"></p><a class="btn" id="doneMe" href="member.html" hidden>看我的訂單</a><a class="btn o" href="index.html">回首頁</a></div>
   <div class="cols" id="cols" hidden>
     <div>
       <section><div id="list"></div></section>
-      <section><h2>你的聯絡資料</h2>
+      <section><h2>你的聯絡資料</h2><p class="n" id="memP" style="margin-top:0"></p>
         <label class="f"><span>姓名或綽號</span><input id="name" autocomplete="name"></label>
         <label class="f"><span>IG 帳號</span><small>小都會用 IG 私訊聯絡你，貼帳號或個人頁連結都可以。</small><input id="ig" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例：xiaomei123"></label>
       </section>
@@ -227,12 +228,12 @@ async function notify(msg){
 const saveOrder=async()=>{
   if(typeof ORDER_API==='undefined'||!ORDER_API)return;
   const q=quoting(),card=method==='card',man=card&&!q&&manual();
-  const o={action:'save',ref,name:v('name'),ig:v('ig'),items:items().map(x=>({type:x.type,title:x.title,desc:x.desc,price:x.price,msg:x.msg,quote:!!x.quote})),off:off(),fee:fee(),total:total(),quoting:q,method,
+  const mb=MEMBER.get(),o={action:'save',ref,token:mb?mb.token:'',name:v('name'),ig:v('ig'),items:items().map(x=>({type:x.type,title:x.title,desc:x.desc,price:x.price,msg:x.msg,quote:!!x.quote})),off:off(),fee:fee(),total:total(),quoting:q,method,
     bank:card?'':v('bank'),last5:card?'':v('last5'),payer:man?v('payer'):'',trade:card&&!man?orderNo():'',slot:has('oneon1')?v('slot'):'',
-    ship:parcel()?{way:way(),rec:v('rec'),tel:tel(),store:useMap()&&ship().storeId?ship().store:v('store'),no:booked&&booked.no||''}:{}};
+    ship:parcel()?{way:way(),storeId:useMap()&&ship().storeId||'',rec:v('rec'),tel:tel(),store:useMap()&&ship().storeId?ship().store:v('store'),no:booked&&booked.no||''}:{}};
   for(let i=0;i<2;i++){
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
-    try{const j=await(await fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();if(j&&j.ok)return}catch(e){}finally{clearTimeout(t)}
+    try{const j=await(await fetch(MEMBER.url(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();if(j&&j.ok){if(j.me&&mb)try{localStorage.setItem('xd_member_v1',JSON.stringify({...mb,me:j.me}))}catch(e){}return !!j.me}}catch(e){}finally{clearTimeout(t)}
   }
   await notify(`⚠️ 訂單 ${ref} 可能沒有存進訂單後台，請以 LINE 收到的內容為準。`);
 };
@@ -244,7 +245,7 @@ $('send').onclick=async()=>{
   if(!sent)await book();
   const ps=parts();let ok=true;
   while(sent<ps.length&&(ok=await notify(ps[sent])))sent++;   /* 中途失敗再按一次，只補還沒送的 */
-  if(ok)await saveOrder();
+  if(ok)$('doneMe').hidden=!await saveOrder();
   busy=false;$('cols').inert=false;
   if(ok){SHOP.clear();$('cols').hidden=true;$('done').hidden=false;$('doneNo').textContent='訂單編號 '+ref;scrollTo(0,0);return}
   $('fb').hidden=false;$('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(LINE_OA)+'/?'+encodeURIComponent(all());
@@ -295,6 +296,11 @@ if(location.hash.startsWith('#store=')){
   }catch(e){}
   history.replaceState(null,'',location.pathname+location.search);
 }
+/* 會員：還沒填的欄位先帶入上次的資料，客人自己填過的不會被蓋掉 */
+{const m=MEMBER.get();
+  $('memP').innerHTML=m?'你是用會員身分下單，會先帶入上次的資料。<a href="member.html">會員資料</a>':'<a href="member.html?from=cart">登入會員</a>可以帶入上次的資料，不登入也能結帳。購物車的內容會留著。';
+  if(m&&items().length){const d=SHOP.get(),s=d.ship||{},e=m.me;d.who.name=d.who.name||e.name;d.who.ig=d.who.ig||e.ig;
+    d.ship={...s,rec:s.rec||e.rec,tel:s.tel||e.tel,...(e.ship&&!s.way&&!s.storeId&&!s.store?e.ship:{})};SHOP.set(d)}}
 ['rec','tel','store'].forEach(i=>{$(i).value=ship()[i]||'';$(i).oninput=()=>{const d=SHOP.get();d.ship={...d.ship,[i]:v(i),...(i==='store'?{storeId:''}:{})};SHOP.set(d);check()}});
 const who=SHOP.get().who;$('name').value=who.name||'';$('ig').value=who.ig||'';
 ['name','ig','bank','last5','payer','slot'].forEach(i=>$(i).oninput=()=>{if(i==='last5')$(i).value=$(i).value.normalize('NFKC').replace(/\D/g,'');if(i!=='name'&&i!=='ig')setForm(i,v(i));if(i==='name'||i==='ig'){const d=SHOP.get();d.who[i]=v(i);SHOP.set(d)}check()});

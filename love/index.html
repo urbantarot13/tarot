@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="shop.css?v=2">
 <style>
 :root{color-scheme:light;--ink:#454145;--ink2:#5e5a5e;--line:#e6e3dd;--sky:#e6efeb;--sky2:#688d81;--clay:#4f7468;--btn:#587c70;--gold:#e1bd83;--en:"Cormorant Garamond",Garamond,"Times New Roman",serif}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -273,8 +273,8 @@ footer h4{font-weight:500;margin-bottom:6px}footer li{list-style:none;color:var(
   <div><h4>找小都</h4><ul><li><a href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener">LINE</a></li><li><a href="https://www.instagram.com/urban_legend_magic/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div></footer>
 
-<script src="config.js?v=2"></script>
-<script src="shop.js"></script>
+<script src="config.js?v=3"></script>
+<script src="shop.js?v=7"></script>
 <script src="readings.js?v=2"></script>
 <script src="goods.js"></script>
 <script>
@@ -307,7 +307,7 @@ function menu(list){
   const lab=m=>(m.en?`<span class="e">${esc(m.en)}</span>`:'')+`<span class="z">${esc(m.zh)}</span>`;
   const tops=list.filter(m=>!m.under||!list.some(p=>p.zh===m.under&&!p.under));
   $('menu').innerHTML=tops.map(m=>{const kids=list.filter(k=>k.under===m.zh&&k!==m);
-    return `<div class="m">${kids.length?`<button aria-expanded="false">${lab(m)}${arrow}</button><div class="sub">${kids.map(k=>`<a href="${esc(safe(k.url))}"${ext(k.url)}>${esc(k.zh)}</a>`).join('')}</div>`:`<a href="${esc(safe(m.url))}"${ext(m.url)}>${lab(m)}</a>`}</div>`}).join('');
+    return `<div class="m">${kids.length?`<button aria-expanded="false">${lab(m)}${arrow}</button><div class="sub">${kids.map(k=>`<a href="${esc(safe(k.url))}"${ext(k.url)}>${esc(k.zh)}</a>`).join('')}</div>`:`<a href="${esc(safe(m.url))}"${ext(m.url)}>${lab(m)}</a>`}</div>`}).join('')+'<div class="m xmemr">'+SHOP.memRow().replace(' class="xmemr"','')+'</div>';
 }
 const head=document.querySelector('header');
 const shut=()=>{head.classList.remove('open');$('burger').setAttribute('aria-expanded',false);$('menu').querySelectorAll('[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded',false))};
