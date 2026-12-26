@@ -52,14 +52,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
 </head>
 <body>
 <header id="xh"></header>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="shop.js?v=7"></script>
 <script src="member.js?v=2"></script>
 <script src="goods.js"></script>
 <main>
   <h1>購物車</h1>
   <div id="empty" class="mid" hidden><p>購物車還是空的。</p><a class="btn" href="index.html#price">看服務項目</a></div>
-  <div id="done" class="mid" hidden><h2>已經送出給小都</h2><p>小都對帳後會用 IG 私訊聯絡你，請留意訊息。</p><p class="n" id="doneNo"></p><a class="btn" id="doneMe" href="member.html" hidden>看我的訂單</a><a class="btn o" href="index.html">回首頁</a></div>
+  <div id="done" class="mid" hidden><h2>已經送出給小都</h2><p>小都對帳後會用 IG 私訊聯絡你，請留意訊息。</p><p class="n" id="doneNo"></p><a class="btn" id="doneMe" href="member.html" hidden>看我的訂單</a><a class="btn" id="doneFind" hidden>查訂單進度</a><a class="btn o" href="index.html">回首頁</a></div>
   <div class="cols" id="cols" hidden>
     <div>
       <section><div id="list"></div></section>
@@ -265,9 +265,9 @@ $('send').onclick=async()=>{
   if(!sent)await book();
   const ps=parts();let ok=true;
   while(sent<ps.length&&(ok=await notify(ps[sent])))sent++;   /* 中途失敗再按一次，只補還沒送的 */
-  if(ok)$('doneMe').hidden=!await saveOrder();
+  if(ok){const mine=await saveOrder();$('doneMe').hidden=!mine;$('doneFind').hidden=mine!==false;$('doneFind').href='member.html?no='+ref+'#find'}   /* 沒存進後台就查不到，不放按鈕 */
   busy=false;$('cols').inert=false;
-  if(ok){SHOP.clear();$('cols').hidden=true;$('done').hidden=false;$('doneNo').textContent='訂單編號 '+ref;scrollTo(0,0);return}
+  if(ok){SHOP.clear();$('cols').hidden=true;$('done').hidden=false;$('doneNo').textContent='訂單編號 '+ref+($('doneFind').hidden?'':'，請截圖或記下來，之後可以用它查進度。');scrollTo(0,0);return}
   $('fb').hidden=false;$('line').href='https://line.me/R/oaMessage/'+encodeURIComponent(LINE_OA)+'/?'+encodeURIComponent(all());
   check();$('send').textContent='再試一次送出';
 };

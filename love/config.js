@@ -15,6 +15,7 @@ const MENU = [
   { en: 'CRYSTAL', zh: '靈數水晶', url: '#crystal' },
   { en: 'REVIEWS', zh: '客人回饋', url: '#feedback' },
   { en: 'CONTACT', zh: '找小都', url: '#contact' },
+  { zh: '查訂單', url: 'member.html#find', under: '找小都' },
   { zh: 'LINE 問小都', url: 'https://lin.ee/RNGOLzO', under: '找小都' },
   { zh: 'Instagram', url: 'https://www.instagram.com/urban_legend_magic/', under: '找小都' }
 ];

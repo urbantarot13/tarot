@@ -35,6 +35,7 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
 .od{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 18px}.od:first-child{border-top:0;padding-top:0}
 .od h3{font-size:16px;font-weight:500;line-height:1.6}.od b{font-weight:500;color:var(--gd);white-space:nowrap}.od p{grid-column:1/-1;color:var(--ink2);font-size:14px;line-height:1.7}.od .s{color:var(--gd);font-weight:500}
 .cp{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border:1px solid var(--g);padding:18px 20px;margin-bottom:34px}.cp b{display:block;font-weight:500;font-size:17px;color:var(--gd)}.cp p{font-size:14px;color:var(--ink2)}.cp .btn{width:auto;min-width:120px;min-height:48px;padding:6px 24px}
+.fd{max-width:400px;margin:54px auto 0;padding-top:34px;border-top:1px solid var(--line)}.fd>p{color:var(--ink2);margin-bottom:18px}.fd .od{margin-top:26px;padding:20px;border:1px solid var(--g)}
 .em{padding:34px 20px;background:var(--soft);text-align:center}.em .btn{max-width:240px;margin:16px auto 0}
 .pf{background:var(--soft);padding:24px}.pf .n{margin-top:14px}
 [hidden]{display:none!important}
@@ -43,7 +44,7 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
 </head>
 <body>
 <header id="xh"></header>
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="shop.js?v=7"></script>
 <script src="member.js?v=2"></script>
 <main>
@@ -63,6 +64,9 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
     <div class="cols"><section><h2>我的訂單</h2><div id="ol"></div></section>
       <form class="pf" id="pf"><h2>我的資料</h2><label>姓名或綽號<input id="pn" autocomplete="name" required maxlength="60"></label><label>IG 帳號<input id="pi" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="例：xiaomei123"></label><label>手機<small>寄送商品時才會用到，可以先不填。</small><input id="pt" type="tel" autocomplete="tel" maxlength="30"></label><button class="btn" id="ps">儲存</button><p class="n" id="st"></p><p class="n" id="lw"></p></form></div>
   </div>
+  <section class="fd" id="find" hidden><h2>查訂單</h2><p>不用登入，輸入訂單編號和下單時填的 IG 帳號，就能看進度。</p>
+    <form id="ff"><label>訂單編號<small>下單完成的畫面上有，W 開頭。</small><input id="fr" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="20" placeholder="例：W1226-AB12" required></label><label>IG 帳號<input id="fi" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="例：xiaomei123" required></label><div class="msg" id="fm2" role="alert" hidden></div><button class="btn" id="fs">查進度</button></form>
+    <div id="fo" role="status"></div><p class="n" style="margin:18px 0 0">忘記訂單編號？<a href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener">LINE 問小都</a></p></section>
 </main>
 <footer class="xfoot"><img src="img/logo.webp" width="240" height="240" alt=""><p>小都塔羅占卜</p></footer>
 <script>
@@ -70,7 +74,7 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
 const $=i=>document.getElementById(i),{esc,nt}=SHOP,M=MEMBER,q=new URLSearchParams(location.search);
 let from=q.get('from')==='cart'?'cart':'';
 if(q.has('code')||q.has('error'))history.replaceState(null,'',location.pathname);   /* 網址上的登入碼用完就拿掉 */
-const only=i=>['wait','login','acc'].forEach(k=>$(k).hidden=k!==i);
+const only=i=>{['wait','login','acc'].forEach(k=>$(k).hidden=k!==i);$('find').hidden=i==='wait'};
 const say=(i,t,ok)=>{$(i).textContent=t||'';$(i).hidden=!t;$(i).classList.toggle('ok',!!ok)};
 const work=async(b,t,f)=>{const o=b.textContent;b.disabled=true;b.textContent=t;try{return await f()}finally{b.disabled=false;b.textContent=o}};
 const step=c=>{$('s1').hidden=c;$('fc').hidden=!c};
@@ -90,11 +94,12 @@ function coupon(c){
   $('cp').innerHTML=`<div><b>入會折價券 ${nt(c.amt)}</b><p>${c.state==='new'?'每位會員可以領一次。':c.state==='ready'?'結帳時勾選就會折抵，用一次。':'已經用在訂單裡了。'}</p></div>${c.state==='new'?'<button type="button" class="btn" id="cg">領取</button>':c.state==='ready'?`<a class="btn" href="${SHOP.get().items.length?'cart.html':'index.html#price'}">${SHOP.get().items.length?'去結帳':'去使用'}</a>`:''}`;
   if($('cg'))$('cg').onclick=()=>work($('cg'),'領取中…',async()=>{try{coupon((await M.api({action:'claim',token:M.get()?.token})).me.coupon);say('am','折價券領好了，結帳時勾選就能用。',1)}catch(x){if(x.login)return login(x.message);say('am',x.message)}});
 }
+const od=o=>`<article class="od"><h3>${esc(o.title)}</h3><b>${o.quote&&o.status==='待收款'?'等報價':nt(o.total)}</b><p class="s">${esc(o.quote&&o.status==='待收款'?'等小都確認總金額':ST[o.status]||o.status)}</p><p>${esc(o.at.slice(0,10).replace(/-/g,'.'))}　訂單編號 ${esc(o.ref)}${o.shipNo?'<br>寄件編號 '+esc(o.shipNo):''}</p></article>`;
 async function orders(){
   $('ol').innerHTML='<p class="n" role="status">讀取訂單中…</p>';
   try{
     const j=await M.api({action:'me',token:M.get().token});if(!$('pf').contains(document.activeElement))show(j.me);
-    $('ol').innerHTML=j.orders.length?j.orders.map(o=>`<article class="od"><h3>${esc(o.title)}</h3><b>${o.quote&&o.status==='待收款'?'等報價':nt(o.total)}</b><p class="s">${esc(o.quote&&o.status==='待收款'?'等小都確認總金額':ST[o.status]||o.status)}</p><p>${esc(o.at.slice(0,10).replace(/-/g,'.'))}　訂單編號 ${esc(o.ref)}${o.shipNo?'<br>寄件編號 '+esc(o.shipNo):''}</p></article>`).join(''):'<div class="em"><p>還沒有會員訂單。<br>登入前下的訂單不會出現在這裡。</p><a class="btn" href="index.html#price">看服務項目</a></div>';
+    $('ol').innerHTML=j.orders.length?j.orders.map(od).join(''):'<div class="em"><p>還沒有會員訂單。<br>登入前下的訂單，可以在下面用訂單編號查。</p><a class="btn" href="index.html#price">看服務項目</a></div>';
   }catch(e){if(e.login)return login(e.message);$('ol').innerHTML=`<p class="n">${esc(e.message)}</p><button type="button" class="tx" id="again">重新讀取</button>`;$('again').onclick=orders}
 }
 $('goLine').onclick=()=>{try{M.line(from)}catch(e){say('lm','這個瀏覽器不能儲存登入資料，請改用一般模式，或換一個瀏覽器。')}};
@@ -104,12 +109,17 @@ $('fm').onsubmit=e=>{e.preventDefault();say('lm');work($('sm'),'寄送中…',as
 $('fc').onsubmit=e=>{e.preventDefault();say('lm');work($('sc'),'登入中…',async()=>{try{enter(await M.api({action:'code',email:mail,code:$('cd').value}),from)}catch(x){say('lm',x.message);$('cd').select()}})};
 $('bk').onclick=()=>{say('lm');step(false);$('em').focus()};
 $('pf').onsubmit=e=>{e.preventDefault();say('am');work($('ps'),'儲存中…',async()=>{try{const j=await M.api({action:'profile',token:M.get()?.token,name:$('pn').value,ig:$('pi').value,tel:$('pt').value});show(j.me);say('am','資料已經儲存。',1)}catch(x){if(x.login)return login(x.message);say('am',x.message)}$('am').scrollIntoView({block:'center'})})};
+/* 不登入查一張訂單：編號和 IG 都對，後台才會回 */
+$('ff').onsubmit=e=>{e.preventDefault();say('fm2');$('fo').innerHTML='';work($('fs'),'查詢中…',async()=>{try{$('fo').innerHTML=od((await M.api({action:'find',ref:$('fr').value,ig:$('fi').value})).order)}catch(x){say('fm2',x.message)}})};
+if(/^[A-Za-z0-9-]{6,20}$/.test(q.get('no')||'')){$('fr').value=q.get('no');$('fi').focus()}
+const toFind=()=>{if(location.hash==='#find')$('find').scrollIntoView()};addEventListener('hashchange',toFind);
 $('out').onclick=()=>{M.clear();from='';login();say('lm','已經登出。',1)};
 (async()=>{
   if(q.has('code')||q.has('error')){only('wait');try{const j=await M.lineBack(q);return enter(j,j.from)}catch(e){if(!M.get())return login(e.message);show(M.get().me);say('am',e.message);return orders()}}
   if(M.get()){show(M.get().me);return orders()}
   login();
 })();
+toFind();
 }
 </script>
 </body>
