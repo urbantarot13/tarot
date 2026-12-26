@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="shop.css?v=2">
+<link rel="stylesheet" href="shop.css?v=3">
 <style>
 :root{color-scheme:light;--ink:#454145;--ink2:#5e5a5e;--line:#e6e3dd;--g:#587c70;--gd:#4f7468;--soft:#f1f5f3;--gold:#e1bd83;--red:#a33f36}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -153,7 +153,7 @@ function render(){
   const l=items();
   $('empty').hidden=!!l.length;$('cols').hidden=!l.length;if(!l.length)return;
   $('list').innerHTML=l.map(x=>`<div class="it"><img src="${esc(SHOP.pic?.(x)||'img/icon-180.png')}" alt="" width="76" height="76"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經截止（前一天 23:00），請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre>${x.form?'<p>要修改的話，刪除這一項再回去填，你寫過的字會留著。</p>':''}</details></div>`).join('');
-  $('rows').innerHTML=l.map(x=>`<dt>${esc(x.title)}</dt><dd>${nt(x.price)}</dd>`).join('')+(quoting()?'<dt>貔貅</dt><dd>另外報價</dd>':'')+(off()?`<dt>滿額折扣（滿 ${nt(tier().min)}）</dt><dd style="color:var(--gd)">−${nt(off())}</dd>`:'');
+  $('rows').innerHTML=l.map(x=>`<dt>${esc(x.title)}</dt><dd>${nt(x.price)}</dd>`).join('')+(pixiu()?'<dt>貔貅</dt><dd>另外報價</dd>':'')+(off()?`<dt>滿額折扣（滿 ${nt(tier().min)}）</dt><dd style="color:var(--gd)">−${nt(off())}</dd>`:'');
   if(parcel())$('rows').innerHTML+=`<dt>運費</dt><dd>${abroad()?'另外報價':pixiu()?'看最後總金額':fee()?nt(fee()):'免運'}</dd>`;
   if(cut())$('rows').innerHTML+=`<dt>入會折價券</dt><dd style="color:var(--gd)">−${nt(cut())}</dd>`;
   drawGift();

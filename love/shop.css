@@ -59,3 +59,4 @@
  #xh.open #xnav{display:block}#xnav a{min-height:54px;border-bottom:1px solid #e6e3dd}
 }
 @media(max-width:374px){#xh .xlogo,.bar .logo{gap:6px!important}#xh .xlogo i,.bar .logo i{font-size:18px!important}#xh .xlogo img,.bar .logo img{width:36px!important;height:36px!important}}
+@media(max-width:345px){#xh .xlogo img,.bar .logo img{display:none}footer .brand small{display:none}}
