@@ -309,7 +309,7 @@ footer a{color:var(--mute)}
     <a class="line-btn" id="topLine" target="_blank" rel="noopener">LINE 小都</a>
   </div>
   <div class="wrap student"><nav class="menu">
-    <a href="#s-info">寄送方式</a><a href="#s-candle">魔法蠟燭</a><a href="#s-spray">魔法噴霧</a><a href="#s-diffuser">魔法擴香</a><a href="#s-bracelet">靈數手鍊</a><a href="#s-checkout">付款送出</a>
+    <a href="#s-info">寄送方式</a><a href="#s-burn">代燒報名</a><a href="#s-candle">魔法蠟燭</a><a href="#s-spray">魔法噴霧</a><a href="#s-diffuser">魔法擴香</a><a href="#s-bracelet">靈數手鍊</a><a href="#s-checkout">付款送出</a>
   </nav></div>
 </header>
 
@@ -318,16 +318,16 @@ footer a{color:var(--mute)}
   <div class="hero"><div class="wrap">
     <span class="kicker">STUDENT ORDER｜學生批貨</span>
     <h1>選好數量，系統幫你<mark>整理訂單</mark></h1>
-    <p>點開要訂的商品填數量，金額自動計算，付款後複製訂單貼給小都就完成。</p>
-    <div class="hero-steps"><span>選寄送方式</span><span>選商品</span><span>轉帳</span><span>複製訂單</span><span>LINE 傳給小都</span></div>
+    <p>點開要訂的商品填數量，金額自動計算，付款後按「送出訂單」，小都就會收到。</p>
+    <div class="hero-steps"><span>選寄送方式</span><span>選商品</span><span>轉帳</span><span>送出訂單</span></div>
   </div></div>
 
   <main class="wrap">
   <section class="sec" id="s-info">
-    <div class="sec-head"><span class="kicker">SHIPPING｜寄送</span><h2>你的名字與寄送方式</h2><p>小都會<b>直接寄給客人</b>。一張訂單寄給一位客人；要寄給不同客人，送出後按「開始下一張新訂單」。</p></div>
+    <div class="sec-head"><span class="kicker">SHIPPING｜寄送</span><h2>批貨代碼與寄送方式</h2><p>小都會<b>直接寄給客人</b>。一張訂單寄給一位客人；要寄給不同客人，送出後按「開始下一張新訂單」。</p></div>
     <p class="pay-wait shipnote" style="margin-bottom:14px">這張只有代燒，不用寄送。</p>
     <div class="grid2">
-      <div class="field"><label>你的名字（學生，小都對帳用）<span class="req">*</span></label><input class="input" type="text" id="stuName" autocomplete="name"><span class="hint">只要填一次，下次會自動帶入。</span></div>
+      <div class="field"><label for="stuKey">你的批貨代碼 <span class="req">*</span></label><input class="input" type="text" id="stuKey" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XD-"><span class="hint" id="keyMsg" role="status">小都給你的代碼，填一次就會記住。</span><input type="hidden" id="stuName"></div>
       <div class="field shipbit"><label>寄送方式 <span class="req">*</span></label><select class="input" id="shipMethod"></select></div>
     </div>
     <p class="pay-wait shipbit" id="laterNote" style="margin-bottom:14px"></p>
@@ -336,6 +336,12 @@ footer a{color:var(--mute)}
       <div class="field"><label>客人手機 <span class="req">*</span></label><input class="input" type="tel" id="rcPhone" inputmode="tel" placeholder="09xxxxxxxx"></div>
     </div>
     <div class="field shipbit" id="shipDetailWrap"><label id="shipDetailLab">門市名稱</label><input class="input" type="text" id="shipDetail"></div>
+  </section>
+
+  <section class="sec" id="s-burn">
+    <div class="sec-head"><span class="kicker">BURNING｜代燒</span><h2>要請小都代燒</h2><p>代燒請到報名頁填：選場次、蠟燭，填客人的心願，送出後會拿到<b>代燒編號</b>。不用再寫 LINE 記事本。</p></div>
+    <a class="btn full" id="burnLink" target="_blank" rel="noopener">前往代燒報名</a>
+    <p class="hint" style="margin-top:8px">下面的商品都是<b>寄送</b>用的，代燒的蠟燭不用在這裡選。</p>
   </section>
 
   <section class="sec fold-sec" id="s-candle" data-sec="candle">
@@ -392,17 +398,20 @@ footer a{color:var(--mute)}
         </div>
         <div class="field" style="margin:0"><label>整張訂單備註（選填）</label><textarea class="input" id="orderNote" placeholder="例：希望 10/20 前收到"></textarea></div>
       </div>
-      <div class="st">
-        <div class="st-top"><span class="st-no">STEP 3</span><b>複製訂單內容</b></div>
-        <button class="btn full" id="copyOrder">複製訂單內容</button>
-        <div id="errBox"></div>
-        <details class="pv"><summary>預覽訂單內容</summary><pre class="preview" id="preview"></pre></details>
+      <div class="st" id="sendBox">
+        <div class="st-top"><span class="st-no">STEP 3</span><b>送出訂單</b></div>
+        <button class="btn full" id="sendOrder">送出訂單</button>
+        <div id="errBox" role="alert"></div>
+        <details class="pv"><summary>送出前看一次訂單內容</summary><pre class="preview" id="preview"></pre></details>
+        <details class="pv"><summary>送不出去的話，改用 LINE 傳</summary>
+          <button class="btn ghost full" id="copyOrder" style="margin-top:10px">複製訂單內容</button>
+          <a class="btn line full" id="lineBtn" target="_blank" rel="noopener" style="margin-top:10px">開啟 LINE 傳給小都</a></details>
       </div>
-      <div class="st">
-        <div class="st-top"><span class="st-no">STEP 4</span><b>開啟 LINE 貼給小都</b></div>
-        <p class="hint" style="margin-bottom:10px">在聊天室長按輸入框「貼上」送出，小都對帳後就開始備貨。訂單內容請不要修改，小都整理訂單會用到。</p>
-        <a class="btn line full" id="lineBtn" target="_blank" rel="noopener">開啟 LINE 傳給小都</a>
-        <button class="btn ghost full" id="newOrder" style="margin-top:10px">送出完成，開始下一張新訂單</button>
+      <div class="st" id="doneBox" role="status" hidden>
+        <div class="st-top"><b>小都收到訂單了</b></div>
+        <div class="pay-amt"><span class="hint">訂單編號</span><span class="big" id="doneNo" style="font-size:20px"></span></div>
+        <p id="doneTxt" style="margin:8px 0 14px"></p>
+        <button class="btn full" id="newOrder">開始下一張新訂單</button>
       </div>
     </div>
   </section>
@@ -459,6 +468,7 @@ footer a{color:var(--mute)}
    ========================================================= */
 const CONFIG = {
   lineUrl: "https://line.me/ti/p/uAQmKG4PGB", // 小都本人 LINE（學生訂貨用）
+  api: "https://script.google.com/macros/s/AKfycbwMgrw9AC3j4xGojRcA1jB55VFnw8owACHDPOhDNPWRRi0BdybksgAVB7a_qepf7GtR/exec", // 小都批貨後台（收單）
   crystalSite: "https://urbantarot13.github.io/tarot/%E5%B0%8F%E9%83%BD%E9%9D%88%E6%95%B8%E6%B0%B4%E6%99%B6%E8%A8%AD%E8%A8%88.html",
   bank: { code: "822", name: "中國信託", account: "137540271929", holder: "" }, // holder 留空就不顯示戶名
   // 運費：填數字會自動加進應付金額；填 null 代表「另計，小都確認後告知」
@@ -550,6 +560,7 @@ const hex = n => getComputedStyle(document.documentElement).getPropertyValue("--
 /* ---------------- state ---------------- */
 const blankState = () => ({ open: {}, qty: {}, burn: false, rush: false, bracelets: [], pay: { last5: "", last5b: "", date: today() }, note: "", orderId: "", rcp: null });
 let S = Object.assign(blankState(), store.get("xd_wholesale_draft", {}));
+S.burn = S.rush = false; // 代燒改到報名頁
 S.bracelets.forEach(b => { if (!Array.isArray(b.works)) b.works = []; });
 let stu = Object.assign({ name: "" }, store.get("xd_wholesale_student", {}));
 const blankRcp = () => ({ name: "", phone: "", ship: "711", shipDetail: "", shpSame: true, shpPhone: "" });
@@ -582,12 +593,6 @@ function renderMatrix(cat) {
   });
   h += "</tbody></table>";
   if (cat === "candle") h += '<div class="sizes-note">' + C.sizes.map(s => `<div><b>${s.k}</b>｜${s.note}</div>`).join("") + "</div>";
-  if (cat === "candle") h += `<div class="burn"><label class="same"><input type="checkbox" id="burnChk"${S.burn ? " checked" : ""}> 這筆蠟燭請小都代燒　<b>＋蠟燭金額 ${pct(BURN_RATE)}</b></label>
-    <div class="burn-body" id="burnBody"${S.burn ? "" : " hidden"}><div class="hint" style="color:var(--ink)">小都統一在<b>新月、滿月場</b>代燒，排進最近一場。</div>
-    <label class="same rush"><input type="checkbox" id="rushChk"${S.rush ? " checked" : ""}> 急單（不等月亮場次，小都盡快安排）　<b>代燒費改為 ${pct(RUSH_RATE)}</b></label><div class="burn-fee">代燒費 <b id="burnFee">$0</b>　<span class="hint">勾選代燒的蠟燭不會寄出，由小都燒完附照片回報</span></div>
-    <div class="hint" style="color:var(--ink)">客人的心願細節請貼到 <b>LINE 記事本</b>：</div>
-    <div class="tpl-box"><div class="tpl-head"><span>範例（照這樣寫）</span></div><pre class="tpl ex" id="burnEx"></pre></div>
-    <div class="tpl-box"><div class="tpl-head"><span>LINE 記事本格式</span><button type="button" class="mini" id="burnTpl">複製格式</button></div><pre class="tpl" id="burnTplPre"></pre></div></div></div>`;
   h += `<div class="subtotal">小計 <b id="sub-${cat}">$0</b></div>`;
   $("#mtx-" + cat).innerHTML = h;
 }
@@ -760,7 +765,7 @@ function totals() {
   return { items, candleAmt, burnFee, burnAmt, goods, fee: fee2, feeUnknown: needShip && sh.fee === null, total: goods + fee2, coAmt: goods + fee2 - burnAmt, count, needShip };
 }
 function ensureOrderId() {
-  if (!S.orderId) S.orderId = "B" + today().replace(/-/g, "") + "-" + String(Math.floor(Math.random() * 9000) + 1000);
+  if (!/^B\d{8}-[A-Z0-9]{6}$/.test(S.orderId)) S.orderId = "B" + today().replace(/-/g, "") + "-" + [...crypto.getRandomValues(new Uint8Array(6))].map(x => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
   return S.orderId;
 }
 const encodeData = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
@@ -874,7 +879,7 @@ function buildOrder() {
 }
 function validate() {
   const T = totals(); const e = [];
-  if (!stu.name.trim()) e.push("填寫你的名字");
+  if (!stu.name.trim()) e.push("填寫你的批貨代碼");
   const r = rcp(), sh = shipOpt();
   if (T.needShip && sh.detail) {
     if (!r.name.trim()) e.push("填寫客人姓名");
@@ -914,11 +919,61 @@ function update() {
   save();
 }
 
+/* ---------------- 送進小都的後台 ---------------- */
+let KEY = store.get("xd_wholesale_key", ""), keyJob = 0;
+async function api(o) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 40000);
+  try { const j = await (await fetch(CONFIG.api, { method: "POST", body: JSON.stringify(o), signal: c.signal })).json(); if (!j.ok) { const e = new Error(j.error || "沒有送成功"); e.said = true; throw e; } return j; }
+  finally { clearTimeout(t); }
+}
+async function checkKey() {
+  const k = $("#stuKey").value.normalize("NFKC").trim().toUpperCase(), m = $("#keyMsg"), n = ++keyJob;
+  $("#stuKey").value = k; if (k !== KEY) stu.name = "";
+  KEY = k; store.set("xd_wholesale_key", k); update();
+  if (!k) { m.textContent = "小都給你的代碼，填一次就會記住。"; return; }
+  m.textContent = "確認中…";
+  try { const j = await api({ action: "prices", key: k }); if (n !== keyJob) return; stu.name = j.student; m.textContent = j.student + "，你好"; }
+  catch (e) { if (n !== keyJob) return; if (e.said) { stu.name = ""; m.textContent = e.message; } else m.textContent = stu.name ? stu.name + "，你好" : "網路連不上，請再試一次。"; }
+  update();
+}
+function orderLines() {
+  const L = lineItems().map(x => ({ s: `${x.cat}|${x.func}|${x.size}`, q: x.q })), n = {};
+  S.bracelets.forEach(b => { const k = "bracelet|" + tierOf(b.tier).k; n[k] = (n[k] || 0) + 1; });
+  Object.keys(n).forEach(k => L.push({ s: k, q: n[k] }));
+  S.bracelets.forEach(b => { if (braceletPrice(b).px) L.push({ s: "pixiu", q: Math.round(parseFloat(b.pixiu) * 10) / 10 }); });
+  return L;
+}
+function showSent() {
+  const d = S.sent; $("#sendBox").hidden = !!d; $("#doneBox").hidden = !d;
+  document.querySelectorAll("main.wrap:not(.teacher) .sec:not(#s-checkout):not(#s-burn), #s-checkout .st:not(#sendBox):not(#doneBox)").forEach(x => { x.inert = !!d; x.style.opacity = d ? ".5" : ""; });
+  if (d) { $("#doneNo").textContent = d.no; $("#doneTxt").textContent = d.txt; }
+}
+$("#sendOrder").onclick = async e => {
+  const b = e.target, errs = validate();
+  if (errs.length) return showErrs(errs);
+  $("#errBox").innerHTML = ""; ensureOrderId(); update();
+  const T = totals(), sh = shipOpt(), r = rcp(), all = buildOrder(), i = all.indexOf("▍靈數水晶手鍊");
+  b.disabled = true; b.textContent = "送出中…"; document.querySelector(".student main").inert = true;
+  try {
+    const j = await api({ action: "order", key: KEY, no: S.orderId, items: orderLines(), last5: S.pay.last5,
+      ship: sh.k === "pickup" ? { way: "自取" } : sh.later ? { way: sh.label, later: true, store: sh.later + "之後補" } : { way: sh.label, rec: r.name.trim(), tel: r.phone.trim(), store: r.shipDetail.trim() },
+      note: "轉帳日期 " + S.pay.date + (S.note.trim() ? "\n" + S.note.trim() : ""),
+      details: i < 0 ? [] : [{ t: "手鍊製作資料", m: all.slice(i, all.indexOf("━━━━━━━━━━", i)).trim() }] });
+    const txt = j.again && j.total !== T.goods ? `這張訂單剛才已經送出過（${fmt(j.total)}），後來改的內容沒有送進去，請用 LINE 跟小都說。`
+      : `合計 ${fmt(j.total)}${T.feeUnknown ? "，運費小都確認後告知" : ""}。` + (j.total !== T.goods ? `跟頁面上的 ${fmt(T.goods)} 不同，請用 LINE 跟小都確認金額。` : "不用再貼 LINE。") + (sh.later && T.needShip ? `小都做好後會在 LINE 跟你要${sh.later}。` : "");
+    S.sent = { no: j.no, txt }; save(); showSent();
+  } catch (x) {
+    $("#errBox").innerHTML = `<div class="errs">${esc(x.said ? x.message : "網路不穩，還不確定有沒有送到。請再按一次送出，不會重複。")}</div>`;
+  }
+  document.querySelector(".student main").inert = false; b.disabled = false; b.textContent = "送出訂單";
+};
+
 /* ---------------- info & checkout ---------------- */
 function initInfo() {
   $("#shipMethod").innerHTML = CONFIG.shipping.map(s => `<option value="${s.k}">${s.label}${typeof s.fee === "number" && s.fee ? "（" + fmt(s.fee) + "）" : ""}</option>`).join("");
-  $("#stuName").value = stu.name;
-  $("#stuName").addEventListener("input", e => { stu.name = e.target.value; update(); });
+  $("#burnLink").href = CONFIG.api + "?p=student";
+  $("#stuKey").value = KEY; if (KEY) checkKey();
+  $("#stuKey").addEventListener("change", checkKey);
   $("#shipMethod").addEventListener("change", e => { rcp().ship = e.target.value; syncShip(); update(); });
   [["#rcName", "name"], ["#rcPhone", "phone"], ["#shipDetail", "shipDetail"]].forEach(([sel, k]) => $(sel).addEventListener("input", e => { rcp()[k] = e.target.value; update(); }));
   syncRcp();
@@ -940,17 +995,17 @@ document.addEventListener("click", async e => {
   const t = e.target.closest('[data-copy="total"]'); if (t) { if (await copyText(String(totals().total))) toast("已複製金額"); }
 });
 $("#copyOrder").onclick = async () => {
-  const errs = validate();
-  if (errs.length) {
-    let re = false; S.bracelets.forEach(b => { if (b.fold && (!b.cust.trim() || !parseFloat(b.wrist))) { b.fold = false; re = true; } }); if (re) { setOpen("bracelet", true); renderBracelets(); }
-    $("#errBox").innerHTML = `<div class="errs">還差這幾項：<ul>${errs.map(x => `<li>${x}</li>`).join("")}</ul></div>`; return;
-  }
+  const errs = validate().filter(x => x !== "填寫你的批貨代碼");
+  if (errs.length) return showErrs(errs);
   $("#errBox").innerHTML = ""; ensureOrderId(); update();
   if (await copyText(buildOrder())) toast("訂單已複製，打開 LINE 貼上送出"); else toast("複製失敗，請長按下方內容手動複製");
 };
+function showErrs(errs) {
+    let re = false; S.bracelets.forEach(b => { if (b.fold && (!b.cust.trim() || !parseFloat(b.wrist))) { b.fold = false; re = true; } }); if (re) { setOpen("bracelet", true); renderBracelets(); }
+    $("#errBox").innerHTML = `<div class="errs">還差這幾項：<ul>${errs.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
 $("#newOrder").onclick = () => {
-  if (!confirm("確定這張已經傳給小都了嗎？會清空目前的商品和收件客人（你的名字會保留）。")) return;
-  const keepShip = rcp().ship; S = blankState(); ["candle", "spray", "diffuser", "bracelet"].forEach(k => setOpen(k, false)); S.rcp = blankRcp(); S.rcp.ship = keepShip; syncRcp(); ["candle", "spray", "diffuser"].forEach(renderMatrix); renderBracelets();
+  const keepShip = rcp().ship; S = blankState(); showSent(); ["candle", "spray", "diffuser", "bracelet"].forEach(k => setOpen(k, false)); S.rcp = blankRcp(); S.rcp.ship = keepShip; syncRcp(); ["candle", "spray", "diffuser"].forEach(renderMatrix); renderBracelets();
   $("#payLast5").value = ""; $("#payDate").value = S.pay.date; $("#orderNote").value = ""; $("#errBox").innerHTML = "";
   update(); window.scrollTo({ top: 0, behavior: "smooth" }); toast("已開新訂單");
 };
@@ -1029,7 +1084,7 @@ $("#dlCsv").onclick = () => {
 /* ---------------- routing ---------------- */
 function route() { const t = location.hash === "#teacher"; document.body.classList.toggle("t-mode", t); if (t) { renderTeacher(); window.scrollTo(0, 0); } }
 window.addEventListener("hashchange", route);
-initInfo(); initRest(); initFold(); ["candle", "spray", "diffuser"].forEach(renderMatrix); renderBracelets(); update(); route();
+initInfo(); initRest(); initFold(); ["candle", "spray", "diffuser"].forEach(renderMatrix); renderBracelets(); update(); showSent(); route();
 </script>
 </body>
 </html>
