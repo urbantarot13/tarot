@@ -4,6 +4,8 @@ const API_URL = '';
 const ORDER_API = 'https://script.google.com/macros/s/AKfycbwtHNr2xWGe9vDeF72fuQECXdXmeFkvQAjHYluRTD9GMub6vRpLPsp17ZmASaWQDD34/exec';
 /* LINE 登入的頻道編號（LINE Developers 的 Channel ID，不是密鑰）。空白＝會員只能用 Email 登入 */
 const LINE_LOGIN_ID = '2004808771';
+/* 登入頁、購物車寫的「加入會員送多少折價券」。真正的金額以訂單後台「設定」分頁為準，兩邊要一樣；0＝不送 */
+const MEMBER_GIFT = 50;
 /* 後台連不到時的備用選單；平常以試算表「選單」分頁為準 */
 const MENU = [
   { en: 'TAROT', zh: '大眾占卜', url: '#readings' },

@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}a{color:inherit}
 main{max-width:1060px;margin:auto;padding:clamp(30px,5vw,60px) 18px 90px;min-height:60vh}
 h1{font-size:24px;font-weight:500;letter-spacing:.12em;color:var(--gd)}
 h2{font-size:17px;font-weight:500;letter-spacing:.08em;color:var(--gd);margin-bottom:14px}
-.log{max-width:400px;margin:auto}.log h1{margin-bottom:8px}.log>p{color:var(--ink2);margin-bottom:26px}
+.log{max-width:400px;margin:auto}.log h1{margin-bottom:8px}.log>p{color:var(--ink2);margin-bottom:26px}.log>.gf{color:var(--gd);font-weight:500;font-size:16px;margin-bottom:6px}
 label{display:block;margin-bottom:14px;font-weight:500}label small{display:block;font-weight:400;color:var(--ink2);font-size:13px;line-height:1.6}
 input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radius:0;background:#fff;padding:0 12px;font-size:16px;margin-top:6px}
 #cd{letter-spacing:.4em;font-size:20px}
@@ -34,6 +34,7 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(34px,5vw,60px);align-items:start}
 .od{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 18px}.od:first-child{border-top:0;padding-top:0}
 .od h3{font-size:16px;font-weight:500;line-height:1.6}.od b{font-weight:500;color:var(--gd);white-space:nowrap}.od p{grid-column:1/-1;color:var(--ink2);font-size:14px;line-height:1.7}.od .s{color:var(--gd);font-weight:500}
+.cp{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;border:1px solid var(--g);padding:18px 20px;margin-bottom:34px}.cp b{display:block;font-weight:500;font-size:17px;color:var(--gd)}.cp p{font-size:14px;color:var(--ink2)}.cp .btn{width:auto;min-width:120px;min-height:48px;padding:6px 24px}
 .em{padding:34px 20px;background:var(--soft);text-align:center}.em .btn{max-width:240px;margin:16px auto 0}
 .pf{background:var(--soft);padding:24px}.pf .n{margin-top:14px}
 [hidden]{display:none!important}
@@ -42,13 +43,13 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
 </head>
 <body>
 <header id="xh"></header>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="shop.js?v=7"></script>
-<script src="member.js"></script>
+<script src="member.js?v=2"></script>
 <main>
   <div id="wait" class="log" role="status"><p>登入中，請稍候…</p></div>
   <div id="login" class="log" hidden>
-    <h1>會員登入</h1><p>第一次登入就會加入會員。登入後可以看自己的訂單，下次結帳也不用重填資料。</p>
+    <h1>會員登入</h1><p id="gf" class="gf" hidden></p><p>第一次登入就會加入會員。登入後可以看自己的訂單，下次結帳也不用重填資料。</p>
     <div class="msg" id="lm" role="alert" hidden></div>
     <div id="s1"><button type="button" class="btn l" id="goLine">用 LINE 登入</button><div class="or" id="or">沒有 LINE</div>
       <form id="fm"><label>Email<input id="em" type="email" autocomplete="email" autocapitalize="off" required></label><button class="btn o" id="sm">寄驗證碼給我</button></form></div>
@@ -58,6 +59,7 @@ input{display:block;width:100%;height:48px;border:1px solid #b9c7c1;border-radiu
   <div id="acc" hidden>
     <div class="hd"><h1 id="hi"></h1><button type="button" class="tx" id="out">登出</button></div>
     <div class="msg" id="am" role="alert" hidden></div>
+    <div class="cp" id="cp" hidden></div>
     <div class="cols"><section><h2>我的訂單</h2><div id="ol"></div></section>
       <form class="pf" id="pf"><h2>我的資料</h2><label>姓名或綽號<input id="pn" autocomplete="name" required maxlength="60"></label><label>IG 帳號<input id="pi" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" placeholder="例：xiaomei123"></label><label>手機<small>寄送商品時才會用到，可以先不填。</small><input id="pt" type="tel" autocomplete="tel" maxlength="30"></label><button class="btn" id="ps">儲存</button><p class="n" id="st"></p><p class="n" id="lw"></p></form></div>
   </div>
@@ -74,13 +76,19 @@ const work=async(b,t,f)=>{const o=b.textContent;b.disabled=true;b.textContent=t;
 const step=c=>{$('s1').hidden=c;$('fc').hidden=!c};
 const login=t=>{only('login');step(false);$('goLine').hidden=$('or').hidden=!M.canLine();say('lm',t)};
 /* 登入完成：從購物車來的就回購物車 */
-const enter=(j,f)=>{if(f==='cart'){location.replace('cart.html');return}show(j.me);if(j.isNew)say('am','歡迎加入會員。',1);orders()};
+const enter=(j,f)=>{if(f==='cart'){location.replace('cart.html');return}show(j.me);if(j.isNew)say('am',j.me.coupon?'歡迎加入會員，折價券可以領了。':'歡迎加入會員。',1);orders()};
 const ST={'待收款':'等小都確認款項','已收款':'已收到款項，準備中','已完成':'已完成','取消':'已取消'};
 function show(me){
   only('acc');$('hi').textContent=me.name?me.name+'，你好':'你好';
   $('pn').value=me.name;$('pi').value=me.ig;$('pt').value=me.tel;
   $('st').textContent=me.ship?`上次的取貨門市：${me.ship.way} ${me.ship.store}。結帳時會先帶入，也可以換。`:'';
+  coupon(me.coupon);
   $('lw').textContent=me.way==='LINE'?'你是用 LINE 登入。':'登入的 Email：'+me.email;
+}
+function coupon(c){
+  $('cp').hidden=!c;if(!c)return;
+  $('cp').innerHTML=`<div><b>入會折價券 ${nt(c.amt)}</b><p>${c.state==='new'?'每位會員可以領一次。':c.state==='ready'?'結帳時勾選就會折抵，用一次。':'已經用在訂單裡了。'}</p></div>${c.state==='new'?'<button type="button" class="btn" id="cg">領取</button>':c.state==='ready'?`<a class="btn" href="${SHOP.get().items.length?'cart.html':'index.html#price'}">${SHOP.get().items.length?'去結帳':'去使用'}</a>`:''}`;
+  if($('cg'))$('cg').onclick=()=>work($('cg'),'領取中…',async()=>{try{coupon((await M.api({action:'claim',token:M.get()?.token})).me.coupon);say('am','折價券領好了，結帳時勾選就能用。',1)}catch(x){if(x.login)return login(x.message);say('am',x.message)}});
 }
 async function orders(){
   $('ol').innerHTML='<p class="n" role="status">讀取訂單中…</p>';
@@ -90,6 +98,7 @@ async function orders(){
   }catch(e){if(e.login)return login(e.message);$('ol').innerHTML=`<p class="n">${esc(e.message)}</p><button type="button" class="tx" id="again">重新讀取</button>`;$('again').onclick=orders}
 }
 $('goLine').onclick=()=>{try{M.line(from)}catch(e){say('lm','這個瀏覽器不能儲存登入資料，請改用一般模式，或換一個瀏覽器。')}};
+if(M.gift){$('gf').textContent=`加入會員送 ${nt(M.gift)} 折價券`;$('gf').hidden=false}
 let mail='';
 $('fm').onsubmit=e=>{e.preventDefault();say('lm');work($('sm'),'寄送中…',async()=>{try{await M.api({action:'mail',email:$('em').value});mail=$('em').value.trim();$('to').textContent=`已寄到 ${mail}，10 分鐘內有效。沒看到的話，請找一下垃圾信件。`;$('cd').value='';step(true);$('cd').focus()}catch(x){say('lm',x.message)}})};
 $('fc').onsubmit=e=>{e.preventDefault();say('lm');work($('sc'),'登入中…',async()=>{try{enter(await M.api({action:'code',email:mail,code:$('cd').value}),from)}catch(x){say('lm',x.message);$('cd').select()}})};

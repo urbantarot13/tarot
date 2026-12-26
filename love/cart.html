@@ -52,9 +52,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
 </head>
 <body>
 <header id="xh"></header>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="shop.js?v=7"></script>
-<script src="member.js"></script>
+<script src="member.js?v=2"></script>
 <script src="goods.js"></script>
 <main>
   <h1>購物車</h1>
@@ -74,6 +74,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}dd{text-align:right;
         <label class="f"><span id="storeT"></span><small id="storeTip"></small><input id="store"></label>
         <div id="pick" hidden><p style="font-weight:500">取貨門市</p><p id="picked" style="color:var(--gd)"></p><button type="button" class="btn o" id="mapGo" style="margin-top:8px"></button><p class="err" id="mapErr" role="alert" hidden>門市地圖沒有打開，請再按一次，或先在下面自己填門市。</p></div>
       </section>
+      <section id="gift" hidden><h2>入會折價券</h2><div id="giftB"></div><p class="err" id="giftE" role="alert" hidden></p></section>
       <section id="quote" hidden><h2>先不用付款</h2><p id="quoteT"></p></section>
       <section id="pay"><h2>付款</h2>
         <div class="tabs"><button type="button" id="mBank" aria-pressed="true">銀行匯款</button><button type="button" id="mCard" aria-pressed="false">信用卡</button></div>
@@ -124,7 +125,10 @@ const ship=()=>SHOP.get().ship||{},way=()=>ship().way||'7-11',abroad=()=>parcel(
 const needShip=x=>x.type==='crystal'||x.type==='goods',parcel=()=>items().some(needShip);   /* 要寄的東西：水晶、魔法商品 */
 const pixiu=()=>items().some(x=>x.quote),quoting=()=>pixiu()||abroad();   /* 金額還沒確定：先送訂單，之後再付款 */
 const fee=()=>parcel()&&!quoting()&&goods()<FREE_SHIP?SHIP_FEE:0;
-const total=()=>goods()+fee();
+/* 入會折價券：客人自己勾才折；免運門檻看折價券之前的金額 */
+const cpn=()=>{const m=MEMBER.get();return m&&m.me&&m.me.coupon||null};
+const cut=()=>{const c=cpn();return c&&c.state==='ready'&&SHOP.get().coupon?Math.min(c.amt,goods()):0};
+const total=()=>goods()+fee()-cut();
 const useMap=()=>(SHIP_LIVE||location.hostname==='localhost')&&!!SHIP_API&&parcel()&&!abroad();   /* 7-11、全家用綠界門市地圖 */
 let mapFail=false;
 /* 代燒吉日：前一天 23:00 截止，結帳多留一小時（算到當天 0 點，台灣時間） */
@@ -151,6 +155,8 @@ function render(){
   $('list').innerHTML=l.map(x=>`<div class="it"><img src="${esc(SHOP.pic?.(x)||'img/icon-180.png')}" alt="" width="76" height="76"><h3>${esc(x.title)}</h3><div class="pr" data-fx>${nt(x.price)}</div><p>${esc(x.desc)}${x.quote?'<br>貔貅另外報價':''}${parcel()&&l.length>1?needShip(x)?'<br>需要寄送':'<br>不用寄送':''}</p><button type="button" class="del" data-id="${esc(x.id)}" aria-label="刪除 ${esc(x.title)}">刪除</button>${expired(x)?'<p class="bad">這個吉日已經截止（前一天 23:00），請刪除後重新選日期。</p>':''}<details><summary>看填寫內容</summary><pre>${esc(x.msg)}</pre>${x.form?'<p>要修改的話，刪除這一項再回去填，你寫過的字會留著。</p>':''}</details></div>`).join('');
   $('rows').innerHTML=l.map(x=>`<dt>${esc(x.title)}</dt><dd>${nt(x.price)}</dd>`).join('')+(quoting()?'<dt>貔貅</dt><dd>另外報價</dd>':'')+(off()?`<dt>滿額折扣（滿 ${nt(tier().min)}）</dt><dd style="color:var(--gd)">−${nt(off())}</dd>`:'');
   if(parcel())$('rows').innerHTML+=`<dt>運費</dt><dd>${abroad()?'另外報價':pixiu()?'看最後總金額':fee()?nt(fee()):'免運'}</dd>`;
+  if(cut())$('rows').innerHTML+=`<dt>入會折價券</dt><dd style="color:var(--gd)">−${nt(cut())}</dd>`;
+  drawGift();
   $('ship').hidden=!parcel();$('shipTip').hidden=!parcel()||abroad()||goods()>=FREE_SHIP;$('shipTip').textContent=`再買 ${nt(FREE_SHIP-goods())} 就免運。`;
   document.querySelectorAll('#shipTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===way()));
   $('recTip').textContent=abroad()?'':'要跟證件上的名字一樣，取貨時會核對。';
@@ -171,6 +177,20 @@ function render(){
   if(!busy)$('cardHint').textContent=!service()?`會打開綠界付款頁，請自己輸入金額 ${nt(total())}。付款完成後，再回到這一頁。`:orderNo()?'付款頁已經打開過，金額也帶好了。付款完成後不用按「返回商店」，直接回到這一頁，往下按「送出給小都」，訂單才算完成。':pay().no?'購物車的金額改過了，請重新按一次付款。如果剛才已經付過款，先不要再付，直接 LINE 問小都。':'會打開綠界付款頁，金額已經帶好。付款完成後，要回到這一頁按「送出給小都」，訂單才算完成。';
   check();
 }
+function drawGift(){
+  const m=MEMBER.get(),c=cpn();
+  const h=!m?MEMBER.gift?`<p>加入會員可以領 ${nt(MEMBER.gift)} 折價券，這筆訂單就能用。購物車的內容會留著。</p><a class="btn o" href="member.html?from=cart" style="margin-top:14px">加入會員</a>`:'':!c||c.state==='used'?'':c.state==='new'?`<p>每位會員可以領一次，這筆訂單就能用。</p><button type="button" class="btn o" id="giftGo" style="margin-top:14px">領取 ${nt(c.amt)} 折價券</button>`:`<label class="ck" style="padding-bottom:0"><input type="checkbox" id="giftC"${cut()?' checked':''}><span>這筆訂單使用 ${nt(c.amt)} 折價券<small style="display:block;color:var(--ink2);font-size:13px">只能用一次，不勾就留到下次。</small></span></label>`;
+  $('gift').hidden=!h;if($('giftB').dataset.h!==h){$('giftB').innerHTML=h;$('giftB').dataset.h=h}
+}
+const useGift=on=>{const d=SHOP.get();d.coupon=on;SHOP.set(d);$('chk').checked=false;sent=0;render()};
+$('giftB').onchange=e=>{if(e.target.id==='giftC')useGift(e.target.checked)};
+$('giftB').onclick=async e=>{
+  const b=e.target.closest('#giftGo');if(!b||b.disabled)return;
+  b.disabled=true;b.textContent='領取中…';$('giftE').hidden=true;$('giftB').dataset.h='';
+  try{await MEMBER.api({action:'claim',token:MEMBER.get()?.token});if(!pay().no&&!pay().manual&&cpn()?.state==='ready')return useGift(true)}   /* 付款頁打開過就不自動改金額 */
+  catch(x){$('giftE').textContent=x.message;$('giftE').hidden=false}
+  who_();render();
+};
 /* 付款前就要填好的：聯絡資料和寄送資料 */
 function info(){
   if(items().some(expired))return '有吉日已經截止，請重新選日期';
@@ -196,7 +216,7 @@ function reason(){
 function check(){if(busy)return;const r=reason();$('send').disabled=!!r;$('send').textContent=r||'送出給小都'}
 function head(){
   const l=items(),q=quoting();
-  let m=`🛒 官網訂單 ${ref}\n━━━━━━━━━━━\n姓名：${v('name')}\nIG 帳號：${v('ig')}\n\n`+l.map((x,i)=>`${i+1}. ${x.title}　${nt(x.price)}${x.quote?'＋貔貅另計':''}${parcel()&&l.length>1?needShip(x)?'（📦要寄）':'（不用寄）':''}`).join('\n')+(off()?`\n滿額折扣：滿 ${nt(tier().min)}，−${nt(off())}`:'')+(parcel()&&!q?`\n運費：${fee()?nt(fee()):'免運'}`:'')+`\n總計：${nt(total())}${pixiu()?'＋貔貅另計':''}${q&&parcel()?abroad()?'＋海外運費另計':'（運費看最後總金額）':''}\n━━━━━━━━━━━\n`;
+  let m=`🛒 官網訂單 ${ref}\n━━━━━━━━━━━\n姓名：${v('name')}\nIG 帳號：${v('ig')}\n\n`+l.map((x,i)=>`${i+1}. ${x.title}　${nt(x.price)}${x.quote?'＋貔貅另計':''}${parcel()&&l.length>1?needShip(x)?'（📦要寄）':'（不用寄）':''}`).join('\n')+(off()?`\n滿額折扣：滿 ${nt(tier().min)}，−${nt(off())}`:'')+(cut()?`\n入會折價券：−${nt(cut())}`:'')+(parcel()&&!q?`\n運費：${fee()?nt(fee()):'免運'}`:'')+`\n總計：${nt(total())}${pixiu()?'＋貔貅另計':''}${q&&parcel()?abroad()?'＋海外運費另計':'（運費看最後總金額）':''}\n━━━━━━━━━━━\n`;
   if(parcel())m+=`📦 寄送：${abroad()?'海外':way()+' 取貨'}\n收件人：${v('rec')}\n電話：${tel()}\n${abroad()?'國家和地址':'取貨門市'}：${useMap()&&ship().storeId?ship().store:v('store')}\n${useMap()?!booked?'⚠️ 寄件單：沒有確認到，請看寄件表\n':booked.no?`📮 寄件編號：${booked.no}${booked.test?'（測試，不能寄）':''}\n`:`寄件單：還沒建立，請到寄件表按「建立寄件單」${booked.error?'（'+booked.error+'）':''}\n`:''}━━━━━━━━━━━\n`;
   if(q)m+=`付款：還沒付款，等小都${pixiu()?'傳貔貅款式、':''}${abroad()?'報海外運費、':''}確認總金額${has('candle')?'\n⚠️ 有代燒，要在吉日前一天 23:00 前收到款項':''}`;
   else if(method==='card')m+=`付款方式：信用卡（綠界）\n${manual()?'付款人姓名：'+v('payer'):'訂單編號：'+orderNo()}\n付款金額：${nt(total())}\n發票表單：已填寫`;
@@ -228,12 +248,12 @@ async function notify(msg){
 const saveOrder=async()=>{
   if(typeof ORDER_API==='undefined'||!ORDER_API)return;
   const q=quoting(),card=method==='card',man=card&&!q&&manual();
-  const mb=MEMBER.get(),o={action:'save',ref,token:mb?mb.token:'',name:v('name'),ig:v('ig'),items:items().map(x=>({type:x.type,title:x.title,desc:x.desc,price:x.price,msg:x.msg,quote:!!x.quote})),off:off(),fee:fee(),total:total(),quoting:q,method,
+  const mb=MEMBER.get(),o={action:'save',ref,token:mb?mb.token:'',name:v('name'),ig:v('ig'),items:items().map(x=>({type:x.type,title:x.title,desc:x.desc,price:x.price,msg:x.msg,quote:!!x.quote})),off:off()+cut(),coupon:cut(),fee:fee(),total:total(),quoting:q,method,
     bank:card?'':v('bank'),last5:card?'':v('last5'),payer:man?v('payer'):'',trade:card&&!man?orderNo():'',slot:has('oneon1')?v('slot'):'',
     ship:parcel()?{way:way(),storeId:useMap()&&ship().storeId||'',rec:v('rec'),tel:tel(),store:useMap()&&ship().storeId?ship().store:v('store'),no:booked&&booked.no||''}:{}};
   for(let i=0;i<2;i++){
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
-    try{const j=await(await fetch(MEMBER.url(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();if(j&&j.ok){if(j.me&&mb)try{localStorage.setItem('xd_member_v1',JSON.stringify({...mb,me:j.me}))}catch(e){}return !!j.me}}catch(e){}finally{clearTimeout(t)}
+    try{const j=await(await fetch(MEMBER.url(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ac.signal})).json();if(j&&j.ok){if(j.badCoupon)await notify(`⚠️ 訂單 ${ref} 折了入會折價券 ${nt(o.coupon)}，但這張券沒有領取或已經用過，請確認金額。`);if(j.me&&mb)try{localStorage.setItem('xd_member_v1',JSON.stringify({...mb,me:j.me}))}catch(e){}return !!j.me}}catch(e){}finally{clearTimeout(t)}
   }
   await notify(`⚠️ 訂單 ${ref} 可能沒有存進訂單後台，請以 LINE 收到的內容為準。`);
 };
@@ -297,8 +317,8 @@ if(location.hash.startsWith('#store=')){
   history.replaceState(null,'',location.pathname+location.search);
 }
 /* 會員：還沒填的欄位先帶入上次的資料，客人自己填過的不會被蓋掉 */
-{const m=MEMBER.get();
-  $('memP').innerHTML=m?'你是用會員身分下單，會先帶入上次的資料。<a href="member.html">會員資料</a>':'<a href="member.html?from=cart">登入會員</a>可以帶入上次的資料，不登入也能結帳。購物車的內容會留著。';
+function who_(){$('memP').innerHTML=MEMBER.get()?'你是用會員身分下單，會先帶入上次的資料。<a href="member.html">會員資料</a>':'<a href="member.html?from=cart">登入會員</a>可以帶入上次的資料，不登入也能結帳。購物車的內容會留著。'}
+{const m=MEMBER.get();who_();
   if(m&&items().length){const d=SHOP.get(),s=d.ship||{},e=m.me;d.who.name=d.who.name||e.name;d.who.ig=d.who.ig||e.ig;
     d.ship={...s,rec:s.rec||e.rec,tel:s.tel||e.tel,...(e.ship&&!s.way&&!s.storeId&&!s.store?e.ship:{})};SHOP.set(d)}}
 ['rec','tel','store'].forEach(i=>{$(i).value=ship()[i]||'';$(i).oninput=()=>{const d=SHOP.get();d.ship={...d.ship,[i]:v(i),...(i==='store'?{storeId:''}:{})};SHOP.set(d);check()}});
@@ -307,6 +327,8 @@ const who=SHOP.get().who;$('name').value=who.name||'';$('ig').value=who.ig||'';
 $('chk').onchange=check;
 {const f=SHOP.get().form||{};['bank','last5','payer','slot'].forEach(i=>$(i).value=f[i]||'');method=f.method||(pay().no||pay().manual?'card':'bank')}
 render();addEventListener('storage',render);
+/* 折價券可能在別的裝置領過或用過，跟後台對一次 */
+if(MEMBER.get()&&items().length)MEMBER.api({action:'me',token:MEMBER.get().token}).catch(()=>{}).then(()=>{if(!busy&&!$('cols').hidden){who_();render()}});
 if(/[?&]paid=1/.test(location.search)&&items().length)setTimeout(()=>$('send').scrollIntoView({block:'center'}),300);   /* 從綠界按「返回商店」回來 */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});   /* 按上一頁回來時，重新讀購物車 */
 }

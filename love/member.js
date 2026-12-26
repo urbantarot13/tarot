@@ -29,5 +29,6 @@
     if (!f || f.state !== q.get('state') || Date.now() - f.t > 18e5) throw new Error('LINE 登入換了一個瀏覽器，請在這裡再按一次「用 LINE 登入」。');
     return { ...await api({ action: 'line', code: q.get('code'), nonce: f.nonce }), from: f.from };
   }
-  window.MEMBER = { url, get, clear, api, line, lineBack, canLine };
+  const gift = typeof MEMBER_GIFT === 'undefined' ? 0 : MEMBER_GIFT;
+  window.MEMBER = { gift, url, get, clear, api, line, lineBack, canLine };
 })();
