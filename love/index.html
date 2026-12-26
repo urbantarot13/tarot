@@ -273,9 +273,9 @@ footer h4{font-weight:500;margin-bottom:6px}footer li{list-style:none;color:var(
   <div><h4>找小都</h4><ul><li><a href="https://lin.ee/RNGOLzO" target="_blank" rel="noopener">LINE</a></li><li><a href="https://www.instagram.com/urban_legend_magic/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div></footer>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="shop.js"></script>
-<script src="readings.js"></script>
+<script src="readings.js?v=2"></script>
 <script src="goods.js"></script>
 <script>
 {
@@ -383,18 +383,21 @@ const grab=(u,n)=>cuts[u+n]??=new Promise(ok=>{const im=new Image();im.crossOrig
   ok(cx.map((_,i)=>{const w=Rt[i]-L[i],o=document.createElement('canvas');o.width=w;o.height=ch-4;o.getContext('2d').drawImage(c,L[i],top+2,w,ch-4,0,0,w,ch-4);return{src:o.toDataURL('image/jpeg',.92),ar:w/(ch-4)}}));
 }catch(e){ok(null)}};im.src=u});
 
+/* 舊貼文的版型抓不到單張，改用裁好的選項圖（readings.js 的 pic） */
+const own=async r=>r.cards.every(c=>pic(c.pic||''))?Promise.all(r.cards.map(c=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok({src:esc(pic(c.pic)),ar:.74});i.onerror=no;i.src=pic(c.pic)}))).catch(()=>null):null;
+
 const films=()=>film(cur.post,1)?`<div class="pv"><button class="vb" data-v="${esc(cur.post)}">▶ 看這支影片</button></div>`:'';
 async function draw(){
   const r=cur,u0=r.bad?'':pic(r.cover||''),n=r.cards.length;
   $('dtt').textContent=r.title;$('pick').className='pick';answer(false);
   $('pick').innerHTML=`<div class="dk"><img class="bg" src="${esc(u0||`img/bg/${bgs[r.id]??hash(r.id)}.jpg`)}" alt=""></div>`;
   $('pick').querySelector('.bg').onerror=()=>{if(cur===r&&u0){r.bad=true;draw()}};
-  const cut=u0?await grab(u0,n):null;if(cur!==r||r.bad&&u0)return;
+  const cut=await own(r)||(u0?await grab(u0,n):null);if(cur!==r||r.bad&&u0)return;
   /* 封面不是三張牌的版型：整張封面放出來選 */
   if(u0&&!cut){const bt=(t,x)=>r.cards.map(c=>`<button data-k="${esc(c.k)}" ${x} aria-label="選 ${esc(c.k)}">${t?esc(c.k):''}</button>`).join('');
     $('pick').className='pick post';$('pick').innerHTML=`<div class="po"><img src="${esc(u0)}" alt="${esc(r.title)}">${n===3?`<div class="zs">${bt(0,'tabindex="-1" aria-hidden="true"')}</div>`:''}</div><div class="ks">${bt(1,'')}</div>${films()}`;return mark()}
-  const sp=n>3?92/n:31,h=n>3?sp*1.3:42;
-  const face=(c,i)=>{if(cut)return`<span class="face fr"><img src="${cut[i].src}" alt=""></span>`;const u=img(c.name);return`<span class="face">${back}</span><span class="face fr">${u?`<img class="${c.rev?'rev':''}" src="${u}" alt="">`:`<span class="nmc">${esc(c.name)}</span>`}</span>`};
+  const sp=n>3?92/n:31,h=n>3?sp*1.3:cut&&r.cards[0].pic?39:42;
+  const face=(c,i)=>{if(cut)return`<span class="face fr"${c.pic?' style="background:#15171c"':''}><img src="${cut[i].src}" alt=""></span>`;const u=img(c.name);return`<span class="face">${back}</span><span class="face fr">${u?`<img class="${c.rev?'rev':''}" src="${u}" alt="">`:`<span class="nmc">${esc(c.name)}</span>`}</span>`};
   $('pick').querySelector('.dk').insertAdjacentHTML('beforeend',r.cards.map((c,i)=>{const x=(i-(n-1)/2)*sp;return`<button class="cd${cut?'':' fl'}" data-k="${esc(c.k)}" data-x="${x}" style="--i:${i};--x:${x};--h:${h};--ar:${cut?cut[i].ar.toFixed(3):.58}" tabindex="-1" aria-hidden="true"><span class="in">${face(c,i)}</span></button>`}).join('')+r.cards.map((c,i)=>`<button class="lt" data-k="${esc(c.k)}" style="--x:${(i-(n-1)/2)*sp}" aria-label="選 ${esc(c.k)}">${esc(c.k)}</button>`).join(''));
   const dk=$('pick').querySelector('.dk');dk.classList.add('deal');setTimeout(()=>dk.classList.remove('deal'),2200);
   $('pick').insertAdjacentHTML('beforeend',films());mark();
